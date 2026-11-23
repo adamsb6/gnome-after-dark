@@ -21,16 +21,24 @@ import QtQuick
 import QtQuick.Window
 import Quickshell
 ShellRoot {
+  property int blankFrames: 0
+  property bool decodedInBackground: false
   Item { id: anchor; width: 20; height: 20 }
   QuickPanel { id: quick; anchorItem: anchor; bar: null; Component.onCompleted: { refresh(); open() } }
   Window {
-    visible: true; width: 640; height: 480
-    LockedSaver { id: saver; anchors.fill: parent; session: ({ready: true, module: "puzzle", frames: {}}) }
+    visible: true; width: 1800; height: 1200
+    LockedSaver { id: saver; anchors.fill: parent; session: ({ready: true, module: "starry-night", frames: {}}) }
   }
+  Timer { interval: 1; repeat: true; running: true; onTriggered: {
+    if (saver.displayedFrames > 0 && !saver.displayedFrameReady) blankFrames++
+    if (saver.displayedFrames > 0 && saver.decoding) decodedInBackground = true
+  } }
   Timer { interval: 1500; running: true; onTriggered: quick.choose("puzzle") }
-  Timer { interval: 3500; running: true; onTriggered: {
+  Timer { interval: 5000; running: true; onTriggered: {
     console.log("after-dark-frame=" + (saver.frame.length > 20))
     console.log("after-dark-picker=" + (quick.selected === "puzzle" && quick.options.length > 90))
+    console.log("after-dark-buffering=" + (blankFrames === 0 && decodedInBackground && saver.displayedFrames > 15))
+    console.log("after-dark-frames=" + saver.displayedFrames)
     Qt.quit()
   } }
 }
@@ -39,5 +47,5 @@ ShellRoot {
                PATH=str(root / 'build') + ':' + os.environ['PATH'])
     result = subprocess.run(['quickshell', '-p', str(config / 'shell.qml')], env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=15)
-    assert result.returncode == 0 and 'after-dark-frame=true' in result.stdout and 'after-dark-picker=true' in result.stdout, result.stdout[-5000:]
-    print('ok — native bar panel loads and locked-surface component receives isolated renderer frames')
+    assert result.returncode == 0 and all(value in result.stdout for value in ['after-dark-frame=true', 'after-dark-picker=true', 'after-dark-buffering=true']), result.stdout[-5000:]
+    print('ok — native bar panel loads; locked frames decode in the background without blanking the displayed frame')

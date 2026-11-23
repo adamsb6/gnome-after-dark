@@ -69,12 +69,20 @@ lock service. It locks immediately with Omarchy's existing session-lock and PAM
 logic, displays frames from an isolated browser renderer inside the secure lock
 surface, and consumes the first activity before revealing the password prompt.
 The lock shortcut needs no rebinding. No browser engine is loaded into the shell.
-The renderer is capped at 1280 pixels on its longest side and approximately 12 fps.
+The renderer matches the lock surface's resolution and display scale, sending
+lossless PNG frames at up to 30 fps. Double buffering keeps the previous frame
+visible until its replacement finishes decoding; slow displays request frames
+as they become ready instead of accumulating a playback queue.
 A capture that cannot finish before the compositor locks falls back to the demo
 desktop, without delaying locking or retaining an older capture.
 A renderer failure reveals the native prompt; it never unlocks the session. Turn
 the switch off while unlocked to restore the stock lock service. The native lock's
 automatic display blanking resumes after the animation is dismissed.
+
+After upgrading the companion package, refresh an existing lock clone with
+`omarchy-after-dark integration lock-enable`, then run `omarchy restart shell`
+while unlocked. Omarchy deliberately retains its lock service during plugin
+hot reloads, so replacing the files alone does not activate updated display code.
 
 ## Settings and automation
 

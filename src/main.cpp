@@ -19,8 +19,12 @@
 #include <QProcessEnvironment>
 #include <QSaveFile>
 #include <memory>
+#include <cmath>
 #include <QBuffer>
 #include <QImage>
+#include <QImageWriter>
+#include <QSocketNotifier>
+#include <unistd.h>
 #include <QStandardPaths>
 #include <QTimer>
 #include <QTextStream>
@@ -109,6 +113,11 @@ int main(int argc, char **argv) {
     const bool renderLock = command == "render-lock";
     const bool graphical = command == "open" || command == "run" || renderLock;
     if (renderLock) {
+        // Match the lock surface's logical coordinates and physical pixel density.
+        // Setting this before QGuiApplication also gives Chromium the correct DPR.
+        bool validScale = false;
+        const double scale = argument("--scale").toDouble(&validScale);
+        qputenv("QT_SCALE_FACTOR", QByteArray::number(validScale && std::isfinite(scale) ? qBound(0.25, scale, 4.0) : 1.0));
         qputenv("QT_QPA_PLATFORM", "offscreen"); qputenv("QT_QPA_PLATFORMTHEME", "generic");
         qputenv("QT_QUICK_BACKEND", "software");
         qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu");
@@ -121,7 +130,7 @@ int main(int argc, char **argv) {
     if (graphical) QtWebEngineQuick::initialize();
     QGuiApplication app(argc, argv);
     app.setApplicationName("omarchy-after-dark");
-    app.setApplicationVersion("0.2.0");
+    app.setApplicationVersion("0.3.1");
     const bool run = command == "run" || renderLock, preview = args.contains("--preview");
     app.setDesktopFileName(run && !preview ? "org.omarchy.screensaver" : "omarchy-after-dark");
     QQuickStyle::setStyle("Material");
@@ -220,9 +229,8 @@ int main(int argc, char **argv) {
     engine.rootContext()->setContextProperty("translator", &translator);
     const int requestedWidth = qBound(320, argument("--width").toInt(), 7680);
     const int requestedHeight = qBound(200, argument("--height").toInt(), 4320);
-    const double renderScale = std::min(1.0, 1280.0 / std::max(requestedWidth, requestedHeight));
-    engine.rootContext()->setContextProperty("renderWidth", qRound(requestedWidth * renderScale));
-    engine.rootContext()->setContextProperty("renderHeight", qRound(requestedHeight * renderScale));
+    engine.rootContext()->setContextProperty("renderWidth", requestedWidth);
+    engine.rootContext()->setContextProperty("renderHeight", requestedHeight);
     engine.load(QUrl(renderLock ? "qrc:/Render.qml" : run ? "qrc:/Player.qml" : "qrc:/Main.qml"));
     if (engine.rootObjects().isEmpty()) return 1;
     std::unique_ptr<Dismissal> dismissal;
@@ -231,18 +239,40 @@ int main(int argc, char **argv) {
         dismissal = std::make_unique<Dismissal>(preview, &app);
     }
     QTimer frameTimer; QFile frameOutput;
+    std::unique_ptr<QSocketNotifier> frameRequests;
     if (renderLock) {
         if (!frameOutput.open(stdout, QIODevice::WriteOnly)) return 1;
-        frameTimer.setInterval(83);
-        QObject::connect(&frameTimer, &QTimer::timeout, &app, [&] {
+        const bool requestedFrames = args.contains("--frame-requests");
+        // Omarchy keeps its lock service alive across package/plugin updates.
+        // Older overlays have neither flag and still require JPEG until reload.
+        const bool losslessFrames = requestedFrames || args.contains("--scale");
+        frameTimer.setInterval(losslessFrames ? 33 : 83);
+        frameTimer.setTimerType(Qt::PreciseTimer);
+        frameTimer.setSingleShot(requestedFrames);
+        QObject::connect(&frameTimer, &QTimer::timeout, &app, [&, losslessFrames] {
             auto window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
             if (!window) return;
             QByteArray bytes; QBuffer buffer(&bytes); buffer.open(QIODevice::WriteOnly);
-            if (window->grabWindow().save(&buffer, "JPEG", 82)) {
-                frameOutput.write("data:image/jpeg;base64," + bytes.toBase64() + '\n'); frameOutput.flush();
+            QImageWriter writer(&buffer, losslessFrames ? "PNG" : "JPEG");
+            // Qt uses a 0–100 compression range. A low nonzero zlib level
+            // compresses sparse stars well without spending time on level 9.
+            if (losslessFrames) writer.setCompression(20);
+            else writer.setQuality(82);
+            if (writer.write(window->grabWindow())) {
+                frameOutput.write((losslessFrames ? "data:image/png;base64," : "data:image/jpeg;base64,") + bytes.toBase64() + '\n'); frameOutput.flush();
             }
         });
-        frameTimer.start();
+        if (requestedFrames) {
+            // Only one frame can be in flight. A slow decoder never builds up a
+            // queue of stale frames or blocks the renderer behind its stdout pipe.
+            frameRequests = std::make_unique<QSocketNotifier>(STDIN_FILENO, QSocketNotifier::Read, &app);
+            QObject::connect(frameRequests.get(), &QSocketNotifier::activated, &app, [&] {
+                char request[256];
+                const auto length = ::read(STDIN_FILENO, request, sizeof(request));
+                if (length <= 0) { frameRequests->setEnabled(false); return; }
+                if (QByteArray(request, length).contains('\n') && !frameTimer.isActive()) frameTimer.start(0);
+            });
+        } else frameTimer.start();
     }
     if (!argument("--screenshot").isEmpty()) {
         const QString path = argument("--screenshot");
