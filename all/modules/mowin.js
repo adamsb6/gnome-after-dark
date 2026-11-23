@@ -135,6 +135,7 @@
 
 	/** A new mowing: from the top left, a stripe at a time across the screen. */
 	MowinMan.prototype.start = function () {
+		window.AfterDarkAudio?.effect('1', {loop: true, overlap: false});
 		var front = this.art.bitmap('down');
 		this.lane = front.width * this.s;
 		/* Down the first stripe, from just above the top of the screen. */
@@ -192,6 +193,7 @@
 				m.next = m.x + this.lane;
 				if (m.next >= w) {
 					this.mower = null;
+					window.AfterDarkAudio?.stop('1');
 					this.rest = Math.max(this.every, 1.5);
 					return;
 				}

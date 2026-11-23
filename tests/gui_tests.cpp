@@ -22,6 +22,26 @@ class GuiTests : public QObject {
         return nullptr;
     }
 private slots:
+    void originalAudioDecodesOffline() {
+        const auto root = qEnvironmentVariable("AFTER_DARK_TEST_ROOT");
+        QTemporaryDir dir; Backend backend(root, dir.filePath("settings.json"));
+        backend.setMuted(false); backend.setVolume(0); backend.setAudioOwner(true);
+        Content content(root); auto profile = QQuickWebEngineProfile::defaultProfile();
+        profile->installUrlSchemeHandler("afterdark", &content);
+        for (const auto &id : {"hula", "points", "toasters-40"}) {
+            backend.select(id);
+            QQmlApplicationEngine engine;
+            engine.rootContext()->setContextProperty("backend", &backend);
+            engine.load(QUrl::fromLocalFile(root + "/tests/AudioProbe.qml"));
+            QVERIFY(!engine.rootObjects().isEmpty());
+            auto window = engine.rootObjects().first();
+            QTRY_VERIFY_WITH_TIMEOUT(window->property("finished").toBool(), 15000);
+            auto status = QJsonDocument::fromJson(window->property("audioStatus").toString().toUtf8()).object();
+            QVERIFY(status.value("error").toString().isEmpty());
+            QVERIFY(status.value("decoded").toInt() > 0);
+        }
+        profile->removeUrlSchemeHandler(&content);
+    }
     void searchConfigureApplyAndTranslate() {
         const auto root = qEnvironmentVariable("AFTER_DARK_TEST_ROOT");
         QTemporaryDir dir;
@@ -79,8 +99,13 @@ private slots:
             QTRY_COMPARE(backend.value("speed"), QString("fast"));
             QTest::qWait(350);
             auto apply = win->findChild<QQuickItem *>("apply"); QVERIFY(apply);
+            auto audio = win->findChild<QQuickItem *>("audio-enabled"); QVERIFY(audio);
+            QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, audio->mapToScene(QPointF(20, 20)).toPoint());
+            QVERIFY(!backend.muted());
+            backend.setVolume(0.35);
             QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, apply->mapToScene(QPointF(35, 25)).toPoint());
             QTRY_VERIFY(!backend.dirty()); Backend reload(root, dir.filePath("settings.json"));
+            QVERIFY(!reload.muted()); QCOMPARE(reload.volume(), 0.35);
             QCOMPARE(reload.selected(), QString("marbles")); QCOMPARE(reload.value("speed"), QString("fast"));
             QFile language(dir.filePath("language")); QVERIFY(language.open(QIODevice::WriteOnly)); language.write("da\n"); language.close();
             QTRY_COMPARE(translator.language(), QString("da"));
@@ -95,6 +120,7 @@ private slots:
 int main(int argc, char **argv) {
     Content::registerScheme(); QtWebEngineQuick::initialize();
     QGuiApplication app(argc, argv); QQuickStyle::setStyle("Material");
+    QQuickWebEngineProfile::defaultProfile()->setOffTheRecord(true);
     GuiTests tests; return QTest::qExec(&tests, argc, argv);
 }
 #include "gui_tests.moc"

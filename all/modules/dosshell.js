@@ -138,6 +138,7 @@
 	};
 
 	DosShell.prototype.boot = function () {
+		window.AfterDarkAudio?.effect('boot_beep');
 		this.lines = [''];
 		this.queue = [];
 		this.cwd = 'C:\\';
@@ -297,6 +298,7 @@
 				this.wait += a.wait;
 			} else if (a.key !== undefined) {
 				this.write(a.key);
+				window.AfterDarkAudio?.effect(a.key === '\n' ? 'ret_click' : 'key_click', {cooldown: 0.04});
 				this.blink = this.t;
 				/* Humans are uneven typists. */
 				this.wait += rand(0.5, 1.5) / this.keys;
@@ -304,6 +306,7 @@
 				this.counting = { to: a.count, at: 0 };
 				this.queue.unshift({ counting: true });
 			} else if (a.counting) {
+				window.AfterDarkAudio?.effect('boot_click');
 				var c = this.counting;
 				c.at = Math.min(c.to, c.at + 64);
 				this.lines[this.lines.length - 1] = ' ' + lpad(c.at, 3) + ' KB OK';

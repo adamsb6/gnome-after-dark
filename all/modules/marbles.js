@@ -143,6 +143,7 @@
   };
 
   Marbles.prototype.release = function (w) {
+    window.AfterDarkAudio?.effect('1');
     var type = Math.floor(rand(0, SMILEY + 1));    // the shocked face is a state
     this.ball = {
       type: type,
@@ -187,13 +188,14 @@
     if (m.y > h - R) {
       m.y = h - R;
       if (m.vy > 0) {
-        if (m.vy > KNOCK && m.sensitive) { m.oh = OH; }
+        if (m.vy > KNOCK && m.sensitive) { m.oh = OH; window.AfterDarkAudio?.effect('4'); }
+        if (m.vy > KNOCK) { window.AfterDarkAudio?.effect('2'); }
         m.vy = -m.vy * FLOOR_BOUNCE;
       }
       rest = true;
     }
     for (i = 0; i < this.pins.length; i += 1) {
-      if (hitCircle(m, this.pins[i].x, this.pins[i].y, this.pinR + R, PIN_BOUNCE)) { rest = true; }
+      if (hitCircle(m, this.pins[i].x, this.pins[i].y, this.pinR + R, PIN_BOUNCE)) { rest = true; window.AfterDarkAudio?.effect('3'); }
     }
     for (i = 0; i < this.pile.length; i += 1) {
       if (hitCircle(m, this.pile[i].x, this.pile[i].y, CELL, PILE_BOUNCE)) { rest = true; }

@@ -12,6 +12,15 @@ class BackendTests : public QObject {
     Q_OBJECT
     QString root = qEnvironmentVariable("AFTER_DARK_TEST_ROOT");
 private slots:
+    void audioPreferencesPersistAndRespectOwnership() {
+        QTemporaryDir dir; const auto path = dir.filePath("settings.json");
+        Backend backend(root, path); QVERIFY(backend.muted());
+        backend.setMuted(false); backend.setVolume(0.35); QVERIFY(backend.save());
+        Backend reload(root, path); QVERIFY(!reload.muted()); QCOMPARE(reload.volume(), 0.35);
+        QVERIFY(reload.hostScript().contains("\"enabled\":false"));
+        reload.setAudioOwner(true); QVERIFY(reload.hostScript().contains("\"enabled\":true"));
+        reload.setVolume(-1); reload.setVolume(2); QCOMPARE(reload.volume(), 0.35);
+    }
     void defaultsAreReadOnlyUntilApply() {
         QTemporaryDir dir; const auto path = dir.filePath("settings.json");
         Backend backend(root, path);

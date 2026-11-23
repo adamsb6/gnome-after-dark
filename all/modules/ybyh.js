@@ -109,6 +109,11 @@
 	};
 
 	YouBetYourHead.prototype.go = function (phase) {
+		if (phase === 'question') { window.AfterDarkAudio?.music('ybyhclck'); }
+		else if (phase === 'verdict') {
+			window.AfterDarkAudio?.stop('ybyhclck');
+			if (this.outcome === 'right') { window.AfterDarkAudio?.music('ybyhwin', {loop: false}); }
+		}
 		this.phase = phase;
 		this.clock = 0;
 	};

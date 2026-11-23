@@ -25,5 +25,17 @@
   "Show screensaver when locked": "Vis pauseskærm, når skærmen er låst",
   "Locks immediately. Activity reveals the password prompt.": "Låser straks. Aktivitet viser adgangskodefeltet.",
   "Use my real screen for desktop effects": "Brug min rigtige skærm til skrivebordseffekter",
-  "May show sensitive content until dismissed. Captures stay in memory.": "Kan vise følsomt indhold indtil lukning. Optagelser gemmes kun i hukommelsen."
+  "May show sensitive content until dismissed. Captures stay in memory.": "Kan vise følsomt indhold indtil lukning. Optagelser gemmes kun i hukommelsen.",
+  "Play original audio": "Afspil original lyd",
+  "Volume %1%": "Lydstyrke %1%",
+  "Fullscreen playback only": "Kun afspilning i fuld skærm",
+  "Audio: music": "Lyd: musik",
+  "Audio: effects": "Lyd: lydeffekter",
+  "Audio: some effects": "Lyd: nogle lydeffekter",
+  "Audio: not available yet": "Lyd: endnu ikke tilgængelig",
+  "Sound effects": "Lydeffekter",
+  "Music duration": "Musikkens varighed",
+  "Music": "Musik",
+  "Song type": "Sangtype",
+  "Sounds": "Lyde"
 }

@@ -179,6 +179,7 @@
 	GeoBounce.prototype.step = function (dt, ctx, w, h) {
 		var r = this.r;
 		this.x += this.vx * dt;
+		if (this.x < this.r || this.x > w - this.r || this.y < this.r || this.y > h - this.r) { window.AfterDarkAudio?.effect('1'); }
 		this.y += this.vy * dt;
 		if (this.x < r) { this.x = r; this.vx = Math.abs(this.vx); }
 		if (this.x > w - r) { this.x = w - r; this.vx = -Math.abs(this.vx); }

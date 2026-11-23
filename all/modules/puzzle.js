@@ -94,6 +94,7 @@
 			this.pause -= dt;
 		} else if (!this.moving) {
 			var from = this.choose();
+			window.AfterDarkAudio?.effect('1');
 			this.moving = { from: from, to: { c: this.hole.c, r: this.hole.r },
 				index: this.grid[from.r][from.c], t: 0 };
 			this.grid[from.r][from.c] = -1;

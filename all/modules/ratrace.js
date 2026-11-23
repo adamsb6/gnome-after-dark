@@ -245,6 +245,7 @@
 		this.order = [];
 		this.announced = 0;
 		this.phase = 'saddle';
+		window.AfterDarkAudio?.music('tellintr', {loop: false});
 		this.clock = 0;
 		this.photo = false;
 	};
@@ -334,6 +335,7 @@
 			var ready = this.rats.every(function (rr) { return rr.s >= rr.gate; });
 			if (ready && this.announced >= LANES && this.clock > 7) {
 				this.phase = 'race';
+				window.AfterDarkAudio?.music('tellloop');
 				this.clock = 0;
 			}
 		}
@@ -378,6 +380,7 @@
 		}
 		if (this.phase === 'race' && this.order.length >= LANES) {
 			this.phase = 'results';
+			window.AfterDarkAudio?.music('tellend', {loop: false});
 			this.clock = 0;
 		}
 		if (this.phase === 'results' && this.clock > 5) { this.newRace(); }

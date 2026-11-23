@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.adamsb6.after-dark",
   "name": "After Dark",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "Brandon Adams",
   "description": "Configure and preview the classic After Dark screensavers. Requires the omarchy-after-dark companion package.",
   "kinds": ["bar-widget"],

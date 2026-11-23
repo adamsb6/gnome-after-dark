@@ -146,7 +146,8 @@ ApplicationWindow {
                         Button { text: qsTr("Preview fullscreen"); onClicked: backend.preview() }
                     }
                     Rectangle {
-                        Layout.fillWidth: true; Layout.preferredHeight: Math.min(240, win.height * 0.28)
+                        visible: win.height >= 760
+                        Layout.fillWidth: true; Layout.preferredHeight: Math.min(180, win.height * 0.20)
                         color: "black"; border.color: theme.border; border.width: 1; radius: theme.radius
                         WebEngineView {
                             id: preview
@@ -184,7 +185,7 @@ ApplicationWindow {
                                     id: fieldRow
                                     required property var modelData
                                     Layout.fillWidth: true
-                                    Label { text: fieldRow.modelData.label; textFormat: Text.PlainText; Layout.preferredWidth: 180; wrapMode: Text.WordWrap }
+                                    Label { text: qsTr(fieldRow.modelData.label); textFormat: Text.PlainText; Layout.preferredWidth: 180; wrapMode: Text.WordWrap }
                                     CheckBox {
                                         visible: fieldRow.modelData.type === "boolean"
                                         checked: backend.value(fieldRow.modelData.name) === "yes"
@@ -215,6 +216,13 @@ ApplicationWindow {
             RowLayout {
                 CheckBox { objectName: "real-screen"; text: qsTr("Use my real screen for desktop effects"); checked: backend.realScreen; onToggled: backend.realScreen = checked }
                 Label { text: qsTr("May show sensitive content until dismissed. Captures stay in memory."); color: theme.secondary; font.pixelSize: 11; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            }
+            RowLayout {
+                CheckBox { objectName: "audio-enabled"; text: qsTr("Play original audio"); checked: !backend.muted; onToggled: backend.muted = !checked }
+                Slider { objectName: "audio-volume"; Layout.preferredWidth: 160; from: 0; to: 1; value: backend.volume; onMoved: backend.volume = value; enabled: !backend.muted }
+                Label { text: qsTr("Volume %1%").arg(Math.round(backend.volume * 100).toLocaleString(Qt.locale(), 'f', 0)); color: theme.secondary }
+                Item { Layout.fillWidth: true }
+                Label { text: (translator.language, backend.audioStatus); color: theme.secondary; font.pixelSize: 11 }
             }
             RowLayout {
                 CheckBox { text: qsTr("Shuffle on each start"); checked: backend.shuffle; onToggled: backend.shuffle = checked }

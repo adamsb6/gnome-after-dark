@@ -138,6 +138,7 @@
 			var b = this.crew[i];
 			if (b.state === 'bounce' || b.state === 'pause') {
 				if (Math.random() < this.chance * dt) {
+					window.AfterDarkAudio?.effect('2');
 					b.state = 'boom';
 					b.frame = 0;
 					continue;
@@ -177,6 +178,7 @@
 			} else if (b.state === 'drop') {
 				b.drop += dt / DROP;
 				if (b.drop >= 1) {
+					window.AfterDarkAudio?.effect('1');
 					b.state = 'puddle';
 					b.wait = SPLAT;
 				}

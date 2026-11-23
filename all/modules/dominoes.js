@@ -196,6 +196,7 @@
 		});
 		var choice = opts[0], tile = hand[choice.i];
 		hand.splice(choice.i, 1);
+		window.AfterDarkAudio?.effect('1');
 		var sc = this.sc, L = STEP_L * sc, S = STEP_S * sc, dbl = tile.a === tile.b, spot, rect;
 		if (!this.ends) {
 			/* The first tile goes down anywhere, across, with room round it. */

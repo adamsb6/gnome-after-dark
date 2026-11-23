@@ -60,7 +60,7 @@ Omarchy's screensaver app ID so the normal lock command terminates it.
 After an Omarchy update, run `omarchy-after-dark integration enable` to refresh the
 idle clone from the new installed service. The installer refuses an unfamiliar launcher implementation
 and leaves existing files intact. It also refuses to replace another enabled idle
-clone. The package never authenticates or replaces the lock screen.
+clone. Idle integration preserves Omarchy's authentication. The optional lock overlay is described below.
 
 
 **Show screensaver when locked** enables a separate user-owned clone of the native
@@ -146,11 +146,11 @@ until the animation is dismissed.
 Interactive modules are displayed as screensavers: normal fullscreen input dismisses
 them. These are candidates for later fidelity work.
 
-Audio assets and playback cues are deferred. The settings schema already reserves
-output mute/volume, every module has a versioned audio manifest, and both player
-and preview use a shared cue API with single-output ownership. Adding original
-soundtracks later does not require replacing the player or configuration model.
-See [docs/audio.md](docs/audio.md) for the extension contract.
+Original audio is now opt-in through **Play original audio** and Volume. The first
+playback pass covers 25 entries, with 586 imported assets available for further
+cue restoration. The settings thumbnail stays silent and one fullscreen output
+owns audio. See [docs/audio.md](docs/audio.md) for playback coverage, reproducible
+extraction, and the 10th Anniversary / Totally Twisted assets still needed.
 
 ## Remove
 
@@ -170,6 +170,6 @@ Saved module settings are retained.
 
 ## Licensing
 
-Code is MIT; original Berkeley Systems artwork keeps upstream's separate copyright
+Code is MIT; original Berkeley Systems artwork and audio keep upstream's separate copyright
 treatment. See [LICENSE](LICENSE), [NOTICE](NOTICE), the original notices alongside
 assets, and [upstream's license explanation](docs/upstream.md#license).

@@ -203,6 +203,13 @@
 		if (this.x + size.w > w) { this.x = Math.max(0, w - size.w); this.vx = -Math.abs(this.vx); }
 		if (this.y + size.h > h) { this.y = Math.max(0, h - size.h); this.vy = -Math.abs(this.vy); }
 		var now = new Date();
+		var second = Math.floor(now.getTime() / 1000);
+		if (this.lastSecond !== undefined && second !== this.lastSecond) {
+			var sounds = window.AfterDarkAudio?.setting('sounds', 'both');
+			if (sounds === 'both' || sounds === 'ticks') { window.AfterDarkAudio?.effect('1000'); }
+			if ((sounds === 'both' || sounds === 'chimes') && now.getMinutes() === 0 && now.getSeconds() === 0) { window.AfterDarkAudio?.effect('1007'); }
+		}
+		this.lastSecond = second;
 		if (this.type === 'melting digital') {
 			this.digital(ctx, this.x, this.y, now, dt);
 		} else {

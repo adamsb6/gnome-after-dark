@@ -1,5 +1,5 @@
-After Dark and its original artwork are © 1989–1998 Berkeley Systems, Inc.
-Original sprites, images, and other original assets retain upstream's copyright
+After Dark and its original artwork, music, and sound effects are © 1989–1998 Berkeley Systems, Inc.
+Original sprites, images, music, sounds, and other original assets retain upstream's copyright
 treatment. The code's MIT license grants no rights to those assets.
 
 The HTML, CSS and JavaScript originate in Bryan Braun's after-dark-css and
@@ -11,3 +11,9 @@ upstream README for the original font attribution and licensing statements.
 
 Generated idle integrations copy the locally installed Omarchy service (MIT,
 Omarchy contributors) and change only its screensaver launcher.
+
+Audio was extracted from a user-supplied After Dark 4.0 Deluxe disc. Original
+asset copyrights remain separate from the MIT code license. MIDI arrangements
+are rendered with TiMidity++ and the FluidR3 GM instruments; they may sound
+different from the original computer's MIDI synthesizer. FluidR3 is copyright
+2000–2002, 2008 Frank Wen (MIT); its notice is in all/audio/LICENSE.FluidR3.

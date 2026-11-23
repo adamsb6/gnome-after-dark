@@ -160,6 +160,7 @@
 	};
 
 	LunaticFringe.prototype.boom = function (x, y, n, colour) {
+		window.AfterDarkAudio?.effect('2');
 		for (var i = 0; i < n; i += 1) {
 			var a = rand(0, TAU), v = rand(30, 160) * this.s;
 			this.bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: rand(0.4, 1.1), c: colour || pick(['#ffd040', '#ff6020', '#ffffff']) });
@@ -171,6 +172,7 @@
 	}
 
 	LunaticFringe.prototype.fire = function (from, a, mine, size) {
+		window.AfterDarkAudio?.effect(mine ? '7' : '16');
 		var v = (mine ? 380 : 200) * this.s;
 		this.shots.push({ x: from.x + Math.sin(a) * 18 * this.s, y: from.y - Math.cos(a) * 18 * this.s,
 			vx: Math.sin(a) * v + (from.vx || 0), vy: -Math.cos(a) * v + (from.vy || 0), t: 1.4, mine: mine, size: size || 1 });
@@ -509,6 +511,7 @@
 	};
 
 	LunaticFringe.prototype.hit = function () {
+		window.AfterDarkAudio?.effect('10');
 		var sh = this.ship;
 		if (sh.shield > 0) { return; }
 		this.boom(sh.x, sh.y, 60, '#88aaff');

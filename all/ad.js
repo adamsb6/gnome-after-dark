@@ -260,16 +260,19 @@
   Screen.prototype.run = function (step) {
     var self = this;
     var last = 0;
+    global.AfterDarkAudio?.start(this.host);
     function tick(now) {
       var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
       last = now;
       step(dt, self.ctx, self.width, self.height);
+      global.AfterDarkAudio?.advance(dt);
       self._raf = global.requestAnimationFrame(tick);
     }
     this._raf = global.requestAnimationFrame(tick);
   };
 
   Screen.prototype.stop = function () {
+    global.AfterDarkAudio?.stopAll();
     if (this._raf) { global.cancelAnimationFrame(this._raf); this._raf = 0; }
     global.removeEventListener('resize', this._onResize);
   };

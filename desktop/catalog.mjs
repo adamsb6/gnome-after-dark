@@ -16,6 +16,7 @@ function declaration(name, end) {
 const savers = declaration('SAVERS', 'var list =');
 const options = declaration('OPTIONS', '/** What the user has picked');
 const audio = JSON.parse(readFileSync(resolve(root, 'desktop/audio-manifests.json'), 'utf8'));
+const playback = JSON.parse(readFileSync(resolve(root, 'desktop/audio-playback.json'), 'utf8'));
 const modules = savers.map(s => {
   const id = s.file.replace(/^all\//, '').replace(/\.html$/, '');
   if (!/^[a-z0-9-]+$/.test(id) || !existsSync(resolve(root, s.file))) throw Error(`Invalid page ${s.file}`);
@@ -29,11 +30,24 @@ const modules = savers.map(s => {
       default: o.check ? (!['no', 'off', 'false'].includes(value) ? 'yes' : 'no') : value,
       values, editable: s.js === 'messages' && o.name === 'message'};
   });
+  const sound = audio.modules[id];
+  const choice = (name, label, values, value) => ({name, label, type: 'choice', values, default: value, editable: false});
+  if (sound && playback.modules[id] && Object.values(sound.cues).some(c => !c.music) && !['hula', 'toasters-40', 'ratrace', 'ybyh'].includes(id))
+    fields.push({name: 'sound', label: 'Sound effects', type: 'boolean', default: 'yes', values: [], editable: false});
+  if (['points', 'slowburn', 'swirling'].includes(id))
+    fields.push(choice('music', 'Music duration', ['always', 'never', '1 min.', '2 min.', '5 min.', '30 min.'], 'always'));
+  if (['ratrace', 'ybyh'].includes(id))
+    fields.push(choice('music', 'Music', ['never', 'once', 'twice', 'always'], id === 'ratrace' ? 'never' : 'always'));
+  if (id === 'toasters') {
+    fields.push(choice('music', 'Music', ['never', 'once', 'twice', 'thrice', 'always'], 'once'));
+    fields.push(choice('song', 'Song type', ['anthem', 'wagner'], 'anthem'));
+  }
+  if (id === 'clocks') fields.push(choice('sounds', 'Sounds', ['both', 'ticks', 'chimes', 'neither'], 'both'));
   const page = readFileSync(resolve(root, s.file), 'utf8');
   const usesDesktop = Array.from(page.matchAll(/<script[^>]*src="(modules\/[^"?]+)(?:\?[^"]*)?"/g))
     .some(m => /(?:AfterDark|AD)\.desktop\s*\(/.test(readFileSync(resolve(root, 'all', m[1]), 'utf8')));
   return {id, name: s.name, file: s.file, edition: s.tag || 'CSS recreation', usesDesktop,
-    kind: s.kind, fields, audio: {version: 1, cues: audio.modules[id]?.cues || {}}};
+    kind: s.kind, fields, audio: {version: 1, moduleId: id, playback: playback.modules[id] || '', cues: sound?.cues || {}}};
 });
 const output = JSON.stringify({schemaVersion: 1, modules}, null, 2) + '\n';
 const target = resolve(root, 'desktop/catalog.json');

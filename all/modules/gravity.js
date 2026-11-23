@@ -113,6 +113,7 @@
 		}
 		b.y = b.apex + b.fall;
 		if (!b.rising && b.y >= floor) {
+			window.AfterDarkAudio?.effect('1');
 			var height = (floor - b.apex) * KEEP;
 			if (height < DONE) {
 				b.y = floor;

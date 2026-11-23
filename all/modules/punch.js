@@ -74,6 +74,7 @@
 	};
 
 	PunchOut.prototype.punch = function () {
+		window.AfterDarkAudio?.effect('1');
 		var shape = this.shape === 4 ? Math.floor(Math.random() * 4) : this.shape;
 		var u = this.unit * rand(0.8, 1.2);
 		var pw = u, ph = u;

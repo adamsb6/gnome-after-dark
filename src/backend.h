@@ -26,6 +26,9 @@ class Backend : public QObject {
     Q_PROPERTY(bool integrationKnown READ integrationKnown NOTIFY integrationChanged)
     Q_PROPERTY(int idleTimeout READ idleTimeout WRITE setIdleTimeout NOTIFY integrationChanged)
     Q_PROPERTY(bool realScreen READ realScreen WRITE setRealScreen NOTIFY changed)
+    Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY changed)
+    Q_PROPERTY(double volume READ volume WRITE setVolume NOTIFY changed)
+    Q_PROPERTY(QString audioStatus READ audioStatus NOTIFY changed)
 public:
     Backend(const QString &root, const QString &configPath = {}, QObject *parent = nullptr, const QStringList &integrationCommand = {});
     QVariantList modules() const;
@@ -47,6 +50,11 @@ public:
     int idleTimeout() const { return m_idleTimeout; }
     void setIdleTimeout(int seconds);
     bool realScreen() const;
+    bool muted() const;
+    double volume() const;
+    QString audioStatus() const;
+    void setMuted(bool value);
+    void setVolume(double value);
     bool usesDesktop() const { return module().value("usesDesktop").toBool(); }
     void setDesktopFrameAvailable(bool value) { m_desktopFrame = value; }
     void setRealScreen(bool enabled);

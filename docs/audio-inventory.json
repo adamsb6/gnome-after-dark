@@ -1,0 +1,719 @@
+{
+  "source": "After Dark 4.0 Deluxe / ADE/FILES",
+  "midiRenderer": "TiMidity++ 2.15.0 / FluidR3 GM / 44100 Hz / Vorbis quality 4",
+  "modules": [
+    {
+      "id": "toasters",
+      "name": "Flying Toasters",
+      "source": "CLASSIC/TOAST3.AD",
+      "waves": 0,
+      "midi": [
+        "CLASSIC/MUSIC/VALKYRIE.MID",
+        "CLASSIC/MUSIC/OMTW.MID"
+      ]
+    },
+    {
+      "id": "toasters-2",
+      "name": "Flying Toasters (1990)",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "toasters-40",
+      "name": "Flying Toasters!",
+      "source": "AD40/TOASTERS.AD",
+      "waves": 13,
+      "midi": [
+        "AD40/TOASTERS.MID",
+        "AD40/BABY.MID"
+      ]
+    },
+    {
+      "id": "toaster-2k",
+      "name": "Toaster 2K",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "toilets",
+      "name": "Flying Toilets",
+      "source": "CLASSIC/TOILETS.AD",
+      "waves": 6,
+      "midi": []
+    },
+    {
+      "id": "marbles",
+      "name": "Marbles",
+      "source": "CLASSIC/MARBLES2.AD",
+      "waves": 4,
+      "midi": []
+    },
+    {
+      "id": "marbles-tilt",
+      "name": "Marbles (Tilt)",
+      "source": "CLASSIC/MARBLES2.AD",
+      "waves": 4,
+      "midi": []
+    },
+    {
+      "id": "flocks",
+      "name": "Flocks",
+      "source": "CLASSIC/FLOCKS.AD",
+      "waves": 4,
+      "midi": []
+    },
+    {
+      "id": "rebound",
+      "name": "Rebound",
+      "source": "CLASSIC/REBOUND.AD",
+      "waves": 4,
+      "midi": []
+    },
+    {
+      "id": "bogglins",
+      "name": "Bogglins",
+      "source": "CLASSIC/BOGGLINS.AD",
+      "waves": 5,
+      "midi": []
+    },
+    {
+      "id": "om",
+      "name": "Om Appliances",
+      "source": "CLASSIC/OM.AD",
+      "waves": 2,
+      "midi": []
+    },
+    {
+      "id": "gravity",
+      "name": "Gravity",
+      "source": "CLASSIC/GRAVITY.AD",
+      "waves": 1,
+      "midi": []
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "source": "CLASSIC/SNAKE.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "zot",
+      "name": "Zot!",
+      "source": "CLASSIC/ZOT.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "draino",
+      "name": "Down the Drain",
+      "source": "CLASSIC/DRAINO.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "shapes",
+      "name": "Shapes",
+      "source": "CLASSIC/SHAPES.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "spheres",
+      "name": "Spheres",
+      "source": "CLASSIC/SPHERES.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "starry-night",
+      "name": "Starry Night",
+      "source": "ENGINE/STARRYNI.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "warp-ad",
+      "name": "Warp!",
+      "source": "CLASSIC/WARP.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "hardrain",
+      "name": "Hard Rain",
+      "source": "CLASSIC/RAIN.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "globe-ad",
+      "name": "Globe",
+      "source": "CLASSIC/GLOBE.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "messages-ad",
+      "name": "Messages",
+      "source": "CLASSIC/MESSAGE3.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "mandelbrot",
+      "name": "Mandelbrot",
+      "source": "CLASSIC/MANDELBR.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "source": "CLASSIC/ROSE.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "spiral",
+      "name": "Spiral Gyra",
+      "source": "CLASSIC/SPIRAL.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "string",
+      "name": "String Theory",
+      "source": "CLASSIC/STRING.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "tunnel",
+      "name": "Tunnel",
+      "source": "CLASSIC/TUNNEL.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "zoom",
+      "name": "Zooommm!",
+      "source": "CLASSIC/ZOOM.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "spot",
+      "name": "Spotlight",
+      "source": "CLASSIC/SPOT.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "punch",
+      "name": "Punch Out",
+      "source": "CLASSIC/PUNCH.AD",
+      "waves": 1,
+      "midi": []
+    },
+    {
+      "id": "puzzle",
+      "name": "Puzzle",
+      "source": "CLASSIC/PUZZLE.AD",
+      "waves": 1,
+      "midi": []
+    },
+    {
+      "id": "worms",
+      "name": "Can of Worms",
+      "source": "CLASSIC/WORMS.AD",
+      "waves": 3,
+      "midi": []
+    },
+    {
+      "id": "einstein",
+      "name": "Einstein",
+      "source": "CLASSIC/EINSTEIN.AD",
+      "waves": 8,
+      "midi": []
+    },
+    {
+      "id": "nonsense",
+      "name": "Nonsense",
+      "source": "CLASSIC/NONSENSE.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "dosshell",
+      "name": "DOS Shell",
+      "source": "CLASSIC/DOSSHELL.AD",
+      "waves": 5,
+      "midi": []
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturnes",
+      "source": "CLASSIC/NOCTURNE.AD",
+      "waves": 2,
+      "midi": []
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow",
+      "source": "CLASSIC/MEADOW.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "frost",
+      "name": "Frost and Fire",
+      "source": "CLASSIC/FROST.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "photon",
+      "name": "Photon",
+      "source": "CLASSIC/PHOTON.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "sunburst",
+      "name": "Sunburst",
+      "source": "CLASSIC/SUNBURST.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "vertigo",
+      "name": "Vertigo",
+      "source": "CLASSIC/VERTIGO.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "stained",
+      "name": "Stained Glass",
+      "source": "CLASSIC/STAINED.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "strange",
+      "name": "Strange Attractors",
+      "source": "CLASSIC/STRANGE.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "geobounce",
+      "name": "GeoBounce",
+      "source": "CLASSIC/GEOBOUNC.AD",
+      "waves": 2,
+      "midi": []
+    },
+    {
+      "id": "spin",
+      "name": "Spin Brush",
+      "source": "CLASSIC/SPIN.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "satori",
+      "name": "Satori",
+      "source": "CLASSIC/SATORI.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "boris",
+      "name": "Boris",
+      "source": "CLASSIC/BORIS.AD",
+      "waves": 4,
+      "midi": []
+    },
+    {
+      "id": "mowin",
+      "name": "Mowin\u2019 Man",
+      "source": "CLASSIC/MOWIN.AD",
+      "waves": 1,
+      "midi": []
+    },
+    {
+      "id": "clocks",
+      "name": "Clocks",
+      "source": "CLASSIC/CLOCKS3.AD",
+      "waves": 2,
+      "midi": []
+    },
+    {
+      "id": "dominoes",
+      "name": "Dominoes",
+      "source": "CLASSIC/DOMINOES.AD",
+      "waves": 1,
+      "midi": []
+    },
+    {
+      "id": "modern",
+      "name": "Modern Art",
+      "source": "CLASSIC/MODERN.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "slide",
+      "name": "SlideShow",
+      "source": "CLASSIC/SLIDE.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "artist",
+      "name": "Artist",
+      "source": "CLASSIC/ARTIST.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "mountains",
+      "name": "Mountains",
+      "source": "CLASSIC/MOUNTAIN.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "fractal",
+      "name": "Fractal Forest",
+      "source": "CLASSIC/FRACTAL.AD",
+      "waves": 8,
+      "midi": []
+    },
+    {
+      "id": "nirvana",
+      "name": "Nirvana",
+      "source": "CLASSIC/NIRVANA.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "drawmorph",
+      "name": "DrawMorph",
+      "source": "CLASSIC/WMORPH.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "confetti",
+      "name": "Confetti Factory",
+      "source": "CLASSIC/CONFETTI.AD",
+      "waves": 3,
+      "midi": []
+    },
+    {
+      "id": "daredevil",
+      "name": "Daredevil Dan",
+      "source": "CLASSIC/DAREDEVI.AD",
+      "waves": 14,
+      "midi": []
+    },
+    {
+      "id": "ratrace",
+      "name": "Rat Race",
+      "source": "CLASSIC/RATRACE.AD",
+      "waves": 2,
+      "midi": [
+        "CLASSIC/MUSIC/TELLINTR.MID",
+        "CLASSIC/MUSIC/TELLLOOP.MID",
+        "CLASSIC/MUSIC/TELLEND.MID"
+      ]
+    },
+    {
+      "id": "ybyh",
+      "name": "You Bet Your Head",
+      "source": "CLASSIC/YBYH.AD",
+      "waves": 12,
+      "midi": [
+        "CLASSIC/MUSIC/YBYHTHEM.MID",
+        "CLASSIC/MUSIC/YBYHCLCK.MID",
+        "CLASSIC/MUSIC/YBYHWIN.MID"
+      ]
+    },
+    {
+      "id": "lunatic",
+      "name": "Lunatic Fringe",
+      "source": "CLASSIC/LUNATIC.AD",
+      "waves": 21,
+      "midi": []
+    },
+    {
+      "id": "aqua",
+      "name": "Aquatic Realm",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "fishpro",
+      "name": "Fish Pro",
+      "source": "CLASSIC/FISHPRO.AD",
+      "waves": 1,
+      "midi": []
+    },
+    {
+      "id": "fish-world",
+      "name": "Fish World",
+      "source": "AD40/FISH.AD",
+      "waves": 11,
+      "midi": []
+    },
+    {
+      "id": "bugs",
+      "name": "Bugs",
+      "source": "CLASSIC/BUGS.AD",
+      "waves": 1,
+      "midi": []
+    },
+    {
+      "id": "rainforest",
+      "name": "Rainforest",
+      "source": "AD40/RAIN.AD",
+      "waves": 7,
+      "midi": []
+    },
+    {
+      "id": "bungee",
+      "name": "Bungee Roulette",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "cham",
+      "name": "Chameleon",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "toxic",
+      "name": "Toxic Swamp",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "phlegm",
+      "name": "Phlegm Boy",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "marbles-40",
+      "name": "Marbles!",
+      "source": "AD40/MARBLES.AD",
+      "waves": 32,
+      "midi": []
+    },
+    {
+      "id": "guernsey",
+      "name": "Guernsey Madness",
+      "source": "AD40/GUERNSEY.AD",
+      "waves": 6,
+      "midi": []
+    },
+    {
+      "id": "ray",
+      "name": "Ray",
+      "source": "CLASSIC/RAY.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "baddog",
+      "name": "Bad Dog!",
+      "source": "CLASSIC/BADDOG3.AD",
+      "waves": 20,
+      "midi": []
+    },
+    {
+      "id": "baddog-40",
+      "name": "Bad Dog! (4.0)",
+      "source": "AD40/BADDOG.AD",
+      "waves": 34,
+      "midi": []
+    },
+    {
+      "id": "swans",
+      "name": "Swan Lake",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "mboris",
+      "name": "Mowin\u2019 Boris",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "franken",
+      "name": "FrankenScreen",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "mimehunt",
+      "name": "Mime Hunt",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "mikes",
+      "name": "Mike\u2019s So-called Life",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "voyeur",
+      "name": "Voyeur",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Agents",
+      "source": "AD40/SHADOW.AD",
+      "waves": 6,
+      "midi": []
+    },
+    {
+      "id": "out",
+      "name": "Out \u2019n About",
+      "source": "AD40/OUT.AD",
+      "waves": 43,
+      "midi": []
+    },
+    {
+      "id": "superguy",
+      "name": "Super Guy",
+      "source": "AD40/SUPERGUY.AD",
+      "waves": 25,
+      "midi": []
+    },
+    {
+      "id": "hula",
+      "name": "Hula Twins",
+      "source": "AD40/HULA.AD",
+      "waves": 22,
+      "midi": []
+    },
+    {
+      "id": "cyber",
+      "name": "CYb3r W@t",
+      "source": "AD40/CYBER.AD",
+      "waves": 21,
+      "midi": []
+    },
+    {
+      "id": "life",
+      "name": "Life & All",
+      "source": "AD40/LIFE.AD",
+      "waves": 40,
+      "midi": []
+    },
+    {
+      "id": "rodger",
+      "name": "Rodger Dodger",
+      "source": "AD40/RODGER.AD",
+      "waves": 21,
+      "midi": []
+    },
+    {
+      "id": "rps",
+      "name": "Rock Paper Scissors",
+      "source": "AD40/RPS.AD",
+      "waves": 37,
+      "midi": []
+    },
+    {
+      "id": "critic",
+      "name": "Art Critic",
+      "source": "AD40/CRITIC.AD",
+      "waves": 19,
+      "midi": []
+    },
+    {
+      "id": "time",
+      "name": "Time Flies",
+      "source": "AD40/TIME.AD",
+      "waves": 39,
+      "midi": []
+    },
+    {
+      "id": "messages-40",
+      "name": "Messages 4.0",
+      "source": "AD40/MESSAGES.AD",
+      "waves": 59,
+      "midi": []
+    },
+    {
+      "id": "turtle",
+      "name": "Magic Turtle",
+      "source": "AD40/TURTLE.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "points",
+      "name": "Points of View",
+      "source": "AD40/POINTS.AD",
+      "waves": 0,
+      "midi": [
+        "AD40/3DMINOR.MID"
+      ]
+    },
+    {
+      "id": "slowburn",
+      "name": "Slow Burn",
+      "source": "AD40/SLOWBURN.AD",
+      "waves": 0,
+      "midi": [
+        "AD40/FIREBOMB.MID"
+      ]
+    },
+    {
+      "id": "swirling",
+      "name": "Swirling Magic",
+      "source": "AD40/SWIRLING.AD",
+      "waves": 0,
+      "midi": [
+        "AD40/SEAPIXIE.MID"
+      ]
+    },
+    {
+      "id": "psycho",
+      "name": "Psycho Deli",
+      "source": "AD40/PSYCHO.AD",
+      "waves": 0,
+      "midi": []
+    },
+    {
+      "id": "hall-of-fame",
+      "name": "Hall of Fame",
+      "source": null,
+      "waves": 0,
+      "midi": []
+    }
+  ]
+}

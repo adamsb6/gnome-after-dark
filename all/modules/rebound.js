@@ -116,6 +116,7 @@
 			ball.vy = -ball.vy;
 			hit = true;
 		}
+		if (hit) { window.AfterDarkAudio?.effect('1002'); }
 		if (hit && this.wobbly) {
 			var turn = rand(-WOBBLE, WOBBLE);
 			var cosine = Math.cos(turn);
@@ -142,6 +143,7 @@
 		if (closing <= 0) {
 			return;
 		}
+		window.AfterDarkAudio?.effect('1003');
 		var k = 2 * closing / (a.mass + b.mass);
 		a.vx -= k * b.mass * nx; a.vy -= k * b.mass * ny;
 		b.vx += k * a.mass * nx; b.vy += k * a.mass * ny;

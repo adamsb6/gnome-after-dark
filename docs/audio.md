@@ -1,53 +1,124 @@
-# Adding audio later
+# Audio restoration
 
-No audio assets are bundled and upstream's animations are silent. Preserve its music,
-sound and karaoke option values: those remain per-module controls, distinct from the
-global audio output settings. Settings schema version 1 already reserves:
+Audio is opt-in: enable **Play original audio**, adjust volume, then Apply.
+The settings thumbnail stays silent. Fullscreen preview, idle playback and the
+locked overlay use the saved/draft output preferences, with one audio owner across
+all monitors. Per-module Music, Song type, Sounds and Sound effects controls apply
+alongside the output controls. The panel reports the selected module's current
+audio coverage; unconnected modules stay silent.
 
-```json
-"audio": { "muted": true, "volume": 0.7 }
+The first playback pass covers **25 entries**: eight with music and seventeen
+with effects. Effects follow animation events (slides, impacts, typing, chalk,
+mowing and shots), rather than a timer that plays arbitrary recordings. Some
+modules have only part of their effects connected. Music includes the original
+Flying Toasters themes, adult/baby 4.0 toaster songs, Hula Twins, Points of View,
+Slow Burn, Swirling Magic, Rat Race and You Bet Your Head. Music duration controls
+are honored; Toasters Pro also supports one/two/three repetitions and the
+anthem/Wagner choice. Rat Race and You Bet Your Head restore their Never/Once/
+Twice/Always preferences (counted per musical cue). The duration picker for Points
+of View, Slow Burn and Swirling Magic is a desktop addition; their Windows
+modules instead offered a MIDI file chooser. Audio timing follows the reconstructed browser animations;
+this does not claim an exact emulation of the Windows sound scheduler or MIDI
+synthesizer. Toaster karaoke still uses upstream's visual timing.
+
+## What the supplied Deluxe disc contains
+
+`tools/adaudio.py` recovered **573 unique WAV resources and 13 MIDI files** from
+After Dark 4.0 Deluxe's `ADE/FILES` tree: **586 playable Ogg Vorbis assets** for
+**49 catalog entries**. The Classic pack is included on this disc. Both Marbles
+entries share one set of four sounds. The import includes effects whose scene
+cue timing is still being restored; importing an asset does not make its playback
+complete. See the [per-module inventory](audio-inventory.json) and
+[playback coverage](audio-coverage.md) for that distinction.
+
+The importer reads NE/PE resources without running the Windows programs, trims
+NE resource padding using the RIFF length, and converts PCM/IMA ADPCM WAVs with
+ffmpeg. It preserves resource IDs, typed resource names, source hashes and decoded
+durations in `desktop/audio-manifests.json`. Names use both resource type and ID:
+a bitmap and a sound can have the same number. No source installer or disc image
+is copied into this repository.
+
+MIDI needs a synthesizer, so the imported tracks are rendered at 44.1 kHz with
+TiMidity++ 2.15.0 and FluidR3 GM, then encoded to Vorbis quality 4. The notes and
+arrangements come from the disc; the instruments can differ from the original
+PC's MIDI device. Runtime playback needs no MIDI synthesizer, soundfont, ffmpeg
+or Windows compatibility layer. The FluidR3 instrument notice is bundled at
+`all/audio/LICENSE.FluidR3`; original After Dark audio keeps the same separate
+copyright treatment as the artwork (see NOTICE).
+
+To reproduce the import, extract the archive and ISO into a scratch directory
+using bsdtar, preserving the `ADE/FILES` tree, then run:
+
+```sh
+python tools/adaudio.py /scratch/ADE/FILES \
+  --timidity /path/to/timidity --soundfont /path/to/FluidR3_GM.sf2
+node desktop/catalog.mjs
 ```
 
-The native host injects `desktop/audio.js` at document creation, configures output,
-and registers the selected module's versioned cue manifest. A module never needs
-to know whether it is in the settings preview, fullscreen preview, or on one of
-several monitors. The small preview has no audio ownership. Fullscreen preview
-and the first fullscreen output own audio; other outputs cannot play it. Changing
-pages, stopping playback, hiding the document, or disabling ownership stops voices.
+The importer overwrites only the generated audio files, manifest and inventory in
+this repository. Its input is read-only. `desktop/audio-playback.json` records the
+modules with event hooks; it is maintained separately from the extraction result.
 
-To add a soundtrack or effect:
+## Assets needed from other releases
 
-1. Put local assets under `all/art/<module>/audio/`.
-2. Add the cue to `desktop/audio-manifests.json`, keyed by stable catalog module ID:
+The most useful next source is a **complete Windows After Dark 10th Anniversary
+collection**, with its companion files, rather than isolated `.AD` modules.
+Upstream explicitly identifies these absent sources:
 
-   ```json
-   {
-     "schemaVersion": 1,
-     "modules": {
-       "toasters-40": {
-         "cues": {
-           "anthem": { "src": "art/toasters-40/audio/anthem.ogg", "loop": true }
-         }
-       }
-     }
-   }
-   ```
+- **Toaster 2K:** `Toast2k.ad` / `Toaster 2k.ad`, with their corresponding `Flying
+  Toasters.mid` / `Toasters2k.mid`. The two builds reference different filenames;
+  a 4.0 toaster song is not silently substituted.
+- **Hall of Fame:** `Hall of Fame.ad` **and `hof.srf`**. The music loops live with
+  the animated cards in the SRF, not just in the AD module.
+- **Aquatic Realm:** `Aqua.ad`, including its Sound resources and any companions.
 
-3. Run `node desktop/catalog.mjs` to refresh the shared catalog.
-4. Call `window.AfterDarkAudio?.play('anthem')` at the appropriate animation event,
-   and `.stop('anthem')` when its original Music setting expires. Calls return a
-   promise resolving to whether playback started; missing cues and muted output
-   return false. `.stopAll()` is available for scene changes. Registering a new
-   manifest replaces existing cues and stops old voices.
-5. Add the volume/mute UI when actual audio is available, retaining the existing
-   schema. Honor each module's original duration, soundtrack and sound-effect
-   controls alongside the global output controls.
+**After Dark Totally Twisted for Windows**, or a later collection containing its
+complete modules and support files, is needed for Bungee Roulette, Chameleon,
+Toxic Swamp, Phlegm Boy, Mowin' Boris, FrankenScreen, Mime Hunt, Mike's So-called
+Life and Voyeur. Their corresponding module files are `BUNGEE.AD`, `CHAM.AD`,
+`TOXIC.AD`, `PHLEGM_B.AD`, `MBORIS.AD`, `FRANKEN.AD`, `MIMEHUNT.AD`, `MIKES.AD`
+and `VOYEUR.AD`. Keep the adjacent MIDI/WAV files and sound DLLs as well.
+**Flying Toilets references `TT_SND.DLL` twice in the supplied binary.** Deluxe
+contains six inline WAV resources but no copy of that DLL, so the Twisted sound
+library is also needed to audit and restore its full sound set.
 
-Cue sources are resolved relative to the module's page. External assets are refused
-and the native player blocks external network requests. Qt WebEngine owns decoding
-and output, so no separate audio process or desktop-shell audio dependency is needed.
-Asset copyright treatment stays separate from the MIT code license, as upstream does.
+`SWANS.AD` (Swan Lake) and `Toast2.ad` (the 1990 toasters) are absent too. Their
+source audio has not been audited, so they are **unverified**, not assertions that
+another audio track is required. A matching earlier Windows collection, or the
+10th Anniversary archive used by upstream, would allow that check. Similarly,
+"no WAV/MIDI found on this disc" does not prove an original module was silent:
+it could use a shared library, a generated tone, or a file not yet identified.
+This inventory covers the 99 reconstructed entries in this project, not every
+licensed expansion ever sold under the After Dark name.
 
-Future requirements such as overlapping copies of one sound, synchronized music
-transitions, and seeking to choreography timestamps can extend this versioned bus
-without changing the native window or settings architecture.
+Release/module evidence is in the upstream source descriptions:
+[toaster-2k.js](https://github.com/Vortitron/after-dark/blob/gh-pages/all/modules/toaster-2k.js),
+[hall-of-fame.js](https://github.com/Vortitron/after-dark/blob/gh-pages/all/modules/hall-of-fame.js),
+[aqua.js](https://github.com/Vortitron/after-dark/blob/gh-pages/all/modules/aqua.js),
+and [the extraction notes](https://github.com/Vortitron/after-dark/blob/gh-pages/tools/README.md).
+The supplied disc's missing-file comparison and WAV/MIDI counts are local findings.
+
+## Playback API
+
+The native host injects `desktop/audio.js` before module code, configures
+`{enabled, muted, volume}` and registers the selected versioned cue manifest.
+`enabled` expresses monitor ownership; a non-owning output never creates an audio
+context. The default persisted preferences remain `{muted: true, volume: 0.7}`.
+
+```js
+window.AfterDarkAudio?.effect('1'); // Short effect, overlapping copies allowed.
+window.AfterDarkAudio?.music('tellloop'); // Replace the current soundtrack.
+window.AfterDarkAudio?.stop('tellloop');
+```
+
+Cues are stable original resource IDs or lowercase MIDI stems. Sources are local
+URLs relative to the module page (`all/`), validated against the bundle's host,
+protocol and origin. The native player also blocks external network requests.
+Web Audio decodes each requested cue once, reuses buffers, mixes up to 24 voices
+and throttles repeated collisions. `play()` resolves to whether it started;
+missing/muted/unowned cues return false. Decode failures are reported in the
+console and diagnostic `status()`. Stop, mute, page hide and navigation cancel
+pending decodes as well as active voices, so audio cannot restart after dismissal.
+The small preview does not decode sounds. Music duration uses elapsed time even
+when frame rendering slows down. New releases can add cues and hooks without
+changing the native player, lock-surface architecture or settings schema.

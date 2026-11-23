@@ -16,6 +16,7 @@
 #include <QUrlQuery>
 #include <QCollator>
 #include <algorithm>
+#include <cmath>
 
 Backend::Backend(const QString &root, const QString &configPath, QObject *parent, const QStringList &integrationCommand)
     : QObject(parent), m_root(root), m_configPath(configPath.isEmpty()
@@ -72,6 +73,25 @@ QString Backend::edition() const { return module().value("edition").toString(); 
 bool Backend::shuffle() const { return m_draft.value("playback").toObject().value("shuffle").toBool(); }
 bool Backend::allMonitors() const { return m_draft.value("playback").toObject().value("allMonitors").toBool(true); }
 bool Backend::realScreen() const { return m_draft.value("playback").toObject().value("realScreen").toBool(false); }
+bool Backend::muted() const { return m_draft.value("audio").toObject().value("muted").toBool(true); }
+double Backend::volume() const { return m_draft.value("audio").toObject().value("volume").toDouble(0.7); }
+QString Backend::audioStatus() const {
+    const auto mode = module().value("audio").toObject().value("playback").toString();
+    if (mode == "music") return tr("Audio: music");
+    if (mode == "effects") return tr("Audio: effects");
+    if (mode == "partial") return tr("Audio: some effects");
+    return tr("Audio: not available yet");
+}
+void Backend::setMuted(bool value) {
+    if (muted() == value) return;
+    auto audio = m_draft.value("audio").toObject(); audio["muted"] = value;
+    m_draft["audio"] = audio; emit changed();
+}
+void Backend::setVolume(double value) {
+    if (!std::isfinite(value) || value < 0 || value > 1 || qFuzzyCompare(volume(), value)) return;
+    auto audio = m_draft.value("audio").toObject(); audio["volume"] = value;
+    m_draft["audio"] = audio; emit changed();
+}
 void Backend::setRealScreen(bool enabled) {
     auto playback = m_draft.value("playback").toObject(); playback["realScreen"] = enabled;
     m_draft["playback"] = playback; emit changed();

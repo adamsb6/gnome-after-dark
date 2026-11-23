@@ -164,6 +164,7 @@
 
 	/** Chalk for one character: the steps to draw, placed on the board. */
 	Einstein.prototype.chalk = function (code, x, y) {
+		window.AfterDarkAudio?.effect('3');
 		var gl = this.glyph(code), s = this.s * rand(1 - this.wobble * 0.02, 1 + this.wobble * 0.02);
 		var jx = rand(-1, 1) * this.wobble * 0.4 * this.s, jy = rand(-1, 1) * this.wobble * 0.5 * this.s;
 		var pts = [], px = 0, py = 0;
@@ -189,6 +190,7 @@
 					var wrong = 97 + Math.floor(Math.random() * 26);
 					var bad = this.chalk(wrong, x, y);
 					bad.wrong = true;
+					window.AfterDarkAudio?.effect('7');
 					return bad;
 				}
 				this.col += 1;
@@ -215,6 +217,7 @@
 
 	/** Rub out a patch: the board is plain black, so it is simply gone. */
 	Einstein.prototype.rub = function (x, y, w, h) {
+		window.AfterDarkAudio?.effect('5', {cooldown: 0.3});
 		var g = this.board.getContext('2d');
 		g.fillStyle = BOARD;
 		g.fillRect(x, y, w, h);

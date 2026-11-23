@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "modules": {
+    "toasters": "music", "toasters-40": "music", "hula": "music",
+    "points": "music", "slowburn": "music", "swirling": "music",
+    "ratrace": "music", "ybyh": "music",
+    "gravity": "effects", "puzzle": "effects", "punch": "effects",
+    "dominoes": "effects", "mowin": "effects", "bugs": "effects", "fishpro": "effects",
+    "nocturne": "partial", "rebound": "partial", "bogglins": "partial",
+    "marbles": "partial", "marbles-tilt": "partial", "dosshell": "partial",
+    "einstein": "partial", "lunatic": "partial", "geobounce": "partial", "clocks": "effects"
+  }
+}
