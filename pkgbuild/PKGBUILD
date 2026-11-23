@@ -1,6 +1,6 @@
 pkgname=omarchy-after-dark
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Classic After Dark screensavers with native settings and Omarchy integration'
 arch=('x86_64' 'aarch64')
 url='https://github.com/adamsb6/omarchy-after-dark'

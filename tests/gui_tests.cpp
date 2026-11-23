@@ -69,7 +69,17 @@ private slots:
             auto lockToggle = win->findChild<QQuickItem *>("lock-override"); QVERIFY(lockToggle);
             QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, lockToggle->mapToScene(QPointF(24, 24)).toPoint());
             QTRY_VERIFY(backend.lockOverride());
-            backend.setIdleTimeout(300);
+            auto timeout = win->findChild<QQuickItem *>("idle-timeout"); QVERIFY(timeout);
+            QCOMPARE(timeout->property("displayText").toString(), QString("2.5"));
+            QVERIFY(timeout->width() <= 110); QVERIFY(timeout->height() <= 34);
+            timeout->forceActiveFocus();
+            QTest::keyClick(win, Qt::Key_A, Qt::ControlModifier);
+            QTest::keyClick(win, Qt::Key_5); QTest::keyClick(win, Qt::Key_Return);
+            QTRY_COMPARE(backend.idleTimeout(), 300);
+            QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, timeout->mapToScene(QPointF(timeout->width() - 11, 8)).toPoint());
+            QTRY_COMPARE(backend.idleTimeout(), 360);
+            QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, timeout->mapToScene(QPointF(timeout->width() - 11, 24)).toPoint());
+            QTRY_COMPARE(backend.idleTimeout(), 300);
             QTRY_VERIFY(!backend.integrationBusy()); QTest::qWait(600);
             QFile idle(dir.filePath("idle.json")); QVERIFY(idle.open(QIODevice::ReadOnly));
             QCOMPARE(QJsonDocument::fromJson(idle.readAll()).object()["timeout"].toInt(), 300);
@@ -109,6 +119,8 @@ private slots:
             QCOMPARE(reload.selected(), QString("marbles")); QCOMPARE(reload.value("speed"), QString("fast"));
             QFile language(dir.filePath("language")); QVERIFY(language.open(QIODevice::WriteOnly)); language.write("da\n"); language.close();
             QTRY_COMPARE(translator.language(), QString("da"));
+            backend.setIdleTimeout(150);
+            QTRY_COMPARE(timeout->property("displayText").toString(), QString("2,5"));
             QTest::qWait(750); QVERIFY(win->grabWindow().save("/tmp/after-dark-danish.png"));
             win->close();
         }

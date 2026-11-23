@@ -21,7 +21,6 @@
   "Checking Omarchy…": "Kontrollerer Omarchy…",
   "Updating…": "Opdaterer…",
   "Start after": "Start efter",
-  "seconds of inactivity · 0 disables the screensaver": "sekunders inaktivitet · 0 slår pauseskærmen fra",
   "Show screensaver when locked": "Vis pauseskærm, når skærmen er låst",
   "Locks immediately. Activity reveals the password prompt.": "Låser straks. Aktivitet viser adgangskodefeltet.",
   "Use my real screen for desktop effects": "Brug min rigtige skærm til skrivebordseffekter",
@@ -37,5 +36,6 @@
   "Music duration": "Musikkens varighed",
   "Music": "Musik",
   "Song type": "Sangtype",
-  "Sounds": "Lyde"
+  "Sounds": "Lyde",
+  "minutes of inactivity · 0 disables the screensaver": "minutters inaktivitet · 0 slår pauseskærmen fra"
 }

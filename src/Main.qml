@@ -82,14 +82,45 @@ ApplicationWindow {
             RowLayout {
                 Label { text: qsTr("Start after") }
                 SpinBox {
+                    id: timeout
                     objectName: "idle-timeout"
-                    from: 0; to: 86400; stepSize: 30; editable: true
+                    from: 0; to: 86400; stepSize: 60; editable: true
                     value: backend.idleTimeout
                     enabled: backend.integrationKnown && !backend.integrationBusy
                     onValueModified: backend.idleTimeout = value
-                    Layout.preferredWidth: 165
+                    Layout.preferredWidth: 108; Layout.preferredHeight: 32
+                    implicitHeight: 32
+                    leftPadding: mirrored ? 26 : 8; rightPadding: mirrored ? 8 : 26
+                    topPadding: 0; bottomPadding: 0
+                    locale: { translator.language; return Qt.locale() }
+                    textFromValue: function(seconds, locale) {
+                        const decimals = seconds % 60 === 0 ? 0 : seconds % 6 === 0 ? 1 : 2
+                        return (seconds / 60).toLocaleString(locale, 'f', decimals)
+                    }
+                    valueFromText: function(text, locale) { return Math.round(Number.fromLocaleString(locale, text) * 60) }
+                    validator: DoubleValidator {
+                        bottom: 0; top: 1440; decimals: 2
+                        notation: DoubleValidator.StandardNotation
+                        locale: timeout.locale.name
+                    }
+                    background: Rectangle {
+                        color: theme.surface; radius: Math.min(4, theme.radius)
+                        border.color: timeout.activeFocus ? theme.accent : theme.border
+                    }
+                    up.indicator: Rectangle {
+                        x: timeout.mirrored ? 0 : timeout.width - width
+                        width: 22; height: timeout.height / 2
+                        color: timeout.up.pressed ? theme.selection : "transparent"
+                        Text { anchors.centerIn: parent; text: "▴"; color: timeout.enabled && timeout.value < timeout.to ? theme.foreground : theme.secondary; font.pixelSize: 12 }
+                    }
+                    down.indicator: Rectangle {
+                        x: timeout.mirrored ? 0 : timeout.width - width
+                        y: timeout.height / 2; width: 22; height: timeout.height / 2
+                        color: timeout.down.pressed ? theme.selection : "transparent"
+                        Text { anchors.centerIn: parent; text: "▾"; color: timeout.enabled && timeout.value > timeout.from ? theme.foreground : theme.secondary; font.pixelSize: 12 }
+                    }
                 }
-                Label { text: qsTr("seconds of inactivity · 0 disables the screensaver"); color: theme.secondary }
+                Label { text: qsTr("minutes of inactivity · 0 disables the screensaver"); color: theme.secondary }
                 Item { Layout.fillWidth: true }
             }
             RowLayout {

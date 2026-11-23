@@ -28,7 +28,8 @@ omarchy-after-dark open
 collection, launcher entry and icon. The package does not change your idle timers.
 Open **After Dark** in the application launcher, choose a module, and enable
 **Override Omarchy screensaver**. The switch shows the actual override state; turning
-it off restores Omarchy. Set **Start after** in seconds in the same window. The
+it off restores Omarchy. Set **Start after** in minutes in the same window
+(fractional minutes such as 2.5 are supported; 0 disables the screensaver). The
 override and timeout apply immediately; module and privacy choices use Apply.
 
 For the optional bar button:
