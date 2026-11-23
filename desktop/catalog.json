@@ -1,0 +1,5102 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "toasters",
+      "name": "Flying Toasters",
+      "file": "all/toasters.html",
+      "edition": "TOAST3.AD 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "objects",
+          "label": "Objects",
+          "type": "choice",
+          "default": "squadron",
+          "values": [
+            "squadron",
+            "flight",
+            "air wing",
+            "swarm"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "toasters-2",
+      "name": "Flying Toasters (1990)",
+      "file": "all/toasters-2.html",
+      "edition": "Toast2.ad 1990",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "flying-things",
+          "label": "Flying Things",
+          "type": "choice",
+          "default": "7",
+          "values": [
+            "7",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "editable": false
+        },
+        {
+          "name": "toast",
+          "label": "Toast",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "light",
+            "dark"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "toasters-40",
+      "name": "Flying Toasters!",
+      "file": "all/toasters-40.html",
+      "edition": "TOASTERS.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "objects",
+          "label": "Objects",
+          "type": "choice",
+          "default": "squadron",
+          "values": [
+            "squadron",
+            "flight",
+            "air wing",
+            "swarm"
+          ],
+          "editable": false
+        },
+        {
+          "name": "toasters",
+          "label": "Toasters",
+          "type": "choice",
+          "default": "adults",
+          "values": [
+            "adults",
+            "babies",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "music",
+          "label": "Music",
+          "type": "choice",
+          "default": "always",
+          "values": [
+            "always",
+            "never",
+            "1 min.",
+            "2 mins.",
+            "5 mins.",
+            "30 mins."
+          ],
+          "editable": false
+        },
+        {
+          "name": "display-karaoke",
+          "label": "Display Karaoke",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "toaster-2k",
+      "name": "Toaster 2K",
+      "file": "all/toaster-2k.html",
+      "edition": "Toast2k.ad 1999",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "objects",
+          "label": "Objects",
+          "type": "choice",
+          "default": "squadron",
+          "values": [
+            "squadron",
+            "flight",
+            "air wing",
+            "swarm"
+          ],
+          "editable": false
+        },
+        {
+          "name": "toasters",
+          "label": "Toasters",
+          "type": "choice",
+          "default": "adults",
+          "values": [
+            "adults",
+            "babies",
+            "random"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "toilets",
+      "name": "Flying Toilets",
+      "file": "all/toilets.html",
+      "edition": "TOILETS.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "crowd",
+          "label": "Crowd",
+          "type": "choice",
+          "default": "more",
+          "values": [
+            "more",
+            "few",
+            "lots more",
+            "not pretty",
+            "phew!"
+          ],
+          "editable": false
+        },
+        {
+          "name": "paper",
+          "label": "Paper",
+          "type": "choice",
+          "default": "white",
+          "values": [
+            "random",
+            "white",
+            "pastel",
+            "cow print"
+          ],
+          "editable": false
+        },
+        {
+          "name": "occupant",
+          "label": "Occupant",
+          "type": "choice",
+          "default": "nobody",
+          "values": [
+            "random",
+            "nobody",
+            "dumpin' dan",
+            "bessie",
+            "aaron"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "marbles",
+      "name": "Marbles",
+      "file": "all/marbles.html",
+      "edition": "MARBLES2.AD 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pins",
+          "label": "Pins",
+          "type": "choice",
+          "default": "many",
+          "values": [
+            "many",
+            "none",
+            "few",
+            "lots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "pin-size",
+          "label": "Pin Size",
+          "type": "choice",
+          "default": "big",
+          "values": [
+            "medium",
+            "x-small",
+            "big"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "slow",
+            "fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "redraw",
+          "label": "Redraw",
+          "type": "choice",
+          "default": "5 min",
+          "values": [
+            "5 min",
+            "10 sec",
+            "30 sec",
+            "1 min",
+            "10 min",
+            "30 min",
+            "1 hour",
+            "2 hours"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "marbles-tilt",
+      "name": "Marbles (Tilt)",
+      "file": "all/marbles-tilt.html",
+      "edition": "MARBLES2 + accel",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pins",
+          "label": "Pins",
+          "type": "choice",
+          "default": "many",
+          "values": [
+            "many",
+            "none",
+            "few",
+            "lots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "pin-size",
+          "label": "Pin Size",
+          "type": "choice",
+          "default": "big",
+          "values": [
+            "medium",
+            "x-small",
+            "big"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "slow",
+            "fast"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "flocks",
+      "name": "Flocks",
+      "file": "all/flocks.html",
+      "edition": "FLOCKS.AD 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "Flock",
+          "type": "choice",
+          "default": "birds",
+          "values": [
+            "birds",
+            "polliwogs",
+            "gnats",
+            "paparazzi",
+            "atoms",
+            "copters",
+            "dots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "small",
+            "large"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "rebound",
+      "name": "Rebound",
+      "file": "all/rebound.html",
+      "edition": "REBOUND.AD 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "ball-type",
+          "label": "Ball Type",
+          "type": "choice",
+          "default": "both",
+          "values": [
+            "both",
+            "plastic",
+            "metal"
+          ],
+          "editable": false
+        },
+        {
+          "name": "balls",
+          "label": "Balls",
+          "type": "choice",
+          "default": "lots more",
+          "values": [
+            "more",
+            "not many",
+            "lots more",
+            "bunches",
+            "oodles"
+          ],
+          "editable": false
+        },
+        {
+          "name": "wobbly",
+          "label": "Wobbly",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "bogglins",
+      "name": "Bogglins",
+      "file": "all/bogglins.html",
+      "edition": "BOGGLINS.AD 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "explosivity",
+          "label": "Explosivity",
+          "type": "choice",
+          "default": "volatile",
+          "values": [
+            "volatile",
+            "unstable",
+            "dangerous",
+            "evacuate!"
+          ],
+          "editable": false
+        },
+        {
+          "name": "twanginess",
+          "label": "Twanginess",
+          "type": "choice",
+          "default": "rich",
+          "values": [
+            "zesty",
+            "mild",
+            "rich",
+            "sharp"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "om",
+      "name": "Om Appliances",
+      "file": "all/om.html",
+      "edition": "OM.AD 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "entities",
+          "label": "Entities",
+          "type": "choice",
+          "default": "6",
+          "values": [
+            "6",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "editable": false
+        },
+        {
+          "name": "life-energy",
+          "label": "Life Energy",
+          "type": "choice",
+          "default": "3000 kwh",
+          "values": [
+            "3000 kwh",
+            "1000 kwh",
+            "2000 kwh",
+            "4000 kwh",
+            "5000 kwh"
+          ],
+          "editable": false
+        },
+        {
+          "name": "defrost",
+          "label": "Defrost",
+          "type": "choice",
+          "default": "very often",
+          "values": [
+            "often",
+            "never",
+            "rarely",
+            "occasionally",
+            "very often",
+            "almost always",
+            "constantly"
+          ],
+          "editable": false
+        },
+        {
+          "name": "washer-karma",
+          "label": "Washer Karma",
+          "type": "choice",
+          "default": "a little",
+          "values": [
+            "average",
+            "none",
+            "a little",
+            "some",
+            "lots",
+            "complete"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "gravity",
+      "name": "Gravity",
+      "file": "all/gravity.html",
+      "edition": "GRAVITY.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "balls",
+          "label": "Number Balls",
+          "type": "choice",
+          "default": "7",
+          "values": [
+            "4",
+            "1",
+            "2",
+            "3",
+            "5",
+            "6",
+            "7"
+          ],
+          "editable": false
+        },
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "large",
+          "values": [
+            "medium",
+            "small",
+            "large"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "file": "all/snake.html",
+      "edition": "SNAKE.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Solution Speed",
+          "type": "choice",
+          "default": "0",
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "editable": false
+        },
+        {
+          "name": "maze-complexity",
+          "label": "Maze Complexity",
+          "type": "choice",
+          "default": "0",
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "editable": false
+        },
+        {
+          "name": "pause-when-done",
+          "label": "Pause When Done",
+          "type": "choice",
+          "default": "0 sec",
+          "values": [
+            "0 sec",
+            "1 sec",
+            "3 sec",
+            "5 sec",
+            "10 sec",
+            "15 sec",
+            "30 sec",
+            "1 min"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "zot",
+      "name": "Zot!",
+      "file": "all/zot.html",
+      "edition": "ZOT.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "forkiness",
+          "label": "Forkiness",
+          "type": "choice",
+          "default": "forky",
+          "values": [
+            "forky",
+            "few",
+            "max forky!"
+          ],
+          "editable": false
+        },
+        {
+          "name": "how-often",
+          "label": "How Often",
+          "type": "choice",
+          "default": "often",
+          "values": [
+            "often",
+            "rarely",
+            "sometimes",
+            "stormy!"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "draino",
+      "name": "Down the Drain",
+      "file": "all/draino.html",
+      "edition": "DRAINO.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "fast",
+          "values": [
+            "fast",
+            "slow",
+            "medium"
+          ],
+          "editable": false
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "choice",
+          "default": "counter",
+          "values": [
+            "counter",
+            "clockwise",
+            "inward"
+          ],
+          "editable": false
+        },
+        {
+          "name": "drops",
+          "label": "Drops",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "show-drain",
+          "label": "Show Drain",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "shapes",
+      "name": "Shapes",
+      "file": "all/shapes.html",
+      "edition": "SHAPES.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "spheres",
+      "name": "Spheres",
+      "file": "all/spheres.html",
+      "edition": "SPHERES.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "max-size",
+          "label": "Max Size",
+          "type": "choice",
+          "default": "73",
+          "values": [
+            "73",
+            "10",
+            "40",
+            "100"
+          ],
+          "editable": false
+        },
+        {
+          "name": "offset",
+          "label": "Offset",
+          "type": "choice",
+          "default": "10",
+          "values": [
+            "10",
+            "0",
+            "30",
+            "60"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-every",
+          "label": "Clear Every",
+          "type": "choice",
+          "default": "30",
+          "values": [
+            "30",
+            "10",
+            "100",
+            "200"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "starry-night",
+      "name": "Starry Night",
+      "file": "all/starry-night.html",
+      "edition": "STARRYNI.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "buildings",
+          "label": "Buildings",
+          "type": "choice",
+          "default": "some",
+          "values": [
+            "some",
+            "none",
+            "few",
+            "many",
+            "lots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "height",
+          "label": "Bldg Height",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "low",
+            "tall",
+            "skyscrapers"
+          ],
+          "editable": false
+        },
+        {
+          "name": "flasher",
+          "label": "Flasher",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "warp-ad",
+      "name": "Warp!",
+      "file": "all/warp-ad.html",
+      "edition": "WARP.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "fast in",
+          "values": [
+            "fast in",
+            "medium in",
+            "slow in",
+            "impulse in",
+            "impulse out",
+            "slow out",
+            "medium out",
+            "fast out"
+          ],
+          "editable": false
+        },
+        {
+          "name": "stars",
+          "label": "Number of Stars",
+          "type": "choice",
+          "default": "71",
+          "values": [
+            "71",
+            "10",
+            "30",
+            "100",
+            "150",
+            "200"
+          ],
+          "editable": false
+        },
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "small",
+          "values": [
+            "small",
+            "big",
+            "both"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "hardrain",
+      "name": "Hard Rain",
+      "file": "all/hardrain.html",
+      "edition": "RAIN.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "drops",
+          "label": "# of Drops",
+          "type": "choice",
+          "default": "lots",
+          "values": [
+            "lots",
+            "few",
+            "some",
+            "many"
+          ],
+          "editable": false
+        },
+        {
+          "name": "drop-size",
+          "label": "Drop Size",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "small",
+            "large"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "globe-ad",
+      "name": "Globe",
+      "file": "all/globe-ad.html",
+      "edition": "GLOBE.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "map",
+          "label": "Map",
+          "type": "choice",
+          "default": "earth",
+          "values": [
+            "earth",
+            "after dark",
+            "toaster"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "slowest",
+            "slow",
+            "fast",
+            "fastest"
+          ],
+          "editable": false
+        },
+        {
+          "name": "tilt",
+          "label": "Tilt (degrees, ours)",
+          "type": "choice",
+          "default": "0",
+          "values": [
+            "0",
+            "23",
+            "45",
+            "90"
+          ],
+          "editable": false
+        },
+        {
+          "name": "mirror",
+          "label": "Mirror",
+          "type": "choice",
+          "default": "none",
+          "values": [
+            "none",
+            "horizontal",
+            "vertical",
+            "both"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "messages-ad",
+      "name": "Messages",
+      "file": "all/messages-ad.html",
+      "edition": "MESSAGE3.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "choice",
+          "default": "after dark - the ultimate screen saver collection",
+          "values": [
+            "out to lunch",
+            "coffee break",
+            "i quit!",
+            "why are you staring at my computer?",
+            "gone for the day",
+            "after dark - the ultimate screen saver collection",
+            "temporarily comatose",
+            "equal rights for silicon intelligences!"
+          ],
+          "editable": true
+        },
+        {
+          "name": "move",
+          "label": "Move",
+          "type": "choice",
+          "default": "floating",
+          "values": [
+            "floating",
+            "popping",
+            "sliding"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "moving",
+          "values": [
+            "medium",
+            "sluggish",
+            "slow",
+            "moving",
+            "quick",
+            "flying",
+            "zoom!"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "mandelbrot",
+      "name": "Mandelbrot",
+      "file": "all/mandelbrot.html",
+      "edition": "MANDELBR.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "5 sec",
+          "values": [
+            "5 sec",
+            "0 sec",
+            "15 sec",
+            "30 sec",
+            "1 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "colors",
+          "label": "Colors",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "earth",
+            "air",
+            "fire",
+            "water"
+          ],
+          "editable": false
+        },
+        {
+          "name": "blockiness",
+          "label": "Blockiness",
+          "type": "choice",
+          "default": "1",
+          "values": [
+            "2",
+            "1",
+            "4",
+            "8",
+            "16"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "file": "all/rose.html",
+      "edition": "ROSE.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "quick",
+          "values": [
+            "quick",
+            "lethargic",
+            "slow",
+            "moving",
+            "fast",
+            "swift"
+          ],
+          "editable": false
+        },
+        {
+          "name": "trail-length",
+          "label": "Trail Length",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "shortest",
+            "short",
+            "long",
+            "longest"
+          ],
+          "editable": false
+        },
+        {
+          "name": "big-dots",
+          "label": "Big Dots",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "spiral",
+      "name": "Spiral Gyra",
+      "file": "all/spiral.html",
+      "edition": "SPIRAL.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "max-lines",
+          "label": "Max Lines",
+          "type": "choice",
+          "default": "204",
+          "values": [
+            "204",
+            "20",
+            "100",
+            "360"
+          ],
+          "editable": false
+        },
+        {
+          "name": "min-lines",
+          "label": "Min Lines",
+          "type": "choice",
+          "default": "28",
+          "values": [
+            "28",
+            "0",
+            "50",
+            "100"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color-cycling",
+          "label": "Color Cycling",
+          "type": "choice",
+          "default": "32",
+          "values": [
+            "32",
+            "0",
+            "66",
+            "100"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "string",
+      "name": "String Theory",
+      "file": "all/string.html",
+      "edition": "STRING.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "groups",
+          "label": "String Groups",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "3",
+            "1",
+            "2",
+            "4"
+          ],
+          "editable": false
+        },
+        {
+          "name": "strings",
+          "label": "Strings",
+          "type": "choice",
+          "default": "140",
+          "values": [
+            "140",
+            "10",
+            "30",
+            "60",
+            "100",
+            "150",
+            "infinite"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color-speed",
+          "label": "Color Speed",
+          "type": "choice",
+          "default": "96",
+          "values": [
+            "96",
+            "1",
+            "50",
+            "100"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "tunnel",
+      "name": "Tunnel",
+      "file": "all/tunnel.html",
+      "edition": "TUNNEL.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "choice",
+          "default": "in",
+          "values": [
+            "in",
+            "out"
+          ],
+          "editable": false
+        },
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "choice",
+          "default": "r-rect",
+          "values": [
+            "r-rect",
+            "rect",
+            "random"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "zoom",
+      "name": "Zooommm!",
+      "file": "all/zoom.html",
+      "edition": "ZOOM.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "colors",
+          "label": "Colors",
+          "type": "choice",
+          "default": "smooth",
+          "values": [
+            "smooth",
+            "saw",
+            "saw2",
+            "saw3",
+            "saw4",
+            "ramped",
+            "ramped2",
+            "ramped3",
+            "electric",
+            "crest",
+            "rainbows",
+            "sine",
+            "sine2",
+            "sine3",
+            "cycloid",
+            "icycloid",
+            "icycloid2",
+            "oscillate",
+            "oscillate2",
+            "random",
+            "banded"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "slowest",
+            "slow",
+            "fast",
+            "faster",
+            "zooommmin"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "shortest",
+          "values": [
+            "short",
+            "shortest",
+            "medium",
+            "long",
+            "longer",
+            "longest"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "spot",
+      "name": "Spotlight",
+      "file": "all/spot.html",
+      "edition": "SPOT.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "100",
+            "random",
+            "30",
+            "50",
+            "80",
+            "150",
+            "200"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "slow",
+            "fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "spots",
+          "label": "Spots",
+          "type": "choice",
+          "default": "2",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "punch",
+      "name": "Punch Out",
+      "file": "all/punch.html",
+      "edition": "PUNCH.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "choice",
+          "default": "circle",
+          "values": [
+            "random",
+            "circle",
+            "oval",
+            "square",
+            "rectangle"
+          ],
+          "editable": false
+        },
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "small",
+            "large"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "fast",
+          "values": [
+            "medium",
+            "slow",
+            "fast"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "puzzle",
+      "name": "Puzzle",
+      "file": "all/puzzle.html",
+      "edition": "PUZZLE.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "small",
+          "values": [
+            "medium",
+            "small",
+            "large"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "slow",
+          "values": [
+            "medium",
+            "slow",
+            "fast",
+            "very fast!"
+          ],
+          "editable": false
+        },
+        {
+          "name": "invert-screen",
+          "label": "Invert Screen",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "worms",
+      "name": "Can of Worms",
+      "file": "all/worms.html",
+      "edition": "WORMS.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "wiggle",
+          "label": "Wiggle",
+          "type": "choice",
+          "default": "crawly",
+          "values": [
+            "crawly",
+            "straight",
+            "weavy",
+            "wiggly"
+          ],
+          "editable": false
+        },
+        {
+          "name": "segments",
+          "label": "Segments",
+          "type": "choice",
+          "default": "14",
+          "values": [
+            "14",
+            "2",
+            "5",
+            "10",
+            "20"
+          ],
+          "editable": false
+        },
+        {
+          "name": "worms",
+          "label": "Worms",
+          "type": "choice",
+          "default": "14",
+          "values": [
+            "14",
+            "1",
+            "3",
+            "6",
+            "10",
+            "20"
+          ],
+          "editable": false
+        },
+        {
+          "name": "eat-screen",
+          "label": "Eat Screen",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "einstein",
+      "name": "Einstein",
+      "file": "all/einstein.html",
+      "edition": "EINSTEIN.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "errors",
+          "label": "Errors",
+          "type": "choice",
+          "default": "seldom",
+          "values": [
+            "seldom",
+            "never",
+            "rarely",
+            "occasionally",
+            "frequently",
+            "almost always"
+          ],
+          "editable": false
+        },
+        {
+          "name": "neatness",
+          "label": "Neatness",
+          "type": "choice",
+          "default": "pretty bad",
+          "values": [
+            "not very",
+            "very",
+            "pretty bad",
+            "really bad",
+            "ugly ugly ugly",
+            "chalk disaster"
+          ],
+          "editable": false
+        },
+        {
+          "name": "lines",
+          "label": "# of Lines",
+          "type": "choice",
+          "default": "fill screen",
+          "values": [
+            "10",
+            "1",
+            "5",
+            "20",
+            "fill screen"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "nonsense",
+      "name": "Nonsense",
+      "file": "all/nonsense.html",
+      "edition": "NONSENSE.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "how-many",
+          "label": "How Many",
+          "type": "choice",
+          "default": "laconic",
+          "values": [
+            "sagacious",
+            "curt",
+            "laconic",
+            "proverbial",
+            "loquacious",
+            "tennysonian"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "short",
+          "values": [
+            "medium",
+            "very short",
+            "short",
+            "long",
+            "very long"
+          ],
+          "editable": false
+        },
+        {
+          "name": "colored-background",
+          "label": "Colored Background",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "dosshell",
+      "name": "DOS Shell",
+      "file": "all/dosshell.html",
+      "edition": "DOSSHELL.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "choice",
+          "default": "green",
+          "values": [
+            "amber",
+            "green",
+            "mono",
+            "programmer",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "fast",
+          "values": [
+            "normal",
+            "pokey",
+            "fast",
+            "demon"
+          ],
+          "editable": false
+        },
+        {
+          "name": "accuracy",
+          "label": "Accuracy",
+          "type": "choice",
+          "default": "high",
+          "values": [
+            "medium",
+            "low",
+            "high",
+            "perfect"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturnes",
+      "file": "all/nocturne.html",
+      "edition": "NOCTURNE.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "density",
+          "label": "Density",
+          "type": "choice",
+          "default": "lots",
+          "values": [
+            "a bunch",
+            "sparse",
+            "a few",
+            "lots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow",
+      "file": "all/meadow.html",
+      "edition": "MEADOW.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "season",
+          "label": "Season",
+          "type": "choice",
+          "default": "spring",
+          "values": [
+            "spring",
+            "summer",
+            "fall",
+            "winter"
+          ],
+          "editable": false
+        },
+        {
+          "name": "seasons-last",
+          "label": "Seasons Last",
+          "type": "choice",
+          "default": "30 seconds",
+          "values": [
+            "1 minute",
+            "10 seconds",
+            "30 seconds",
+            "5 minutes",
+            "10 minutes",
+            "30 minutes",
+            "1 hour",
+            "1 day",
+            "1 week",
+            "forever"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "frost",
+      "name": "Frost and Fire",
+      "file": "all/frost.html",
+      "edition": "FROST.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "small",
+            "large",
+            "huge"
+          ],
+          "editable": false
+        },
+        {
+          "name": "palette",
+          "label": "Palette",
+          "type": "choice",
+          "default": "bright",
+          "values": [
+            "bright",
+            "stormy",
+            "gray scale",
+            "ramped",
+            "electric",
+            "rainbows",
+            "sine",
+            "plasma",
+            "cycloid",
+            "random",
+            "icycloid"
+          ],
+          "editable": false
+        },
+        {
+          "name": "maximize-speed",
+          "label": "Maximize Speed",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "photon",
+      "name": "Photon",
+      "file": "all/photon.html",
+      "edition": "PHOTON.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "choice",
+          "default": "16",
+          "values": [
+            "16",
+            "1",
+            "2",
+            "4",
+            "8",
+            "12",
+            "24",
+            "32"
+          ],
+          "editable": false
+        },
+        {
+          "name": "burst-delay",
+          "label": "Burst Delay",
+          "type": "choice",
+          "default": "1 sec.",
+          "values": [
+            "1 sec.",
+            "none",
+            "1/2 sec.",
+            "2 sec.",
+            "5 sec.",
+            "10 sec.",
+            "30 sec."
+          ],
+          "editable": false
+        },
+        {
+          "name": "always-centered",
+          "label": "Always Centered",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "burst",
+          "label": "Burst",
+          "type": "choice",
+          "default": "mixed",
+          "values": [
+            "mixed",
+            "photon",
+            "electron",
+            "proton",
+            "neutrino"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "sunburst",
+      "name": "Sunburst",
+      "file": "all/sunburst.html",
+      "edition": "SUNBURST.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "slow",
+          "values": [
+            "slow",
+            "slowest",
+            "medium",
+            "fast",
+            "fastest"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "vertigo",
+      "name": "Vertigo",
+      "file": "all/vertigo.html",
+      "edition": "VERTIGO.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "palette",
+          "label": "Palette",
+          "type": "choice",
+          "default": "stingray",
+          "values": [
+            "smooth",
+            "random",
+            "stingray"
+          ],
+          "editable": false
+        },
+        {
+          "name": "pitch",
+          "label": "Spiral Pitch",
+          "type": "choice",
+          "default": "tight",
+          "values": [
+            "medium",
+            "loose",
+            "tight"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color-speed",
+          "label": "Color Speed",
+          "type": "choice",
+          "default": "fast",
+          "values": [
+            "medium",
+            "slow",
+            "fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "5 secs",
+          "values": [
+            "20 secs",
+            "5 secs",
+            "10 secs",
+            "30 secs",
+            "1 minute"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "stained",
+      "name": "Stained Glass",
+      "file": "all/stained.html",
+      "edition": "STAINED.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "complexity",
+          "label": "Complexity",
+          "type": "choice",
+          "default": "low",
+          "values": [
+            "medium",
+            "low",
+            "high"
+          ],
+          "editable": false
+        },
+        {
+          "name": "duplication",
+          "label": "Duplication",
+          "type": "choice",
+          "default": "lots",
+          "values": [
+            "some",
+            "none",
+            "lots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "choice",
+          "default": "lots",
+          "values": [
+            "medium",
+            "few",
+            "lots"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "strange",
+      "name": "Strange Attractors",
+      "file": "all/strange.html",
+      "edition": "STRANGE.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "duration",
+          "label": "Duration",
+          "type": "choice",
+          "default": "20 seconds",
+          "values": [
+            "20 seconds",
+            "5 seconds",
+            "10 seconds",
+            "15 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "2 minutes",
+            "5 minutes",
+            "10 minutes",
+            "15 minutes",
+            "20 minutes",
+            "30 minutes",
+            "45 minutes",
+            "1 hour"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color-speed",
+          "label": "Color Speed",
+          "type": "choice",
+          "default": "normal",
+          "values": [
+            "normal",
+            "none",
+            "slowest",
+            "slower",
+            "slow",
+            "fast",
+            "faster",
+            "fastest"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "geobounce",
+      "name": "GeoBounce",
+      "file": "all/geobounce.html",
+      "edition": "GEOBOUNC.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "choice",
+          "default": "tetrahedron",
+          "values": [
+            "tetrahedron",
+            "cube",
+            "octahedron",
+            "dodecahedron",
+            "icosahedron"
+          ],
+          "editable": false
+        },
+        {
+          "name": "size",
+          "label": "Size",
+          "type": "choice",
+          "default": "54",
+          "values": [
+            "54",
+            "10",
+            "30",
+            "75",
+            "100"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "28",
+          "values": [
+            "28",
+            "0",
+            "50",
+            "75",
+            "100"
+          ],
+          "editable": false
+        },
+        {
+          "name": "faces",
+          "label": "Faces",
+          "type": "choice",
+          "default": "both",
+          "values": [
+            "both",
+            "shading",
+            "colors"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "spin",
+      "name": "Spin Brush",
+      "file": "all/spin.html",
+      "edition": "SPIN.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "switch-every",
+          "label": "Switch Every",
+          "type": "choice",
+          "default": "30 sec.",
+          "values": [
+            "1 min.",
+            "15 sec.",
+            "30 sec.",
+            "2 min.",
+            "5 min.",
+            "10 min.",
+            "30 min.",
+            "never"
+          ],
+          "editable": false
+        },
+        {
+          "name": "thickness",
+          "label": "Thickness",
+          "type": "choice",
+          "default": "2",
+          "values": [
+            "3",
+            "1",
+            "2",
+            "4",
+            "variable"
+          ],
+          "editable": false
+        },
+        {
+          "name": "use-screen",
+          "label": "Use Screen",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "spin",
+          "label": "Spin",
+          "type": "choice",
+          "default": "spin",
+          "values": [
+            "random",
+            "spin",
+            "spiral",
+            "star",
+            "stretch"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "satori",
+      "name": "Satori",
+      "file": "all/satori.html",
+      "edition": "SATORI.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "display",
+          "label": "Display",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "mix",
+            "fields",
+            "pools",
+            "rays",
+            "waves",
+            "leaves",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "colors",
+          "label": "Colors",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "arizona",
+            "siberia",
+            "tijuana",
+            "pacific",
+            "hawaii",
+            "nile",
+            "louisiana",
+            "camelot",
+            "colorado",
+            "atlantis",
+            "outback",
+            "ithaca",
+            "oz"
+          ],
+          "editable": false
+        },
+        {
+          "name": "end-clarity",
+          "label": "End Clarity",
+          "type": "choice",
+          "default": "1x1",
+          "values": [
+            "2x2",
+            "1x1",
+            "4x4",
+            "8x8",
+            "16x16"
+          ],
+          "editable": false
+        },
+        {
+          "name": "knots",
+          "label": "Knots",
+          "type": "choice",
+          "default": "4",
+          "values": [
+            "4",
+            "1",
+            "2",
+            "3",
+            "5",
+            "6",
+            "8"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "boris",
+      "name": "Boris",
+      "file": "all/boris.html",
+      "edition": "BORIS.AD 1993",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "cats",
+          "label": "Number of Cats",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "editable": false
+        },
+        {
+          "name": "butterfly",
+          "label": "Butterfly",
+          "type": "choice",
+          "default": "frequently",
+          "values": [
+            "occasionally",
+            "never",
+            "rarely",
+            "seldom",
+            "frequently",
+            "always"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "mowin",
+      "name": "Mowin’ Man",
+      "file": "all/mowin.html",
+      "edition": "MOWIN.AD 1993",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "hurried",
+          "values": [
+            "normal",
+            "pokey",
+            "hurried",
+            "menace"
+          ],
+          "editable": false
+        },
+        {
+          "name": "mow-every",
+          "label": "Mow Every",
+          "type": "choice",
+          "default": "day",
+          "values": [
+            "always",
+            "day",
+            "2 days",
+            "3 days",
+            "4 days",
+            "5 days",
+            "6 days",
+            "week"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "growth-rate",
+          "label": "Growth Rate",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "none",
+            "slow",
+            "fast"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "clocks",
+      "name": "Clocks",
+      "file": "all/clocks.html",
+      "edition": "CLOCKS3.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "type",
+          "label": "Type",
+          "type": "choice",
+          "default": "mutating",
+          "values": [
+            "classic",
+            "melting digital",
+            "modern",
+            "art deco",
+            "mutating"
+          ],
+          "editable": false
+        },
+        {
+          "name": "drift-speed",
+          "label": "Drift Speed",
+          "type": "choice",
+          "default": "slow",
+          "values": [
+            "slow",
+            "glacial",
+            "medium",
+            "fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "mutation-rate",
+          "label": "Mutation Rate",
+          "type": "choice",
+          "default": "genx",
+          "values": [
+            "10 secs.",
+            "1 min.",
+            "30 secs.",
+            "15 secs.",
+            "5 secs.",
+            "1 sec.",
+            "genx"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "dominoes",
+      "name": "Dominoes",
+      "file": "all/dominoes.html",
+      "edition": "DOMINOES.AD 1993",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "slow",
+            "fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "type",
+          "label": "Type",
+          "type": "choice",
+          "default": "wood",
+          "values": [
+            "random",
+            "wood",
+            "ivory",
+            "b&w"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "modern",
+      "name": "Modern Art",
+      "file": "all/modern.html",
+      "edition": "MODERN.AD 1993",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "griddy",
+            "fuzzy",
+            "splotchy"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "slide",
+      "name": "SlideShow",
+      "file": "all/slide.html",
+      "edition": "SLIDE.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "slides",
+          "label": "Slides",
+          "type": "choice",
+          "default": "bitmaps",
+          "values": [
+            "pictures",
+            "bitmaps"
+          ],
+          "editable": false
+        },
+        {
+          "name": "effect",
+          "label": "Effect",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "blink",
+            "radial cw",
+            "radial ccw",
+            "wipe horizontal",
+            "wipe vertical",
+            "split horiz in",
+            "split horiz out",
+            "split vert in",
+            "split vert out",
+            "iris round in",
+            "iris round out",
+            "iris square in",
+            "iris square out",
+            "iris diamond in",
+            "iris diamond out",
+            "blinds horiz",
+            "blinds vert",
+            "tetris horiz",
+            "tetris vert",
+            "rain",
+            "spiral",
+            "bars",
+            "dissolve",
+            "reveal checkers",
+            "reveal row",
+            "reveal column",
+            "reveal box ul",
+            "reveal box ur",
+            "reveal box ll",
+            "reveal box lr"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "1 min.",
+          "values": [
+            "5 sec.",
+            "no delay",
+            "10 sec.",
+            "30 sec.",
+            "1 min.",
+            "2 min.",
+            "5 min."
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "artist",
+      "name": "Artist",
+      "file": "all/artist.html",
+      "edition": "ARTIST.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "medium",
+          "label": "Medium",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "aquarelle",
+            "chalk",
+            "pastel",
+            "felt-tip /",
+            "felt-tip \\",
+            "felt-tip --",
+            "felt-tip |"
+          ],
+          "editable": false
+        },
+        {
+          "name": "detail",
+          "label": "Detail",
+          "type": "choice",
+          "default": "coarse",
+          "values": [
+            "coarse",
+            "abstract",
+            "fine"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "15 seconds",
+          "values": [
+            "10 seconds",
+            "no delay",
+            "5 seconds",
+            "15 seconds",
+            "30 seconds",
+            "1 minute",
+            "5 minutes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "image",
+          "label": "Select Image",
+          "type": "choice",
+          "default": "desktop",
+          "values": [
+            "desktop",
+            "window",
+            "icons",
+            "pictures",
+            "all"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "mountains",
+      "name": "Mountains",
+      "file": "all/mountains.html",
+      "edition": "MOUNTAIN.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "view",
+          "label": "View",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "mountains",
+            "boundaries",
+            "webs",
+            "constructions",
+            "highlands",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "water",
+          "label": "Water Image",
+          "type": "choice",
+          "default": "surface",
+          "values": [
+            "surface",
+            "frame",
+            "shell",
+            "sheet",
+            "solid",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "planet",
+          "label": "Planet",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "earth",
+            "mercury",
+            "venus",
+            "mars",
+            "jupiter",
+            "saturn",
+            "uranus",
+            "neptune",
+            "pluto",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "complexity",
+          "label": "Complexity",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "low",
+            "high"
+          ],
+          "editable": false
+        },
+        {
+          "name": "zoom",
+          "label": "Zoom",
+          "type": "choice",
+          "default": "medium",
+          "values": [
+            "medium",
+            "far",
+            "near"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "fractal",
+      "name": "Fractal Forest",
+      "file": "all/fractal.html",
+      "edition": "FRACTAL.AD 3.x",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "trees",
+          "label": "Num. of Trees",
+          "type": "choice",
+          "default": "some",
+          "values": [
+            "some",
+            "one",
+            "few",
+            "many"
+          ],
+          "editable": false
+        },
+        {
+          "name": "type",
+          "label": "Type",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "maple",
+            "elm",
+            "pine",
+            "poplar",
+            "sapling"
+          ],
+          "editable": false
+        },
+        {
+          "name": "season",
+          "label": "Season",
+          "type": "choice",
+          "default": "spring",
+          "values": [
+            "spring",
+            "summer",
+            "fall",
+            "winter"
+          ],
+          "editable": false
+        },
+        {
+          "name": "seasons-last",
+          "label": "Seasons Last",
+          "type": "choice",
+          "default": "1 min.",
+          "values": [
+            "1 min.",
+            "10 sec.",
+            "30 sec.",
+            "5 min.",
+            "10 min.",
+            "30 min.",
+            "1 hour",
+            "1 day",
+            "1 week",
+            "forever"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "nirvana",
+      "name": "Nirvana",
+      "file": "all/nirvana.html",
+      "edition": "NIRVANA.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "smooth",
+            "stripes",
+            "contrast",
+            "rainbow",
+            "metal",
+            "lines",
+            "enamel"
+          ],
+          "editable": false
+        },
+        {
+          "name": "redraw-every",
+          "label": "Redraw Every",
+          "type": "choice",
+          "default": "10 min",
+          "values": [
+            "5 min",
+            "3 min",
+            "10 min",
+            "30 min",
+            "60 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "activity",
+          "label": "Activity",
+          "type": "choice",
+          "default": "serene",
+          "values": [
+            "calm",
+            "serene",
+            "alert",
+            "busy",
+            "frenetic"
+          ],
+          "editable": false
+        },
+        {
+          "name": "change-color",
+          "label": "Change Color",
+          "type": "choice",
+          "default": "never",
+          "values": [
+            "often",
+            "never",
+            "rarely",
+            "always"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "drawmorph",
+      "name": "DrawMorph",
+      "file": "all/drawmorph.html",
+      "edition": "WMORPH.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "morph",
+          "label": "Morph",
+          "type": "choice",
+          "default": "clock",
+          "values": [
+            "random",
+            "clock",
+            "pipecleaner man",
+            "the athletes",
+            "underwater",
+            "ribit",
+            "all aboard",
+            "my first morph"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "stuttered",
+          "values": [
+            "smoother",
+            "jerky",
+            "stuttered",
+            "fairly smooth"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "confetti",
+      "name": "Confetti Factory",
+      "file": "all/confetti.html",
+      "edition": "CONFETTI.AD 1993",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "ducks",
+          "label": "Ducks",
+          "type": "choice",
+          "default": "seven",
+          "values": [
+            "seven",
+            "none",
+            "default"
+          ],
+          "editable": false
+        },
+        {
+          "name": "workshift",
+          "label": "Workshift",
+          "type": "choice",
+          "default": "30 sec.",
+          "values": [
+            "1 min.",
+            "10 sec.",
+            "30 sec.",
+            "2 min.",
+            "5 min.",
+            "10 min.",
+            "90 min.",
+            "2 hrs."
+          ],
+          "editable": false
+        },
+        {
+          "name": "type",
+          "label": "Type",
+          "type": "choice",
+          "default": "wood",
+          "values": [
+            "metal",
+            "wood"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "daredevil",
+      "name": "Daredevil Dan",
+      "file": "all/daredevil.html",
+      "edition": "DAREDEVI.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "risk",
+          "label": "Insurance Risk",
+          "type": "choice",
+          "default": "$5,000",
+          "values": [
+            "$5,000",
+            "$500",
+            "$1,000",
+            "$10,000",
+            "$100,000"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "ratrace",
+      "name": "Rat Race",
+      "file": "all/ratrace.html",
+      "edition": "RATRACE.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "training",
+          "label": "Training",
+          "type": "choice",
+          "default": "collegiate",
+          "values": [
+            "high school",
+            "drop out",
+            "grade school",
+            "collegiate",
+            "professional"
+          ],
+          "editable": false
+        },
+        {
+          "name": "track",
+          "label": "Race Track",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "ybyh",
+      "name": "You Bet Your Head",
+      "file": "all/ybyh.html",
+      "edition": "YBYH.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "contestants",
+          "label": "Contestants",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "3",
+            "text only",
+            "1",
+            "2"
+          ],
+          "editable": false
+        },
+        {
+          "name": "timer",
+          "label": "Timer",
+          "type": "choice",
+          "default": "10 seconds",
+          "values": [
+            "20 seconds",
+            "10 seconds",
+            "30 seconds",
+            "45 seconds"
+          ],
+          "editable": false
+        },
+        {
+          "name": "show-answers",
+          "label": "Show Answers",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "lunatic",
+      "name": "Lunatic Fringe",
+      "file": "all/lunatic.html",
+      "edition": "LUNATIC.AD 1993",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "level",
+          "label": "Starting Level",
+          "type": "choice",
+          "default": "1",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "aqua",
+      "name": "Aquatic Realm",
+      "file": "all/aqua.html",
+      "edition": "Aqua.ad",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "creatures",
+          "label": "Creatures",
+          "type": "choice",
+          "default": "14",
+          "values": [
+            "14",
+            "4",
+            "8",
+            "19"
+          ],
+          "editable": false
+        },
+        {
+          "name": "seaweed",
+          "label": "Seaweed",
+          "type": "choice",
+          "default": "6",
+          "values": [
+            "6",
+            "0",
+            "3",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "sea-floor",
+          "label": "Show Sea Floor",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "fishpro",
+      "name": "Fish Pro",
+      "file": "all/fishpro.html",
+      "edition": "FISHPRO.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "fish",
+          "label": "Fish",
+          "type": "choice",
+          "default": "school",
+          "values": [
+            "school",
+            "solo",
+            "study group",
+            "class",
+            "university"
+          ],
+          "editable": false
+        },
+        {
+          "name": "sea-floor",
+          "label": "Show Sea Floor",
+          "type": "choice",
+          "default": "static",
+          "values": [
+            "animated",
+            "none",
+            "static"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "fish-world",
+      "name": "Fish World",
+      "file": "all/fish-world.html",
+      "edition": "FISH.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "select-fish",
+          "label": "Fish",
+          "type": "choice",
+          "default": "",
+          "values": [
+            "",
+            "Blue Bird Wrasse",
+            "Boxfish",
+            "Sea Horse",
+            "Filefish",
+            "Mandarin",
+            "Pajama Cardinal",
+            "Picasso",
+            "Pufferfish",
+            "Tamarin"
+          ],
+          "editable": false
+        },
+        {
+          "name": "show-background",
+          "label": "Show Background",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "bubbles",
+          "label": "Bubbles",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "bugs",
+      "name": "Bugs",
+      "file": "all/bugs.html",
+      "edition": "BUGS.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "density",
+          "label": "Bug Density",
+          "type": "choice",
+          "default": "swarm",
+          "values": [
+            "infestation",
+            "nest",
+            "colony",
+            "swarm",
+            "plague",
+            "new york"
+          ],
+          "editable": false
+        },
+        {
+          "name": "type",
+          "label": "Bug Type",
+          "type": "choice",
+          "default": "all",
+          "values": [
+            "all",
+            "scarab",
+            "jewel",
+            "roaches",
+            "ants",
+            "ladybugs",
+            "flys"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "rainforest",
+      "name": "Rainforest",
+      "file": "all/rainforest.html",
+      "edition": "RAIN.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "type",
+          "label": "Creatures",
+          "type": "choice",
+          "default": "all",
+          "values": [
+            "all",
+            "dragonfly",
+            "peruvian",
+            "lehman",
+            "beetle",
+            "butterfly",
+            "turtle"
+          ],
+          "editable": false
+        },
+        {
+          "name": "number",
+          "label": "Number",
+          "type": "choice",
+          "default": "many",
+          "values": [
+            "some",
+            "few",
+            "many",
+            "hordes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "background",
+          "label": "Background",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "leaves",
+            "desktop",
+            "black",
+            "wet blue",
+            "moss",
+            "lichen",
+            "rock",
+            "mottled",
+            "soft green",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "foliage",
+          "label": "Foliage",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "bungee",
+      "name": "Bungee Roulette",
+      "file": "all/bungee.html",
+      "edition": "BUNGEE.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "jumper",
+          "label": "Jumper",
+          "type": "choice",
+          "default": "daredevil",
+          "values": [
+            "daredevil",
+            "half daredevil",
+            "cow",
+            "fish",
+            "half fish",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "jumps",
+          "label": "Jumps",
+          "type": "choice",
+          "default": "many",
+          "values": [
+            "many",
+            "one",
+            "few",
+            "droves",
+            "whole bunches",
+            "hundreds"
+          ],
+          "editable": false
+        },
+        {
+          "name": "equipment",
+          "label": "Equipment",
+          "type": "choice",
+          "default": "used",
+          "values": [
+            "used",
+            "safe",
+            "reliable",
+            "so - so",
+            "purfikt"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "cham",
+      "name": "Chameleon",
+      "file": "all/cham.html",
+      "edition": "CHAM.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "quantity",
+          "label": "Quantity",
+          "type": "choice",
+          "default": "more",
+          "values": [
+            "some",
+            "few",
+            "more",
+            "some more",
+            "lots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "zest",
+          "label": "Zest",
+          "type": "choice",
+          "default": "perky",
+          "values": [
+            "perky",
+            "laconic",
+            "frisky",
+            "hyper"
+          ],
+          "editable": false
+        },
+        {
+          "name": "vomiter",
+          "label": "Vomiter",
+          "type": "choice",
+          "default": "upset tummy",
+          "values": [
+            "sick",
+            "none",
+            "upset tummy",
+            "nauseous",
+            "poisoned",
+            "vomitorium"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "toxic",
+      "name": "Toxic Swamp",
+      "file": "all/toxic.html",
+      "edition": "Toxic.ad 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "critters",
+          "label": "Critters",
+          "type": "choice",
+          "default": "fruitful",
+          "values": [
+            "fruitful",
+            "depopulated",
+            "lonely",
+            "swarming",
+            "festering"
+          ],
+          "editable": false
+        },
+        {
+          "name": "lung-capacity",
+          "label": "Lung Capacity",
+          "type": "choice",
+          "default": "cup",
+          "values": [
+            "cup",
+            "thimble",
+            "quart",
+            "gallon",
+            "barrel"
+          ],
+          "editable": false
+        },
+        {
+          "name": "swamp-floor",
+          "label": "Show Swamp Floor",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "phlegm",
+      "name": "Phlegm Boy",
+      "file": "all/phlegm.html",
+      "edition": "PHLEGM_B.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "behavior",
+          "label": "Behavior",
+          "type": "choice",
+          "default": "ill-mannered",
+          "values": [
+            "ill-mannered",
+            "pesky",
+            "unruly",
+            "horrid",
+            "atrocious",
+            "kill it!!!"
+          ],
+          "editable": false
+        },
+        {
+          "name": "mess",
+          "label": "Mess",
+          "type": "choice",
+          "default": "disquieting",
+          "values": [
+            "nauseous",
+            "unkempt",
+            "besmirched",
+            "disquieting",
+            "disgusting",
+            "art form",
+            "are you crazy?!"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "marbles-40",
+      "name": "Marbles!",
+      "file": "all/marbles-40.html",
+      "edition": "MARBLES.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "count",
+          "label": "Marbles",
+          "type": "choice",
+          "default": "a pouch full",
+          "values": [
+            "a jar full",
+            "a few",
+            "a pouch full",
+            "a box full"
+          ],
+          "editable": false
+        },
+        {
+          "name": "pattern",
+          "label": "Peg Pattern",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "guernsey",
+      "name": "Guernsey Madness",
+      "file": "all/guernsey.html",
+      "edition": "GUERNSEY.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "flavor",
+          "label": "Flavor",
+          "type": "choice",
+          "default": "tutti-frutti",
+          "values": [
+            "tutti-frutti",
+            "vanilla",
+            "chocolate",
+            "strawberry",
+            "blueberry",
+            "grape",
+            "banana",
+            "lemon-lime",
+            "rainbow splash",
+            "bubble gum",
+            "cinnamon",
+            "mint"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "ray",
+      "name": "Ray",
+      "file": "all/ray.html",
+      "edition": "RAY.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "objects",
+          "label": "Objects",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "3",
+            "1",
+            "2",
+            "4",
+            "5"
+          ],
+          "editable": false
+        },
+        {
+          "name": "shadows",
+          "label": "Shadows",
+          "type": "choice",
+          "default": "black",
+          "values": [
+            "black",
+            "none",
+            "grey"
+          ],
+          "editable": false
+        },
+        {
+          "name": "backdrop",
+          "label": "Backdrop",
+          "type": "choice",
+          "default": "desktop",
+          "values": [
+            "desktop",
+            "pattern",
+            "boxes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "bouncsph",
+            "multisph",
+            "rotcube",
+            "rotpyra",
+            "diamond",
+            "diabounc",
+            "torus"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "baddog",
+      "name": "Bad Dog!",
+      "file": "all/baddog.html",
+      "edition": "BADDOG3.AD 1994",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "discipline",
+          "label": "Discipline",
+          "type": "choice",
+          "default": "moderate",
+          "values": [
+            "moderate",
+            "lax",
+            "easygoing",
+            "strict",
+            "dictatorial"
+          ],
+          "editable": false
+        },
+        {
+          "name": "freeze-motion",
+          "label": "FREEZE MOTION",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "shuffle-behaviors",
+          "label": "Shuffle behaviors",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "debug",
+          "label": "Debug",
+          "type": "choice",
+          "default": "all",
+          "values": [
+            "all",
+            "control panel",
+            "window",
+            "trash",
+            "inside desk",
+            "icons",
+            "other desktop",
+            "non-desktop",
+            "black screen"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "baddog-40",
+      "name": "Bad Dog! (4.0)",
+      "file": "all/baddog-40.html",
+      "edition": "BADDOG.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "swans",
+      "name": "Swan Lake",
+      "file": "all/swans.html",
+      "edition": "SWANS.AD 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "too slow",
+          "values": [
+            "too slow",
+            "just right",
+            "too fast",
+            "absurdly fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "num-swans",
+          "label": "Num Swans",
+          "type": "choice",
+          "default": "4",
+          "values": [
+            "4",
+            "1",
+            "2",
+            "3",
+            "5",
+            "6",
+            "8",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "synchronized-swim",
+          "label": "Synchronized Swim",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "mboris",
+      "name": "Mowin’ Boris",
+      "file": "all/mboris.html",
+      "edition": "MBORIS.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "mower-speed",
+          "label": "Mower Speed",
+          "type": "choice",
+          "default": "normal",
+          "values": [
+            "normal",
+            "sluggish",
+            "hurried",
+            "manic"
+          ],
+          "editable": false
+        },
+        {
+          "name": "cats",
+          "label": "Cats",
+          "type": "choice",
+          "default": "1",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "editable": false
+        },
+        {
+          "name": "revenge",
+          "label": "Revenge",
+          "type": "choice",
+          "default": "rare",
+          "values": [
+            "rare",
+            "never",
+            "sometimes",
+            "frequent",
+            "always"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "franken",
+      "name": "FrankenScreen",
+      "file": "all/franken.html",
+      "edition": "FRANKEN.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "coherency",
+          "label": "Coherence",
+          "type": "choice",
+          "default": "humanoid",
+          "values": [
+            "humanoid",
+            "disfigured",
+            "mutated",
+            "horrific",
+            "hellspawned"
+          ],
+          "editable": false
+        },
+        {
+          "name": "blemishes",
+          "label": "Blemishes",
+          "type": "choice",
+          "default": "teenager",
+          "values": [
+            "teenager",
+            "pretty boy",
+            "craterface",
+            "disfigured",
+            "scarface"
+          ],
+          "editable": false
+        },
+        {
+          "name": "lifespan",
+          "label": "Lifespan",
+          "type": "choice",
+          "default": "brief",
+          "values": [
+            "brief",
+            "short",
+            "medium",
+            "lengthy",
+            "interminable"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "mimehunt",
+      "name": "Mime Hunt",
+      "file": "all/mimehunt.html",
+      "edition": "MIMEHUNT.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "mimes",
+          "label": "Mimes",
+          "type": "choice",
+          "default": "one",
+          "values": [
+            "one",
+            "few",
+            "more",
+            "even more",
+            "lots"
+          ],
+          "editable": false
+        },
+        {
+          "name": "weapon",
+          "label": "Weapon",
+          "type": "choice",
+          "default": "shotgun",
+          "values": [
+            "shotgun",
+            "bazooka",
+            "mimeslayer",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "cybermood",
+          "label": "CyberMood",
+          "type": "choice",
+          "default": "postal",
+          "values": [
+            "postal",
+            "benevolent",
+            "bored",
+            "sadistic",
+            "manic"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "mikes",
+      "name": "Mike’s So-called Life",
+      "file": "all/mikes.html",
+      "edition": "MIKES.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "activity-level",
+          "label": "Activity Level",
+          "type": "choice",
+          "default": "50",
+          "values": [
+            "50",
+            "0",
+            "25",
+            "75",
+            "100"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "voyeur",
+      "name": "Voyeur",
+      "file": "all/voyeur.html",
+      "edition": "VOYEUR.AD 1995",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pace",
+          "label": "Pace",
+          "type": "choice",
+          "default": "brisk",
+          "values": [
+            "brisk",
+            "pokey",
+            "mellow",
+            "quick",
+            "fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "in order"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Agents",
+      "file": "all/shadow.html",
+      "edition": "SHADOW.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "agents",
+          "label": "Agents",
+          "type": "choice",
+          "default": "few",
+          "values": [
+            "few",
+            "solo",
+            "many",
+            "lots",
+            "bunches"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "out",
+      "name": "Out ’n About",
+      "file": "all/out.html",
+      "edition": "OUT.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "crowd",
+          "label": "Crowd",
+          "type": "choice",
+          "default": "lively",
+          "values": [
+            "lively",
+            "calm",
+            "bustling"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "superguy",
+      "name": "Super Guy",
+      "file": "all/superguy.html",
+      "edition": "SUPERGUY.AD 1996",
+      "kind": "ripped",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "hula",
+      "name": "Hula Twins",
+      "file": "all/hula.html",
+      "edition": "HULA.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "music",
+          "label": "Music",
+          "type": "choice",
+          "default": "always",
+          "values": [
+            "always",
+            "never",
+            "1 min.",
+            "2 min.",
+            "5 min.",
+            "30 min."
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "cyber",
+      "name": "CYb3r W@t",
+      "file": "all/cyber.html",
+      "edition": "CYBER.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "cyan",
+            "blue",
+            "amber",
+            "green"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "life",
+      "name": "Life & All",
+      "file": "all/life.html",
+      "edition": "LIFE.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "calculate",
+          "label": "Calculate",
+          "type": "choice",
+          "default": "life",
+          "values": [
+            "life",
+            "universe",
+            "everything",
+            "nothing",
+            "love",
+            "money"
+          ],
+          "editable": false
+        },
+        {
+          "name": "years",
+          "label": "Years",
+          "type": "choice",
+          "default": "5 million",
+          "values": [
+            "5 million",
+            "1 million",
+            "3 million",
+            "7 million",
+            "9 million"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "rodger",
+      "name": "Rodger Dodger",
+      "file": "all/rodger.html",
+      "edition": "RODGER.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "load-saved-level",
+          "label": "Load Saved Level",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "rps",
+      "name": "Rock Paper Scissors",
+      "file": "all/rps.html",
+      "edition": "RPS.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "stars-to-win",
+          "label": "Stars to Win",
+          "type": "choice",
+          "default": "2",
+          "values": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "editable": false
+        },
+        {
+          "name": "display-score",
+          "label": "Display Score",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "critic",
+      "name": "Art Critic",
+      "file": "all/critic.html",
+      "edition": "CRITIC.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pictures",
+          "label": "Pictures",
+          "type": "choice",
+          "default": "pictures",
+          "values": [
+            "pictures",
+            "bitmaps",
+            "none"
+          ],
+          "editable": false
+        },
+        {
+          "name": "critic-appears",
+          "label": "Critic Appears",
+          "type": "choice",
+          "default": "always",
+          "values": [
+            "always",
+            "never",
+            "rarely",
+            "often"
+          ],
+          "editable": false
+        },
+        {
+          "name": "duration",
+          "label": "Duration",
+          "type": "choice",
+          "default": "10 seconds",
+          "values": [
+            "10 seconds",
+            "20 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "1.5 minutes",
+            "2 minutes",
+            "3 minutes",
+            "5 minutes",
+            "10 minutes",
+            "15 minutes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "display",
+          "label": "Display",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "in order"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "time",
+      "name": "Time Flies",
+      "file": "all/time.html",
+      "edition": "TIME.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "type",
+          "label": "Type",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "liquid",
+            "transformer"
+          ],
+          "editable": false
+        },
+        {
+          "name": "sounds",
+          "label": "Sounds",
+          "type": "choice",
+          "default": "both",
+          "values": [
+            "both",
+            "ticks",
+            "chimes",
+            "neither"
+          ],
+          "editable": false
+        },
+        {
+          "name": "drift-speed",
+          "label": "Drift Speed",
+          "type": "choice",
+          "default": "slow",
+          "values": [
+            "slow",
+            "still",
+            "very slow",
+            "moderate",
+            "fast"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "messages-40",
+      "name": "Messages 4.0",
+      "file": "all/messages-40.html",
+      "edition": "MESSAGES.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "duration",
+          "label": "Duration",
+          "type": "choice",
+          "default": "short",
+          "values": [
+            "short",
+            "medium",
+            "long"
+          ],
+          "editable": false
+        },
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "fontasia",
+            "foggy"
+          ],
+          "editable": false
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "out to lunch",
+            "gone for the day",
+            "i quit!",
+            "be right back",
+            "gone for a caffeine fix",
+            "custom"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "turtle",
+      "name": "Magic Turtle",
+      "file": "all/turtle.html",
+      "edition": "TURTLE.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "racehorse",
+          "values": [
+            "racehorse",
+            "snail",
+            "turtle",
+            "mule",
+            "rabbit"
+          ],
+          "editable": false
+        },
+        {
+          "name": "display",
+          "label": "Display",
+          "type": "choice",
+          "default": "program 1",
+          "values": [
+            "program 1",
+            "program 2",
+            "program 3",
+            "program 4",
+            "program 5",
+            "program 6",
+            "program 7",
+            "program 8",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "show-edit-message",
+          "label": "Show Edit Message",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "points",
+      "name": "Points of View",
+      "file": "all/points.html",
+      "edition": "POINTS.AD 4.0",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "new-shapes",
+          "label": "New Shapes",
+          "type": "choice",
+          "default": "10 seconds",
+          "values": [
+            "10 seconds",
+            "30 seconds",
+            "1 minute",
+            "5 minutes",
+            "10 minutes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "choice",
+          "default": "white",
+          "values": [
+            "white",
+            "yellow",
+            "green",
+            "blue",
+            "random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "bigger-dots",
+          "label": "Bigger Dots",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "slowburn",
+      "name": "Slow Burn",
+      "file": "all/slowburn.html",
+      "edition": "SLOWBURN.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "burn",
+          "label": "Burn",
+          "type": "choice",
+          "default": "searing",
+          "values": [
+            "searing",
+            "sizzling",
+            "crackling",
+            "scorching",
+            "scalding",
+            "inferno"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "swirling",
+      "name": "Swirling Magic",
+      "file": "all/swirling.html",
+      "edition": "SWIRLING.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pixies",
+          "label": "# of Sea Pixies",
+          "type": "choice",
+          "default": "",
+          "values": [
+            "",
+            "some",
+            "a few",
+            "plenty",
+            "loads",
+            "tons"
+          ],
+          "editable": false
+        },
+        {
+          "name": "look",
+          "label": "Style",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "swirling magic",
+            "spaghetti magic",
+            "tiled magic",
+            "peacock image"
+          ],
+          "editable": false
+        },
+        {
+          "name": "palette",
+          "label": "Palette",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "bluesreds",
+            "candy",
+            "desert",
+            "reds",
+            "rainbow",
+            "field",
+            "sparkle"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "psycho",
+      "name": "Psycho Deli",
+      "file": "all/psycho.html",
+      "edition": "PSYCHO.AD 1996",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "picture",
+          "label": "Picture",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "tie-dye",
+            "the dome",
+            "peacock",
+            "the well",
+            "jagged",
+            "night train",
+            "splash",
+            "head cheese",
+            "pinwheel",
+            "gozar",
+            "crop circles"
+          ],
+          "editable": false
+        },
+        {
+          "name": "speed",
+          "label": "Speed",
+          "type": "choice",
+          "default": "",
+          "values": [
+            "",
+            "slow",
+            "fast",
+            "faster",
+            "fastest"
+          ],
+          "editable": false
+        },
+        {
+          "name": "knots",
+          "label": "Knots",
+          "type": "choice",
+          "default": "random",
+          "values": [
+            "random",
+            "center",
+            "a few",
+            "some",
+            "many",
+            "lots"
+          ],
+          "editable": false
+        }
+      ],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "hall-of-fame",
+      "name": "Hall of Fame",
+      "file": "all/hall-of-fame.html",
+      "edition": "Hall of Fame.ad 1999",
+      "kind": "ripped",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "bouncing-ball",
+      "name": "Bouncing Ball",
+      "file": "all/bouncing-ball.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "fade-out",
+      "name": "Fade Out",
+      "file": "all/fade-out.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "file": "all/fish.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "flying-toasters",
+      "name": "Flying Toasters",
+      "file": "all/flying-toasters.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "globe",
+      "name": "Globe",
+      "file": "all/globe.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "hard-rain",
+      "name": "Hard Rain",
+      "file": "all/hard-rain.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "logo",
+      "name": "Logo",
+      "file": "all/logo.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "messages",
+      "name": "Messages",
+      "file": "all/messages.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "messages2",
+      "name": "Messages 2",
+      "file": "all/messages2.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "rainstorm",
+      "name": "Rainstorm",
+      "file": "all/rainstorm.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "spotlight",
+      "name": "Spotlight",
+      "file": "all/spotlight.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "file": "all/warp.html",
+      "edition": "CSS recreation",
+      "kind": "css",
+      "fields": [],
+      "audio": {
+        "version": 1,
+        "cues": {}
+      }
+    }
+  ]
+}

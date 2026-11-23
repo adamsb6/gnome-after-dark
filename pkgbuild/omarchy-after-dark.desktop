@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=After Dark
+Comment=Configure classic After Dark screensavers
+Comment[da]=Konfigurer klassiske After Dark-pauseskærme
+Exec=omarchy-after-dark open
+Icon=omarchy-after-dark
+Terminal=false
+Categories=Settings;Utility;
+StartupWMClass=omarchy-after-dark

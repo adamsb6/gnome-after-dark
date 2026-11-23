@@ -1,0 +1,13 @@
+After Dark and its original artwork are © 1989–1998 Berkeley Systems, Inc.
+Original sprites, images, and other original assets retain upstream's copyright
+treatment. The code's MIT license grants no rights to those assets.
+
+The HTML, CSS and JavaScript originate in Bryan Braun's after-dark-css and
+Vortitron's after-dark preservation project. Their original notices remain in
+the source and docs/upstream.md.
+
+ChicagoFLF retains its bundled notice. See fonts/README.ChicagoFLF and the
+upstream README for the original font attribution and licensing statements.
+
+Generated idle integrations copy the locally installed Omarchy service (MIT,
+Omarchy contributors) and change only its screensaver launcher.

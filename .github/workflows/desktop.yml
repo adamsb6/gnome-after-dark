@@ -1,0 +1,18 @@
+name: desktop
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt and test dependencies
+        run: pacman -Syu --noconfirm --needed qt6-base qt6-declarative qt6-webengine qt6-wayland nodejs python
+      - name: Build
+        run: ./bin/build
+      - name: Test settings, assets, integration and animations
+        run: ./bin/test

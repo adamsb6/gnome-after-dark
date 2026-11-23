@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+node "$ROOT/desktop/catalog.mjs" --check
+mkdir -p "$ROOT/build"
+cd "$ROOT/build"
+qmake6 "$ROOT/omarchy-after-dark.pro"
+make -j"${BUILD_JOBS:-4}"

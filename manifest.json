@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.adamsb6.after-dark",
+  "name": "After Dark",
+  "version": "0.1.0",
+  "author": "Brandon Adams",
+  "description": "Configure and preview the classic After Dark screensavers. Requires the omarchy-after-dark companion package.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {"displayName": "After Dark", "description": "Classic screensavers", "category": "System", "allowMultiple": false, "defaultSection": "right"}
+}
