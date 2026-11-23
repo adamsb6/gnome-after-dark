@@ -19,6 +19,8 @@
 #include <QProcessEnvironment>
 #include <QSaveFile>
 #include <memory>
+#include <QBuffer>
+#include <QImage>
 #include <QStandardPaths>
 #include <QTimer>
 #include <QTextStream>
@@ -104,7 +106,13 @@ int main(int argc, char **argv) {
         const int i = args.indexOf(name); return i >= 0 && i + 1 < args.size() ? args.at(i + 1) : QString();
     };
     const QString command = args.isEmpty() ? "open" : args.first();
-    const bool graphical = command == "open" || command == "run";
+    const bool renderLock = command == "render-lock";
+    const bool graphical = command == "open" || command == "run" || renderLock;
+    if (renderLock) {
+        qputenv("QT_QPA_PLATFORM", "offscreen"); qputenv("QT_QPA_PLATFORMTHEME", "generic");
+        qputenv("QT_QUICK_BACKEND", "software");
+        qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu");
+    }
     if (!graphical) {
         qputenv("QT_QPA_PLATFORM", "offscreen");
         qputenv("QT_QPA_PLATFORMTHEME", "generic");
@@ -113,8 +121,8 @@ int main(int argc, char **argv) {
     if (graphical) QtWebEngineQuick::initialize();
     QGuiApplication app(argc, argv);
     app.setApplicationName("omarchy-after-dark");
-    app.setApplicationVersion("0.1.0");
-    const bool run = command == "run", preview = args.contains("--preview");
+    app.setApplicationVersion("0.2.0");
+    const bool run = command == "run" || renderLock, preview = args.contains("--preview");
     app.setDesktopFileName(run && !preview ? "org.omarchy.screensaver" : "omarchy-after-dark");
     QQuickStyle::setStyle("Material");
     QString root = argument("--assets");
@@ -159,6 +167,11 @@ int main(int argc, char **argv) {
         out << QJsonDocument(QJsonArray::fromVariantList(backend.modules())).toJson(); return 0;
     }
     if (command == "settings") { out << QJsonDocument(backend.config()).toJson(); return 0; }
+    if (command == "select") {
+        backend.select(args.value(1));
+        if (backend.selected() != args.value(1) || !backend.save()) { err << "Cannot select screensaver: " << backend.error() << '\n'; return 1; }
+        out << "{\"ok\":true}\n"; return 0;
+    }
     if (command == "set") {
         QFile input;
         if (!input.open(stdin, QIODevice::ReadOnly)) { err << "Cannot read stdin\n"; return 1; }
@@ -187,7 +200,16 @@ int main(int argc, char **argv) {
         backend.setAudioOwner(args.contains("--audio-owner"));
     }
     auto profile = QQuickWebEngineProfile::defaultProfile();
+    profile->setOffTheRecord(true);
+    profile->setHttpCacheType(QQuickWebEngineProfile::MemoryHttpCache);
+    profile->setPersistentCookiesPolicy(QQuickWebEngineProfile::NoPersistentCookies);
     Content content(root); OfflineOnly offline;
+    if (run && !argument("--desktop-socket").isEmpty()) {
+        QString error;
+        const auto frame = Content::receiveDesktop(argument("--desktop-socket"), argument("--desktop-token"), error);
+        if (frame.isEmpty()) { err << error << '\n'; return 1; }
+        content.setDesktopFrame(frame); backend.setDesktopFrameAvailable(true);
+    }
     profile->installUrlSchemeHandler("afterdark", &content);
     profile->setUrlRequestInterceptor(&offline);
     Theme theme; Translator translator; app.installTranslator(&translator);
@@ -196,12 +218,31 @@ int main(int argc, char **argv) {
     engine.rootContext()->setContextProperty("backend", &backend);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("translator", &translator);
-    engine.load(QUrl(run ? "qrc:/Player.qml" : "qrc:/Main.qml"));
+    const int requestedWidth = qBound(320, argument("--width").toInt(), 7680);
+    const int requestedHeight = qBound(200, argument("--height").toInt(), 4320);
+    const double renderScale = std::min(1.0, 1280.0 / std::max(requestedWidth, requestedHeight));
+    engine.rootContext()->setContextProperty("renderWidth", qRound(requestedWidth * renderScale));
+    engine.rootContext()->setContextProperty("renderHeight", qRound(requestedHeight * renderScale));
+    engine.load(QUrl(renderLock ? "qrc:/Render.qml" : run ? "qrc:/Player.qml" : "qrc:/Main.qml"));
     if (engine.rootObjects().isEmpty()) return 1;
     std::unique_ptr<Dismissal> dismissal;
-    if (run) {
+    if (run && !renderLock) {
         app.setOverrideCursor(Qt::BlankCursor);
         dismissal = std::make_unique<Dismissal>(preview, &app);
+    }
+    QTimer frameTimer; QFile frameOutput;
+    if (renderLock) {
+        if (!frameOutput.open(stdout, QIODevice::WriteOnly)) return 1;
+        frameTimer.setInterval(83);
+        QObject::connect(&frameTimer, &QTimer::timeout, &app, [&] {
+            auto window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+            if (!window) return;
+            QByteArray bytes; QBuffer buffer(&bytes); buffer.open(QIODevice::WriteOnly);
+            if (window->grabWindow().save(&buffer, "JPEG", 82)) {
+                frameOutput.write("data:image/jpeg;base64," + bytes.toBase64() + '\n'); frameOutput.flush();
+            }
+        });
+        frameTimer.start();
     }
     if (!argument("--screenshot").isEmpty()) {
         const QString path = argument("--screenshot");

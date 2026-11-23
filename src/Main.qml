@@ -6,12 +6,27 @@ import QtWebEngine
 
 ApplicationWindow {
     id: win
-    width: 1120; height: 790
-    minimumWidth: 850; minimumHeight: 640
+    width: 1120; height: 850
+    minimumWidth: 850; minimumHeight: 680
     visible: true
     title: qsTr("After Dark") + (backend.dirty ? " *" : "")
-    color: "#101114"
-    Material.theme: Material.Dark
+    color: theme.background
+    font.family: "monospace"
+    font.pixelSize: 13
+    palette.window: theme.background
+    palette.windowText: theme.foreground
+    palette.base: theme.background
+    palette.alternateBase: theme.surface
+    palette.text: theme.foreground
+    palette.button: theme.surface
+    palette.buttonText: theme.foreground
+    palette.highlight: theme.accent
+    palette.highlightedText: theme.accentForeground
+    palette.placeholderText: theme.secondary
+    Material.theme: theme.dark ? Material.Dark : Material.Light
+    Material.background: theme.background
+    Material.foreground: theme.foreground
+    Material.primary: theme.surface
     Material.accent: theme.accent
     Material.roundedScale: theme.radius
     property bool closingApproved: false
@@ -19,6 +34,13 @@ ApplicationWindow {
     property bool editingText: activeFocusItem !== null && (activeFocusItem instanceof TextInput || activeFocusItem instanceof TextEdit)
     property var visibleModules: backend.modules.filter(m =>
         (showCss.checked || m.kind !== "css") && (m.name + " " + m.edition).toLowerCase().includes(search.text.toLowerCase()))
+    Component.onCompleted: backend.refreshIntegration()
+    Timer { interval: 5000; repeat: true; running: win.visible; onTriggered: backend.refreshIntegration() }
+    Connections {
+        target: backend
+        function onPreviewStarting() { win.hide() }
+        function onPreviewFinished() { win.show(); win.raise(); win.requestActivate() }
+    }
     onClosing: function(event) {
         if (backend.dirty && !closingApproved) { event.accepted = false; discard.open() }
     }
@@ -36,12 +58,49 @@ ApplicationWindow {
             RowLayout {
                 ColumnLayout {
                     spacing: 3
-                    Label { text: "AFTER DARK"; font.pixelSize: 26; font.bold: true; font.letterSpacing: 3 }
-                    Label { text: qsTr("The classics, after hours."); color: "#a4a6ae" }
+                    Label { text: "After Dark"; font.pixelSize: 24; font.bold: true }
+                    Label { text: qsTr("The classics, after hours."); color: theme.secondary }
                 }
                 Item { Layout.fillWidth: true }
-                Button { text: qsTr("Use on idle"); enabled: !backend.integrationBusy; onClicked: backend.integration("enable") }
-                Button { text: qsTr("Restore Omarchy"); enabled: !backend.integrationBusy; onClicked: backend.integration("disable") }
+                ColumnLayout {
+                    spacing: 0
+                    Switch {
+                        objectName: "idle-override"
+                        text: qsTr("Override Omarchy screensaver")
+                        checked: backend.idleOverride
+                        enabled: backend.integrationKnown && !backend.integrationBusy
+                        onToggled: backend.integration(checked ? "enable" : "disable")
+                    }
+                    Label {
+                        Layout.alignment: Qt.AlignRight
+                        text: backend.integrationBusy ? qsTr("Updating…") : !backend.integrationKnown ? qsTr("Checking Omarchy…")
+                            : backend.idleOverride ? qsTr("After Dark handles idle playback") : qsTr("Omarchy handles idle playback")
+                        color: theme.secondary; font.pixelSize: 11
+                    }
+                }
+            }
+            RowLayout {
+                Label { text: qsTr("Start after") }
+                SpinBox {
+                    objectName: "idle-timeout"
+                    from: 0; to: 86400; stepSize: 30; editable: true
+                    value: backend.idleTimeout
+                    enabled: backend.integrationKnown && !backend.integrationBusy
+                    onValueModified: backend.idleTimeout = value
+                    Layout.preferredWidth: 165
+                }
+                Label { text: qsTr("seconds of inactivity · 0 disables the screensaver"); color: theme.secondary }
+                Item { Layout.fillWidth: true }
+            }
+            RowLayout {
+                Switch {
+                    objectName: "lock-override"
+                    text: qsTr("Show screensaver when locked")
+                    checked: backend.lockOverride
+                    enabled: backend.integrationKnown && !backend.integrationBusy
+                    onToggled: backend.integration(checked ? "lock-enable" : "lock-disable")
+                }
+                Label { text: qsTr("Locks immediately. Activity reveals the password prompt."); color: theme.secondary; font.pixelSize: 11 }
             }
             RowLayout {
                 Layout.fillWidth: true; Layout.fillHeight: true; spacing: 24
@@ -50,26 +109,35 @@ ApplicationWindow {
                     TextField { id: search; objectName: "module-search"; Layout.fillWidth: true; placeholderText: qsTr("Find a screensaver"); selectByMouse: true }
                     CheckBox { id: showCss; text: qsTr("Include CSS recreations") }
                     Rectangle {
-                        color: "#191b20"; radius: theme.radius
+                        color: theme.surface; radius: theme.radius
                         Layout.fillWidth: true; Layout.fillHeight: true
-                        ListView {
+                        SmoothList {
                             id: list; objectName: "module-list"; anchors.fill: parent; anchors.margins: 5
-                            clip: true; model: win.visibleModules
-                            ScrollBar.vertical: ScrollBar {}
+                            model: win.visibleModules
+                            currentIndex: win.visibleModules.findIndex(m => m.id === backend.selected)
+                            onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
+                            Component.onCompleted: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
                             delegate: ItemDelegate {
+                                id: moduleRow
                                 required property var modelData
-                                width: ListView.view.width
+                                width: ListView.view.width - 18
+                                implicitHeight: 54
                                 highlighted: backend.selected === modelData.id
                                 onClicked: backend.selected = modelData.id
+                                background: Rectangle {
+                                    radius: theme.radius
+                                    color: moduleRow.highlighted ? theme.selection : moduleRow.hovered ? Qt.alpha(theme.foreground, 0.06) : "transparent"
+                                    border.color: theme.accent; border.width: moduleRow.highlighted ? 1 : 0
+                                }
                                 contentItem: Column {
                                     spacing: 3
-                                    Label { width: parent.width; text: modelData.name; textFormat: Text.PlainText; elide: Text.ElideRight }
-                                    Label { width: parent.width; text: modelData.edition; textFormat: Text.PlainText; font.pixelSize: 10; color: "#9a9da6"; elide: Text.ElideRight }
+                                    Label { width: parent.width; text: moduleRow.modelData.name; textFormat: Text.PlainText; elide: Text.ElideRight }
+                                    Label { width: parent.width; text: moduleRow.modelData.edition; textFormat: Text.PlainText; font.pixelSize: 10; color: theme.secondary; elide: Text.ElideRight }
                                 }
                             }
                         }
                     }
-                    Label { text: qsTr("%1 screensavers").arg(win.visibleModules.length.toLocaleString(Qt.locale(), 'f', 0)); color: "#9a9da6" }
+                    Label { text: qsTr("%1 screensavers").arg(win.visibleModules.length.toLocaleString(Qt.locale(), 'f', 0)); color: theme.secondary }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true; Layout.fillHeight: true; spacing: 10
@@ -78,12 +146,12 @@ ApplicationWindow {
                         Button { text: qsTr("Preview fullscreen"); onClicked: backend.preview() }
                     }
                     Rectangle {
-                        Layout.fillWidth: true; Layout.preferredHeight: Math.min(260, win.height * 0.32)
-                        color: "#070709"; border.color: "#34373e"; border.width: 8; radius: theme.radius
+                        Layout.fillWidth: true; Layout.preferredHeight: Math.min(240, win.height * 0.28)
+                        color: "black"; border.color: theme.border; border.width: 1; radius: theme.radius
                         WebEngineView {
                             id: preview
                             objectName: "module-preview"
-                            anchors.fill: parent; anchors.margins: 9
+                            anchors.fill: parent; anchors.margins: 2
                             url: backend.previewUrl
                             backgroundColor: "black"
                             settings.playbackRequiresUserGesture: true
@@ -99,7 +167,7 @@ ApplicationWindow {
                                 else if (request.status === WebEngineView.LoadSucceededStatus) loadError.visible = false
                             }
                         }
-                        Label { id: loadError; anchors.centerIn: parent; visible: false; text: qsTr("The preview could not load."); color: "#ffaaaa" }
+                        Label { id: loadError; anchors.centerIn: parent; visible: false; text: qsTr("The preview could not load."); color: theme.error }
                     }
                     RowLayout {
                         Label { text: qsTr("Module settings"); font.bold: true; Layout.fillWidth: true }
@@ -135,15 +203,19 @@ ApplicationWindow {
                                     }
                                 }
                             }
-                            Label { visible: backend.fields.length === 0; text: qsTr("This module has no settings."); color: "#9a9da6" }
+                            Label { visible: backend.fields.length === 0; text: qsTr("This module has no settings."); color: theme.secondary }
                             Item { Layout.fillHeight: true }
                         }
                     }
                 }
             }
-            Label { visible: backend.error !== ""; text: backend.error; textFormat: Text.PlainText; color: "#ffaaaa"; wrapMode: Text.Wrap; Layout.fillWidth: true }
-            Label { visible: backend.notice !== ""; text: backend.notice; textFormat: Text.PlainText; color: "#adcf9f"; wrapMode: Text.Wrap; Layout.fillWidth: true }
-            Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: "#30323a" }
+            Label { visible: backend.error !== ""; text: backend.error; textFormat: Text.PlainText; color: theme.error; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            Label { visible: backend.notice !== ""; text: backend.notice; textFormat: Text.PlainText; color: theme.success; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: theme.border }
+            RowLayout {
+                CheckBox { objectName: "real-screen"; text: qsTr("Use my real screen for desktop effects"); checked: backend.realScreen; onToggled: backend.realScreen = checked }
+                Label { text: qsTr("May show sensitive content until dismissed. Captures stay in memory."); color: theme.secondary; font.pixelSize: 11; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            }
             RowLayout {
                 CheckBox { text: qsTr("Shuffle on each start"); checked: backend.shuffle; onToggled: backend.shuffle = checked }
                 CheckBox { text: qsTr("All monitors"); checked: backend.allMonitors; onToggled: backend.allMonitors = checked }
@@ -151,7 +223,7 @@ ApplicationWindow {
                 Button { text: qsTr("Revert"); enabled: backend.dirty; onClicked: backend.revert() }
                 Button { objectName: "apply"; text: qsTr("Apply"); highlighted: true; enabled: backend.dirty; onClicked: backend.save() }
             }
-            Label { text: "After Dark © 1989–1998 Berkeley Systems · Browser preservation by Vortitron / Bryan Braun"; color: "#747780"; font.pixelSize: 10 }
+            Label { text: "After Dark © 1989–1998 Berkeley Systems · Browser preservation by Vortitron / Bryan Braun"; color: theme.secondary; font.pixelSize: 10 }
         }
     }
     Dialog {

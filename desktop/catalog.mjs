@@ -29,7 +29,10 @@ const modules = savers.map(s => {
       default: o.check ? (!['no', 'off', 'false'].includes(value) ? 'yes' : 'no') : value,
       values, editable: s.js === 'messages' && o.name === 'message'};
   });
-  return {id, name: s.name, file: s.file, edition: s.tag || 'CSS recreation',
+  const page = readFileSync(resolve(root, s.file), 'utf8');
+  const usesDesktop = Array.from(page.matchAll(/<script[^>]*src="(modules\/[^"?]+)(?:\?[^"]*)?"/g))
+    .some(m => /(?:AfterDark|AD)\.desktop\s*\(/.test(readFileSync(resolve(root, 'all', m[1]), 'utf8')));
+  return {id, name: s.name, file: s.file, edition: s.tag || 'CSS recreation', usesDesktop,
     kind: s.kind, fields, audio: {version: 1, cues: audio.modules[id]?.cues || {}}};
 });
 const output = JSON.stringify({schemaVersion: 1, modules}, null, 2) + '\n';

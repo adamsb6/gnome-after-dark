@@ -3,6 +3,8 @@
 #include <QJsonObject>
 #include <QUrl>
 #include <QVariantList>
+#include <QTimer>
+#include <QStringList>
 
 class Backend : public QObject {
     Q_OBJECT
@@ -18,9 +20,14 @@ class Backend : public QObject {
     Q_PROPERTY(bool allMonitors READ allMonitors WRITE setAllMonitors NOTIFY changed)
     Q_PROPERTY(QString hostScript READ hostScript NOTIFY changed)
     Q_PROPERTY(QString notice READ notice NOTIFY changed)
-    Q_PROPERTY(bool integrationBusy READ integrationBusy NOTIFY changed)
+    Q_PROPERTY(bool integrationBusy READ integrationBusy NOTIFY integrationChanged)
+    Q_PROPERTY(bool idleOverride READ idleOverride NOTIFY integrationChanged)
+    Q_PROPERTY(bool lockOverride READ lockOverride NOTIFY integrationChanged)
+    Q_PROPERTY(bool integrationKnown READ integrationKnown NOTIFY integrationChanged)
+    Q_PROPERTY(int idleTimeout READ idleTimeout WRITE setIdleTimeout NOTIFY integrationChanged)
+    Q_PROPERTY(bool realScreen READ realScreen WRITE setRealScreen NOTIFY changed)
 public:
-    Backend(const QString &root, const QString &configPath = {}, QObject *parent = nullptr);
+    Backend(const QString &root, const QString &configPath = {}, QObject *parent = nullptr, const QStringList &integrationCommand = {});
     QVariantList modules() const;
     QVariantList fields() const;
     QString selected() const;
@@ -34,6 +41,15 @@ public:
     QString hostScript() const;
     QString notice() const { return m_notice; }
     bool integrationBusy() const { return m_integrationBusy; }
+    bool idleOverride() const { return m_idleOverride; }
+    bool lockOverride() const { return m_lockOverride; }
+    bool integrationKnown() const { return m_integrationKnown; }
+    int idleTimeout() const { return m_idleTimeout; }
+    void setIdleTimeout(int seconds);
+    bool realScreen() const;
+    bool usesDesktop() const { return module().value("usesDesktop").toBool(); }
+    void setDesktopFrameAvailable(bool value) { m_desktopFrame = value; }
+    void setRealScreen(bool enabled);
     QJsonObject config() const { return m_draft; }
     bool valid() const { return !m_catalog.isEmpty() && m_error.isEmpty(); }
     bool validate(const QJsonObject &config, QString &error) const;
@@ -49,13 +65,18 @@ public:
     Q_INVOKABLE bool save();
     Q_INVOKABLE void preview();
     Q_INVOKABLE void integration(const QString &action);
+    Q_INVOKABLE void refreshIntegration();
     Q_INVOKABLE void randomModule();
     Q_INVOKABLE void screenshot(const QString &path);
 signals:
     void changed();
+    void integrationChanged();
+    void previewStarting();
+    void previewFinished();
 private:
     QJsonObject module() const;
     QJsonObject defaults() const;
+    void runIntegration(const QString &action, int seconds = -1);
     QString m_root, m_configPath, m_error;
     QList<QJsonObject> m_catalog;
     QJsonObject m_saved, m_draft;
@@ -63,4 +84,10 @@ private:
     bool m_loadFailed = false;
     bool m_integrationBusy = false;
     QString m_notice;
+    bool m_integrationRunning = false, m_idleOverride = false, m_lockOverride = false, m_integrationKnown = false;
+    int m_idleTimeout = 150, m_pendingSeconds = -1;
+    QString m_pendingAction;
+    QStringList m_integrationCommand;
+    QTimer m_timeoutDebounce;
+    bool m_desktopFrame = false, m_previewRunning = false;
 };

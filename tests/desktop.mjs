@@ -1,0 +1,20 @@
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const definitions = [], drawn = [];
+const window = {};
+const image = {};
+const customElements = {define: (...args) => definitions.push(args)};
+const document = {baseURI: 'afterdark://bundle/all/puzzle.html', documentElement: {style: {}},
+  createElement: () => ({getContext: () => ({drawImage: (...args) => drawn.push(args)})})};
+const context = vm.createContext({window, document, customElements, Image: function () { return image; }, console});
+vm.runInContext(readFileSync(new URL('../desktop/desktop.js', import.meta.url), 'utf8'), context);
+customElements.define('after-dark-test', function () {});
+assert.equal(definitions.length, 0);
+image.onload();
+assert.equal(definitions.length, 1);
+vm.runInContext(readFileSync(new URL('../all/ad.js', import.meta.url), 'utf8'), context);
+const desktop = window.AfterDark.desktop(640, 480);
+assert.equal(desktop.width, 640); assert.equal(desktop.height, 480);
+assert.equal(drawn[0][0], image);
+console.log('ok — captured frame decodes before module startup and supplies desktop pixels');

@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'desktop'))
 
 spec = importlib.util.spec_from_file_location('launch', Path(__file__).resolve().parents[1] / 'desktop/launch.py')
 launch = importlib.util.module_from_spec(spec)

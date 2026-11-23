@@ -14,5 +14,16 @@
   "Revert": "Fortryd",
   "Apply": "Anvend",
   "Discard unsaved changes?": "Kassér ændringer, der ikke er gemt?",
-  "Keyboard shortcuts": "Tastaturgenveje"
+  "Keyboard shortcuts": "Tastaturgenveje",
+  "Override Omarchy screensaver": "Erstat Omarchys pauseskærm",
+  "After Dark handles idle playback": "After Dark starter ved inaktivitet",
+  "Omarchy handles idle playback": "Omarchy starter ved inaktivitet",
+  "Checking Omarchy…": "Kontrollerer Omarchy…",
+  "Updating…": "Opdaterer…",
+  "Start after": "Start efter",
+  "seconds of inactivity · 0 disables the screensaver": "sekunders inaktivitet · 0 slår pauseskærmen fra",
+  "Show screensaver when locked": "Vis pauseskærm, når skærmen er låst",
+  "Locks immediately. Activity reveals the password prompt.": "Låser straks. Aktivitet viser adgangskodefeltet.",
+  "Use my real screen for desktop effects": "Brug min rigtige skærm til skrivebordseffekter",
+  "May show sensitive content until dismissed. Captures stay in memory.": "Kan vise følsomt indhold indtil lukning. Optagelser gemmes kun i hukommelsen."
 }

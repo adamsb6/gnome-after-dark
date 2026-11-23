@@ -1,5 +1,5 @@
 pkgname=omarchy-after-dark
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Classic After Dark screensavers with native settings and Omarchy integration'
 arch=('x86_64' 'aarch64')
@@ -7,7 +7,7 @@ url='https://github.com/adamsb6/omarchy-after-dark'
 license=('MIT' 'LicenseRef-Berkeley-Systems-artwork')
 depends=('qt6-base' 'qt6-declarative' 'qt6-webengine' 'qt6-wayland' 'python')
 makedepends=('gcc' 'make' 'nodejs')
-optdepends=('omarchy: idle activation and shell widget')
+optdepends=('omarchy: idle activation and shell widget' 'grim: opt-in real desktop effects')
 options=('!debug')
 source=()
 sha256sums=()
@@ -26,5 +26,5 @@ package() {
   install -Dm644 pkgbuild/omarchy-after-dark.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/omarchy-after-dark.svg"
   mkdir -p "$pkgdir/usr/share/omarchy-after-dark/desktop"
   cp -r all img fonts "$pkgdir/usr/share/omarchy-after-dark/"
-  install -m644 desktop/catalog.json desktop/launch.py desktop/integration.py desktop/AGENT-SKILL.md "$pkgdir/usr/share/omarchy-after-dark/desktop/"
+  install -m644 desktop/catalog.json desktop/launch.py desktop/capture.py desktop/integration.py desktop/lockintegration.py desktop/lock_prepare.py desktop/LockedSaver.qml desktop/AGENT-SKILL.md "$pkgdir/usr/share/omarchy-after-dark/desktop/"
 }

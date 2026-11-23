@@ -26,9 +26,10 @@ omarchy-after-dark open
 
 `bin/install` builds an Arch package and installs the companion application, local
 collection, launcher entry and icon. The package does not change your idle timers.
-Open **After Dark** in the application launcher, choose a module, and click **Use on
-idle** to activate the user-owned idle integration. This also applies pending settings.
-**Restore Omarchy** switches back to the original idle service.
+Open **After Dark** in the application launcher, choose a module, and enable
+**Override Omarchy screensaver**. The switch shows the actual override state; turning
+it off restores Omarchy. Set **Start after** in seconds in the same window. The
+override and timeout apply immediately; module and privacy choices use Apply.
 
 For the optional bar button:
 
@@ -36,7 +37,10 @@ For the optional bar button:
 omarchy plugin add https://github.com/adamsb6/omarchy-after-dark.git --enable
 ```
 
-Left-click opens settings. Right-click starts the saved screensaver immediately.
+Left-click opens a compact themed popout with an alphabetical, searchable screensaver
+picker, a launch button, and a button for the full application. Right-click starts
+the saved screensaver immediately. Launching a selection from the popout explicitly
+uses that module, even when idle playback uses shuffle.
 The companion package must be installed first; the shell plugin never builds code
 or installs packages in the background.
 
@@ -53,10 +57,23 @@ and lock timers, inhibitor handling and stay-awake behavior. It changes only the
 screensaver launch command. No packaged Omarchy files are edited. The player uses
 Omarchy's screensaver app ID so the normal lock command terminates it.
 
-After an Omarchy update, click **Use on idle** again to refresh the clone from the
-new installed service. The installer refuses an unfamiliar launcher implementation
+After an Omarchy update, run `omarchy-after-dark integration enable` to refresh the
+idle clone from the new installed service. The installer refuses an unfamiliar launcher implementation
 and leaves existing files intact. It also refuses to replace another enabled idle
 clone. The package never authenticates or replaces the lock screen.
+
+
+**Show screensaver when locked** enables a separate user-owned clone of the native
+lock service. It locks immediately with Omarchy's existing session-lock and PAM
+logic, displays frames from an isolated browser renderer inside the secure lock
+surface, and consumes the first activity before revealing the password prompt.
+The lock shortcut needs no rebinding. No browser engine is loaded into the shell.
+The renderer is capped at 1280 pixels on its longest side and approximately 12 fps.
+A capture that cannot finish before the compositor locks falls back to the demo
+desktop, without delaying locking or retaining an older capture.
+A renderer failure reveals the native prompt; it never unlocks the session. Turn
+the switch off while unlocked to restore the stock lock service. The native lock's
+automatic display blanking resumes after the animation is dismissed.
 
 ## Settings and automation
 
@@ -120,8 +137,12 @@ its documentation is preserved in [docs/upstream.md](docs/upstream.md).
 
 The desktop version preserves upstream's current implementations. This is not a
 claim that every setting or behavior in every original commercial release has been
-recreated exactly. Some upstream controls approximate original sliders, and effects
-that alter a desktop currently operate on upstream's simulated Windows desktop.
+recreated exactly. Some upstream controls approximate original sliders. **Use my real screen for desktop
+effects** is off by default. With it enabled, fullscreen effects use a one-shot
+capture of each actual output. Captures are sent through a private one-shot Unix
+socket, stay in memory, and are discarded with the session. The small settings
+preview continues to use the demo desktop. Capturing may show sensitive content
+until the animation is dismissed.
 Interactive modules are displayed as screensavers: normal fullscreen input dismisses
 them. These are candidates for later fidelity work.
 
@@ -136,7 +157,9 @@ See [docs/audio.md](docs/audio.md) for the extension contract.
 Restore the stock idle service before uninstalling the companion package:
 
 ```sh
+omarchy-after-dark integration lock-disable
 omarchy-after-dark integration disable
+omarchy plugin remove io.github.adamsb6.after-dark-lock
 omarchy plugin remove io.github.adamsb6.after-dark-idle
 # If you installed the optional bar button:
 omarchy plugin remove io.github.adamsb6.after-dark

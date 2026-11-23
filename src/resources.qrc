@@ -1,6 +1,9 @@
 <RCC><qresource prefix="/">
     <file alias="Main.qml">Main.qml</file>
     <file alias="Player.qml">Player.qml</file>
+    <file alias="Render.qml">Render.qml</file>
+    <file alias="SmoothList.qml">SmoothList.qml</file>
     <file alias="audio.js">../desktop/audio.js</file>
+    <file alias="desktop.js">../desktop/desktop.js</file>
     <file alias="i18n/da.json">i18n/da.json</file>
 </qresource></RCC>

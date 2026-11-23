@@ -1,0 +1,7 @@
+{
+  "screensaver": "Screensaver",
+  "launch": "Launch selected screensaver",
+  "settings": "Open After Dark settings",
+  "unavailable": "After Dark is unavailable. Check the companion application.",
+  "saveFailed": "Could not save the screensaver selection."
+}

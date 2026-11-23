@@ -460,6 +460,10 @@
     c.width = Math.max(1, Math.round(w));
     c.height = Math.max(1, Math.round(h));
     var g = c.getContext('2d');
+    if (global.AfterDarkDesktopImage) {
+      g.drawImage(global.AfterDarkDesktopImage, 0, 0, c.width, c.height);
+      return c;
+    }
     g.fillStyle = '#008080';
     g.fillRect(0, 0, c.width, c.height);
 

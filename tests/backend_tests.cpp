@@ -110,6 +110,25 @@ private slots:
         Translator translator(language.fileName()); QCOMPARE(translator.translate("Main", "Apply"), QString("Anvend"));
         QVERIFY(translator.translate("Main", "Untranslated").isNull());
     }
+    void completePaletteFollowsLightAndDarkChangesWithTheSameAccent() {
+        QTemporaryDir dir; QDir(dir.path()).mkpath("theme");
+        const auto path = dir.filePath("theme/colors.toml");
+        auto write = [&](const QByteArray &data) { QFile file(path); QVERIFY(file.open(QIODevice::WriteOnly)); file.write(data); };
+        write("mode = \"light\"\nbackground = \"#eff1f5\"\nforeground = \"#4c4f69\"\naccent = \"#1e66f5\"\n");
+        Theme theme(dir.path()); QVERIFY(!theme.dark()); QCOMPARE(theme.background(), QString("#eff1f5"));
+        QCOMPARE(theme.foreground(), QString("#4c4f69"));
+        write("mode = \"dark\"\nbackground = \"#1e1e2e\"\nforeground = \"#cdd6f4\"\naccent = \"#1e66f5\"\n");
+        QTRY_VERIFY(theme.dark()); QCOMPARE(theme.background(), QString("#1e1e2e"));
+        QCOMPARE(theme.accent(), QString("#1e66f5")); QCOMPARE(theme.foreground(), QString("#cdd6f4"));
+    }
+    void realDesktopIsOptInAndOlderSettingsStillLoad() {
+        QTemporaryDir dir; Backend backend(root, dir.filePath("settings.json"));
+        QVERIFY(!backend.realScreen()); auto old = backend.config(); auto playback = old["playback"].toObject();
+        playback.remove("realScreen"); old["playback"] = playback;
+        QVERIFY(backend.replaceConfig(old)); QVERIFY(!backend.realScreen());
+        backend.setRealScreen(true); QVERIFY(backend.save());
+        Backend reload(root, dir.filePath("settings.json")); QVERIFY(reload.realScreen());
+    }
 };
 QTEST_MAIN(BackendTests)
 #include "backend_tests.moc"

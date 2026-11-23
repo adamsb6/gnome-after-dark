@@ -7,6 +7,8 @@
 #include <QQuickWebEngineProfile>
 #include <QtWebEngineQuick/qtwebenginequickglobal.h>
 #include <QTemporaryDir>
+#include <QWheelEvent>
+#include <QJsonDocument>
 #include "backend.h"
 #include "content.h"
 #include "theme.h"
@@ -22,7 +24,9 @@ class GuiTests : public QObject {
 private slots:
     void searchConfigureApplyAndTranslate() {
         const auto root = qEnvironmentVariable("AFTER_DARK_TEST_ROOT");
-        QTemporaryDir dir; Backend backend(root, dir.filePath("settings.json"));
+        QTemporaryDir dir;
+        Backend backend(root, dir.filePath("settings.json"), nullptr,
+                        {"python3", root + "/tests/fake_integration.py", "--state", dir.filePath("idle.json")});
         Theme theme(dir.path()); Translator translator(dir.filePath("language"));
         qApp->installTranslator(&translator);
         Content content(root);
@@ -38,13 +42,30 @@ private slots:
             QVERIFY(!engine.rootObjects().isEmpty());
             auto win = qobject_cast<QQuickWindow *>(engine.rootObjects().first()); QVERIFY(win);
             QTest::qWait(2500);
+            QTRY_VERIFY(backend.integrationKnown()); QCOMPARE(backend.idleTimeout(), 150);
+            auto toggle = win->findChild<QQuickItem *>("idle-override"); QVERIFY(toggle);
+            QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, toggle->mapToScene(QPointF(24, 24)).toPoint());
+            QTRY_VERIFY(backend.idleOverride());
+            auto lockToggle = win->findChild<QQuickItem *>("lock-override"); QVERIFY(lockToggle);
+            QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, lockToggle->mapToScene(QPointF(24, 24)).toPoint());
+            QTRY_VERIFY(backend.lockOverride());
+            backend.setIdleTimeout(300);
+            QTRY_VERIFY(!backend.integrationBusy()); QTest::qWait(600);
+            QFile idle(dir.filePath("idle.json")); QVERIFY(idle.open(QIODevice::ReadOnly));
+            QCOMPARE(QJsonDocument::fromJson(idle.readAll()).object()["timeout"].toInt(), 300);
             QVERIFY(win->grabWindow().save("/tmp/after-dark-settings-tested.png"));
             auto search = win->findChild<QQuickItem *>("module-search"); QVERIFY(search);
+            auto list = win->findChild<QQuickItem *>("module-list"); QVERIFY(list);
+            const qreal beforeScroll = list->property("contentY").toReal();
+            const auto wheelPoint = list->mapToScene(QPointF(100, 150));
+            QWheelEvent wheel(wheelPoint, win->mapToGlobal(wheelPoint.toPoint()), QPoint(), QPoint(0, 120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+            QCoreApplication::sendEvent(win, &wheel);
+            QTest::qWait(200);
+            QVERIFY(list->property("contentY").toReal() < beforeScroll - 50);
             search->forceActiveFocus();
             QTest::keyClick(win, 'q'); QVERIFY(win->isVisible());
             QTest::keyClick(win, Qt::Key_A, Qt::ControlModifier);
             for (char key : QByteArray("Marbles")) QTest::keyClick(win, key);
-            auto list = win->findChild<QQuickItem *>("module-list"); QVERIFY(list);
             QTRY_COMPARE(list->property("count").toInt(), 3);
             QTest::mouseClick(win, Qt::LeftButton, Qt::NoModifier, list->mapToScene(QPointF(100, 22)).toPoint());
             QTRY_COMPARE(backend.selected(), QString("marbles"));

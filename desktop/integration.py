@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import fcntl
 
 PLUGIN_ID = 'io.github.adamsb6.after-dark-idle'
 SOURCE_ID = 'omarchy.idle'
@@ -73,7 +74,6 @@ def enable():
         run('omarchy', 'plugin', 'enable', PLUGIN_ID)
         if backup:
             shutil.rmtree(backup)
-        print(json.dumps({'ok': True, 'enabled': True}))
     except Exception:
         if backup and backup.exists():
             if target.exists():
@@ -89,20 +89,75 @@ def enable():
             shutil.rmtree(stage)
 
 
+def read_timeout(path=None):
+    path = path or Path.home() / '.config/omarchy/shell.json'
+    config = json.loads(path.read_text()) if path.exists() else {}
+    value = config.get('idle', {}).get('screensaver', 150)
+    if value is False or value == 'never':
+        return 0
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+        raise ValueError('The Omarchy screensaver timeout is not a valid number of seconds.')
+    return int(value)
+
+
+def set_timeout(seconds, path=None):
+    if isinstance(seconds, bool) or not isinstance(seconds, int) or not 0 <= seconds <= 86400:
+        raise ValueError('The idle timeout must be between 0 and 86400 seconds.')
+    path = path or Path.home() / '.config/omarchy/shell.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with (path.parent / '.after-dark-settings.lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for attempt in range(5):
+            before = path.read_bytes() if path.exists() else b'{}'
+            config = json.loads(before)
+            if not isinstance(config, dict) or not isinstance(config.get('idle', {}), dict):
+                raise ValueError('Invalid Omarchy shell configuration; no settings were changed.')
+            config.setdefault('idle', {})['screensaver'] = seconds
+            fd, name = tempfile.mkstemp(prefix='.after-dark-', dir=path.parent)
+            try:
+                if path.exists():
+                    os.fchmod(fd, path.stat().st_mode & 0o777)
+                with os.fdopen(fd, 'w') as file:
+                    json.dump(config, file, indent=2)
+                    file.write('\n')
+                    file.flush()
+                    os.fsync(file.fileno())
+                if (path.read_bytes() if path.exists() else b'{}') != before:
+                    continue
+                os.replace(name, path)
+                return
+            finally:
+                if os.path.exists(name):
+                    os.unlink(name)
+        raise ValueError('Omarchy settings are changing. Try setting the timeout again.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['enable', 'disable', 'status'])
+    parser.add_argument('action', choices=['enable', 'disable', 'status', 'timeout', 'lock-enable', 'lock-disable'])
+    parser.add_argument('--seconds', type=int)
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
     try:
+        from lockintegration import LOCK_ID, enable_lock
         if args.action == 'enable':
             enable()
-        else:
-            plugins = json.loads(run('omarchy', 'plugin', 'list', '--json'))
-            installed = next((p for p in plugins if p['id'] == PLUGIN_ID), None)
-            if args.action == 'disable' and installed:
-                run('omarchy', 'plugin', 'disable', PLUGIN_ID)
-            print(json.dumps({'ok': True, 'enabled': bool(installed and installed.get('enabled')) if args.action == 'status' else False}))
+        elif args.action == 'lock-enable':
+            enable_lock(run, Path(__file__).resolve().parents[1])
+        elif args.action == 'timeout':
+            set_timeout(args.seconds)
+        plugins = json.loads(run('omarchy', 'plugin', 'list', '--json'))
+        installed = next((p for p in plugins if p['id'] == PLUGIN_ID), None)
+        lock_plugin = next((p for p in plugins if p['id'] == LOCK_ID), None)
+        if args.action == 'disable' and installed:
+            run('omarchy', 'plugin', 'disable', PLUGIN_ID)
+        if args.action == 'lock-disable' and lock_plugin:
+            if run('omarchy-shell', 'lock', 'isLocked') == 'true':
+                raise ValueError('Unlock the session before changing the lock screensaver integration.')
+            run('omarchy', 'plugin', 'disable', LOCK_ID)
+        print(json.dumps({'ok': True, 'enabled': bool(installed and installed.get('enabled')) if args.action != 'disable' else False,
+                          'lockEnabled': bool(lock_plugin and lock_plugin.get('enabled')) if args.action != 'lock-disable' else False,
+                          'timeout': read_timeout()}))
     except (OSError, ValueError, KeyError, StopIteration, subprocess.CalledProcessError) as error:
         detail = error.stderr.strip() if isinstance(error, subprocess.CalledProcessError) else str(error)
         print(detail or 'Could not locate the installed Omarchy idle plugin.', file=sys.stderr)

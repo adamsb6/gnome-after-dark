@@ -7,20 +7,32 @@
 #include <QJsonDocument>
 #include <QLockFile>
 #include <QProcess>
+#include <QProcessEnvironment>
 #include <QQuickWindow>
 #include <QRandomGenerator>
 #include <QSaveFile>
 #include <QStandardPaths>
 #include <QTemporaryFile>
 #include <QUrlQuery>
+#include <QCollator>
+#include <algorithm>
 
-Backend::Backend(const QString &root, const QString &configPath, QObject *parent)
+Backend::Backend(const QString &root, const QString &configPath, QObject *parent, const QStringList &integrationCommand)
     : QObject(parent), m_root(root), m_configPath(configPath.isEmpty()
           ? QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + "/omarchy-after-dark/settings.json" : configPath) {
+    m_integrationCommand = integrationCommand.isEmpty() ? QStringList{"python3", root + "/desktop/integration.py"} : integrationCommand;
+    m_timeoutDebounce.setSingleShot(true); m_timeoutDebounce.setInterval(400);
+    connect(&m_timeoutDebounce, &QTimer::timeout, this, [this] { runIntegration("timeout", m_idleTimeout); });
     QFile catalog(root + "/desktop/catalog.json");
     if (!catalog.open(QIODevice::ReadOnly)) { m_error = tr("The local screensaver collection is missing."); return; }
     for (const auto &entry : QJsonDocument::fromJson(catalog.readAll()).object().value("modules").toArray())
         m_catalog.append(entry.toObject());
+    QCollator collator(QLocale::English); collator.setCaseSensitivity(Qt::CaseInsensitive);
+    collator.setNumericMode(true);
+    std::stable_sort(m_catalog.begin(), m_catalog.end(), [&collator](const auto &a, const auto &b) {
+        const int names = collator.compare(a.value("name").toString(), b.value("name").toString());
+        return names ? names < 0 : collator.compare(a.value("edition").toString(), b.value("edition").toString()) < 0;
+    });
     m_saved = defaults();
     QFile settings(m_configPath);
     if (settings.exists()) {
@@ -40,7 +52,7 @@ Backend::Backend(const QString &root, const QString &configPath, QObject *parent
 
 QJsonObject Backend::defaults() const {
     return {{"schemaVersion", 1}, {"selected", "toasters"}, {"settings", QJsonObject()},
-            {"playback", QJsonObject{{"shuffle", false}, {"allMonitors", true}}},
+            {"playback", QJsonObject{{"shuffle", false}, {"allMonitors", true}, {"realScreen", false}}},
             {"audio", QJsonObject{{"muted", true}, {"volume", 0.7}}}};
 }
 
@@ -59,6 +71,11 @@ QString Backend::moduleName() const { return module().value("name").toString(); 
 QString Backend::edition() const { return module().value("edition").toString(); }
 bool Backend::shuffle() const { return m_draft.value("playback").toObject().value("shuffle").toBool(); }
 bool Backend::allMonitors() const { return m_draft.value("playback").toObject().value("allMonitors").toBool(true); }
+bool Backend::realScreen() const { return m_draft.value("playback").toObject().value("realScreen").toBool(false); }
+void Backend::setRealScreen(bool enabled) {
+    auto playback = m_draft.value("playback").toObject(); playback["realScreen"] = enabled;
+    m_draft["playback"] = playback; emit changed();
+}
 void Backend::select(const QString &id) {
     for (const auto &m : m_catalog) if (m.value("id").toString() == id) {
         if (selected() != id) { m_draft["selected"] = id; emit changed(); }
@@ -121,6 +138,7 @@ bool Backend::validate(const QJsonObject &config, QString &error) const {
     const auto playback = config.value("playback").toObject();
     for (const auto *key : {"shuffle", "allMonitors"})
         if (!playback.value(key).isBool()) return fail(tr("Invalid playback settings."));
+    if (playback.contains("realScreen") && !playback.value("realScreen").isBool()) return fail(tr("Invalid screen capture setting."));
     const auto audio = config.value("audio").toObject();
     if (!audio.value("muted").isBool() || !audio.value("volume").isDouble()
         || audio.value("volume").toDouble() < 0 || audio.value("volume").toDouble() > 1)
@@ -162,7 +180,9 @@ QString Backend::hostScript() const {
     QFile script(":/audio.js");
     if (!script.open(QIODevice::ReadOnly)) return {};
     auto audio = m_draft.value("audio").toObject(); audio["enabled"] = m_audioOwner;
-    return QString::fromUtf8(script.readAll()) + "\nAfterDarkAudio.configure("
+    QString desktop;
+    if (m_desktopFrame) { QFile file(":/desktop.js"); if (file.open(QIODevice::ReadOnly)) desktop = QString::fromUtf8(file.readAll()); }
+    return desktop + '\n' + QString::fromUtf8(script.readAll()) + "\nAfterDarkAudio.configure("
         + QString::fromUtf8(QJsonDocument(audio).toJson(QJsonDocument::Compact)) + ");\nAfterDarkAudio.register("
         + QString::fromUtf8(QJsonDocument(module().value("audio").toObject()).toJson(QJsonDocument::Compact)) + ");";
 }
@@ -173,32 +193,69 @@ void Backend::randomModule() {
     if (!choices.isEmpty()) select(choices.at(QRandomGenerator::global()->bounded(choices.size())));
 }
 void Backend::preview() {
+    if (m_previewRunning) return;
     auto file = new QTemporaryFile(QDir::tempPath() + "/omarchy-after-dark-XXXXXX.json", this);
     if (!file->open()) { m_error = file->errorString(); delete file; emit changed(); return; }
     file->write(QJsonDocument(m_draft).toJson()); file->flush();
     auto process = new QProcess(this);
-    connect(process, &QProcess::finished, this, [process, file] { process->deleteLater(); file->deleteLater(); });
-    connect(process, &QProcess::errorOccurred, this, [this, process, file] {
-        m_error = process->errorString(); emit changed(); process->deleteLater(); file->deleteLater();
+    connect(process, &QProcess::finished, this, [this, process, file](int code) {
+        if (code) { m_error = QString::fromUtf8(process->readAllStandardError()).trimmed(); emit changed(); }
+        m_previewRunning = false; emit previewFinished(); process->deleteLater(); file->deleteLater();
     });
-    process->start(QCoreApplication::applicationFilePath(), {"run", "--preview", "--audio-owner", "--config", file->fileName(), "--assets", m_root});
+    connect(process, &QProcess::errorOccurred, this, [this, process, file] {
+        m_error = process->errorString(); m_previewRunning = false; emit previewFinished();
+        emit changed(); process->deleteLater(); file->deleteLater();
+    });
+    auto env = QProcessEnvironment::systemEnvironment(); env.insert("OMARCHY_AFTER_DARK_BINARY", QCoreApplication::applicationFilePath());
+    process->setProcessEnvironment(env); m_previewRunning = true; emit previewStarting();
+    QTimer::singleShot(200, process, [this, process, file] {
+        process->start("python3", {m_root + "/desktop/launch.py", "--preview", "--config", file->fileName(), "--assets", m_root});
+    });
 }
 void Backend::integration(const QString &action) {
-    if ((action != "enable" && action != "disable") || m_integrationBusy) return;
+    if (action != "enable" && action != "disable" && action != "lock-enable" && action != "lock-disable") return;
     if (action == "enable" && dirty() && !save()) return;
-    m_integrationBusy = true; m_notice.clear(); emit changed();
+    runIntegration(action);
+}
+void Backend::refreshIntegration() { if (!m_integrationRunning) runIntegration("status"); }
+void Backend::setIdleTimeout(int seconds) {
+    if (seconds < 0 || seconds > 86400 || seconds == m_idleTimeout) return;
+    m_idleTimeout = seconds; emit integrationChanged(); m_timeoutDebounce.start();
+}
+void Backend::runIntegration(const QString &action, int seconds) {
+    if (m_integrationRunning) { m_pendingAction = action; m_pendingSeconds = seconds; return; }
+    m_integrationRunning = true;
+    m_integrationBusy = action != "status"; emit integrationChanged();
+    if (action != "status") m_notice.clear();
     auto process = new QProcess(this);
     connect(process, &QProcess::finished, this, [this, process, action](int code) {
-        m_error = code ? QString::fromUtf8(process->readAllStandardError()).trimmed() : QString();
-        m_integrationBusy = false;
-        if (!code) m_notice = action == "enable" ? tr("After Dark will use your existing idle timeout.")
-                                               : tr("Omarchy's screensaver has been restored.");
-        emit changed(); process->deleteLater();
+        const auto previousError = m_error;
+        const auto result = QJsonDocument::fromJson(process->readAllStandardOutput()).object();
+        if (!code && result.value("ok").toBool()) {
+            m_idleOverride = result.value("enabled").toBool(); m_integrationKnown = true;
+            m_lockOverride = result.value("lockEnabled").toBool();
+            if (!m_timeoutDebounce.isActive() && m_pendingAction != "timeout") m_idleTimeout = result.value("timeout").toInt(150);
+            if (action != "status") m_error.clear();
+        } else {
+            m_error = QString::fromUtf8(process->readAllStandardError()).trimmed();
+            if (m_error.isEmpty()) m_error = tr("Cannot read Omarchy's idle settings.");
+        }
+        m_integrationRunning = false; m_integrationBusy = false;
+        emit integrationChanged();
+        if (action != "status" || previousError != m_error) emit changed();
+        process->deleteLater();
+        if (!m_pendingAction.isEmpty()) {
+            const auto next = m_pendingAction; const auto seconds = m_pendingSeconds;
+            m_pendingAction.clear(); runIntegration(next, seconds);
+        }
     });
     connect(process, &QProcess::errorOccurred, this, [this, process] {
-        m_error = process->errorString(); m_integrationBusy = false; emit changed(); process->deleteLater();
+        m_error = process->errorString(); m_integrationRunning = false; m_integrationBusy = false;
+        emit integrationChanged(); emit changed(); process->deleteLater();
     });
-    process->start("python3", {m_root + "/desktop/integration.py", action});
+    auto args = m_integrationCommand.mid(1); args.append(action);
+    if (seconds >= 0) args.append({"--seconds", QString::number(seconds)});
+    process->start(m_integrationCommand.first(), args);
 }
 void Backend::screenshot(const QString &path) {
     for (auto window : QGuiApplication::allWindows()) if (auto quick = qobject_cast<QQuickWindow *>(window)) {

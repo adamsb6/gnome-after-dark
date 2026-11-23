@@ -11,6 +11,7 @@ import shlex
 import subprocess
 import sys
 import time
+from capture import CaptureSession
 
 
 def output(*args):
@@ -38,8 +39,30 @@ def main():
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--config')
     parser.add_argument('--assets')
+    parser.add_argument('--preview', action='store_true')
+    parser.add_argument('--module')
     args = parser.parse_args()
     try:
+        binary = os.environ.get('OMARCHY_AFTER_DARK_BINARY', 'omarchy-after-dark')
+        common = (['--config', args.config] if args.config else []) + (['--assets', args.assets] if args.assets else [])
+        config = json.loads(output(binary, 'settings', '--json', *common))
+        modules = json.loads(output(binary, 'list', '--json', *common))
+        selected = args.module or config['selected']
+        if config['playback']['shuffle'] and not args.preview and not args.module:
+            selected = random.choice([m['id'] for m in modules if m['kind'] != 'css'])
+        module = next((m for m in modules if m['id'] == selected), None)
+        if module is None:
+            raise ValueError('Unknown screensaver: ' + selected)
+        capture_screen = config['playback'].get('realScreen', False) and module.get('usesDesktop', False)
+        if args.preview:
+            targets = []
+            if capture_screen:
+                monitors = json.loads(output('hyprctl', 'monitors', '-j'))
+                targets = [next((m for m in monitors if m.get('focused')), monitors[0])]
+            with CaptureSession(targets, capture_screen) as capture:
+                capture_args = capture.arguments(targets[0]['name']) if targets else []
+                subprocess.run([binary, 'run', '--preview', '--audio-owner', '--module', selected, *common, *capture_args], check=True)
+            return 0
         if not os.environ.get('HYPRLAND_INSTANCE_SIGNATURE'):
             raise ValueError('Automatic launch requires a running Hyprland session. Use the fullscreen preview outside Hyprland.')
         lock_path = Path(os.environ['XDG_RUNTIME_DIR']) / 'omarchy-after-dark-launch.lock'
@@ -55,20 +78,15 @@ def main():
                 return 0
             if any(c.get('class') == 'org.omarchy.screensaver' for c in json.loads(output('hyprctl', 'clients', '-j'))):
                 return 0
-            binary = os.environ.get('OMARCHY_AFTER_DARK_BINARY', 'omarchy-after-dark')
-            common = (['--config', args.config] if args.config else []) + (['--assets', args.assets] if args.assets else [])
-            config = json.loads(output(binary, 'settings', '--json', *common))
-            selected = config['selected']
-            if config['playback']['shuffle']:
-                modules = json.loads(output(binary, 'list', '--json', *common))
-                selected = random.choice([m['id'] for m in modules if m['kind'] != 'css'])
             monitors = json.loads(output('hyprctl', 'monitors', '-j'))
             focused = next((m for m in monitors if m.get('focused')), monitors[0])
             targets = monitors if config['playback']['allMonitors'] else [focused]
             def clients_running():
                 return sum(c.get('class') == 'org.omarchy.screensaver'
                            for c in json.loads(output('hyprctl', 'clients', '-j')))
+            capture = CaptureSession(targets, capture_screen)
             try:
+                capture.__enter__()
                 for i, monitor in enumerate(targets):
                     if i and not clients_running():
                         return 0
@@ -76,6 +94,7 @@ def main():
                     workspace = workspace_for(monitor)
                     dispatch('hl.dsp.focus({ monitor = ' + json.dumps(name) + ' })', 'focusmonitor', name)
                     argv = [binary, 'run', '--app-id', 'org.omarchy.screensaver', '--module', selected, *common]
+                    argv += capture.arguments(name)
                     if i == 0:
                         argv.append('--audio-owner')
                     command = '[' + 'workspace ' + workspace + '] ' + shlex.join(argv)
@@ -96,6 +115,7 @@ def main():
                 while clients_running():
                     time.sleep(0.2)
             finally:
+                capture.__exit__(None, None, None)
                 name = focused['name']
                 dispatch('hl.dsp.focus({ monitor = ' + json.dumps(name) + ' })', 'focusmonitor', name)
     except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError) as error:

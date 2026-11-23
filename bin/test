@@ -4,6 +4,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 node "$ROOT/desktop/catalog.mjs" --check
 node "$ROOT/tools/test-savers.js"
 node "$ROOT/tests/audio.mjs"
+node "$ROOT/tests/desktop.mjs"
 python3 -m unittest discover -s "$ROOT/tests" -p 'test_*.py'
 mkdir -p "$ROOT/build/tests"
 cd "$ROOT/build/tests"

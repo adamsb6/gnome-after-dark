@@ -6,6 +6,7 @@
       "name": "Flying Toasters",
       "file": "all/toasters.html",
       "edition": "TOAST3.AD 1992",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -32,6 +33,7 @@
       "name": "Flying Toasters (1990)",
       "file": "all/toasters-2.html",
       "edition": "Toast2.ad 1990",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -86,6 +88,7 @@
       "name": "Flying Toasters!",
       "file": "all/toasters-40.html",
       "edition": "TOASTERS.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -147,6 +150,7 @@
       "name": "Toaster 2K",
       "file": "all/toaster-2k.html",
       "edition": "Toast2k.ad 1999",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -185,6 +189,7 @@
       "name": "Flying Toilets",
       "file": "all/toilets.html",
       "edition": "TOILETS.AD 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -239,6 +244,7 @@
       "name": "Marbles",
       "file": "all/marbles.html",
       "edition": "MARBLES2.AD 1992",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -306,6 +312,7 @@
       "name": "Marbles (Tilt)",
       "file": "all/marbles-tilt.html",
       "edition": "MARBLES2 + accel",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -356,6 +363,7 @@
       "name": "Flocks",
       "file": "all/flocks.html",
       "edition": "FLOCKS.AD 1992",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -397,6 +405,7 @@
       "name": "Rebound",
       "file": "all/rebound.html",
       "edition": "REBOUND.AD 1992",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -452,6 +461,7 @@
       "name": "Bogglins",
       "file": "all/bogglins.html",
       "edition": "BOGGLINS.AD 1992",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -491,6 +501,7 @@
       "name": "Om Appliances",
       "file": "all/om.html",
       "edition": "OM.AD 1992",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -578,6 +589,7 @@
       "name": "Gravity",
       "file": "all/gravity.html",
       "edition": "GRAVITY.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -627,6 +639,7 @@
       "name": "Snake",
       "file": "all/snake.html",
       "edition": "SNAKE.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -695,6 +708,7 @@
       "name": "Zot!",
       "file": "all/zot.html",
       "edition": "ZOT.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -733,6 +747,7 @@
       "name": "Down the Drain",
       "file": "all/draino.html",
       "edition": "DRAINO.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -786,6 +801,7 @@
       "name": "Shapes",
       "file": "all/shapes.html",
       "edition": "SHAPES.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -815,6 +831,7 @@
       "name": "Spheres",
       "file": "all/spheres.html",
       "edition": "SPHERES.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -875,6 +892,7 @@
       "name": "Starry Night",
       "file": "all/starry-night.html",
       "edition": "STARRYNI.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -923,6 +941,7 @@
       "name": "Warp!",
       "file": "all/warp-ad.html",
       "edition": "WARP.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -988,6 +1007,7 @@
       "name": "Hard Rain",
       "file": "all/hardrain.html",
       "edition": "RAIN.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -1034,6 +1054,7 @@
       "name": "Globe",
       "file": "all/globe-ad.html",
       "edition": "GLOBE.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1099,6 +1120,7 @@
       "name": "Messages",
       "file": "all/messages-ad.html",
       "edition": "MESSAGE3.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1157,6 +1179,7 @@
       "name": "Mandelbrot",
       "file": "all/mandelbrot.html",
       "edition": "MANDELBR.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1212,6 +1235,7 @@
       "name": "Rose",
       "file": "all/rose.html",
       "edition": "ROSE.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1262,6 +1286,7 @@
       "name": "Spiral Gyra",
       "file": "all/spiral.html",
       "edition": "SPIRAL.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1314,6 +1339,7 @@
       "name": "String Theory",
       "file": "all/string.html",
       "edition": "STRING.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -1377,6 +1403,7 @@
       "name": "Tunnel",
       "file": "all/tunnel.html",
       "edition": "TUNNEL.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1413,6 +1440,7 @@
       "name": "Zooommm!",
       "file": "all/zoom.html",
       "edition": "ZOOM.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1486,6 +1514,7 @@
       "name": "Spotlight",
       "file": "all/spot.html",
       "edition": "SPOT.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -1540,6 +1569,7 @@
       "name": "Punch Out",
       "file": "all/punch.html",
       "edition": "PUNCH.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -1591,6 +1621,7 @@
       "name": "Puzzle",
       "file": "all/puzzle.html",
       "edition": "PUZZLE.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -1637,6 +1668,7 @@
       "name": "Can of Worms",
       "file": "all/worms.html",
       "edition": "WORMS.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -1700,6 +1732,7 @@
       "name": "Einstein",
       "file": "all/einstein.html",
       "edition": "EINSTEIN.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1757,6 +1790,7 @@
       "name": "Nonsense",
       "file": "all/nonsense.html",
       "edition": "NONSENSE.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1807,6 +1841,7 @@
       "name": "DOS Shell",
       "file": "all/dosshell.html",
       "edition": "DOSSHELL.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1860,6 +1895,7 @@
       "name": "Nocturnes",
       "file": "all/nocturne.html",
       "edition": "NOCTURNE.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1894,6 +1930,7 @@
       "name": "Meadow",
       "file": "all/meadow.html",
       "edition": "MEADOW.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1939,6 +1976,7 @@
       "name": "Frost and Fire",
       "file": "all/frost.html",
       "edition": "FROST.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -1993,6 +2031,7 @@
       "name": "Photon",
       "file": "all/photon.html",
       "edition": "PHOTON.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2061,6 +2100,7 @@
       "name": "Sunburst",
       "file": "all/sunburst.html",
       "edition": "SUNBURST.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2088,6 +2128,7 @@
       "name": "Vertigo",
       "file": "all/vertigo.html",
       "edition": "VERTIGO.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2151,6 +2192,7 @@
       "name": "Stained Glass",
       "file": "all/stained.html",
       "edition": "STAINED.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2200,6 +2242,7 @@
       "name": "Strange Attractors",
       "file": "all/strange.html",
       "edition": "STRANGE.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2254,6 +2297,7 @@
       "name": "GeoBounce",
       "file": "all/geobounce.html",
       "edition": "GEOBOUNC.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2321,6 +2365,7 @@
       "name": "Spin Brush",
       "file": "all/spin.html",
       "edition": "SPIN.AD 3.x",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -2387,6 +2432,7 @@
       "name": "Satori",
       "file": "all/satori.html",
       "edition": "SATORI.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2469,6 +2515,7 @@
       "name": "Boris",
       "file": "all/boris.html",
       "edition": "BORIS.AD 1993",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2518,6 +2565,7 @@
       "name": "Mowin’ Man",
       "file": "all/mowin.html",
       "edition": "MOWIN.AD 1993",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -2582,6 +2630,7 @@
       "name": "Clocks",
       "file": "all/clocks.html",
       "edition": "CLOCKS3.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2638,6 +2687,7 @@
       "name": "Dominoes",
       "file": "all/dominoes.html",
       "edition": "DOMINOES.AD 1993",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2676,6 +2726,7 @@
       "name": "Modern Art",
       "file": "all/modern.html",
       "edition": "MODERN.AD 1993",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2702,6 +2753,7 @@
       "name": "SlideShow",
       "file": "all/slide.html",
       "edition": "SLIDE.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2782,6 +2834,7 @@
       "name": "Artist",
       "file": "all/artist.html",
       "edition": "ARTIST.AD 1994",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -2854,6 +2907,7 @@
       "name": "Mountains",
       "file": "all/mountains.html",
       "edition": "MOUNTAIN.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -2940,6 +2994,7 @@
       "name": "Fractal Forest",
       "file": "all/fractal.html",
       "edition": "FRACTAL.AD 3.x",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3013,6 +3068,7 @@
       "name": "Nirvana",
       "file": "all/nirvana.html",
       "edition": "NIRVANA.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3084,6 +3140,7 @@
       "name": "DrawMorph",
       "file": "all/drawmorph.html",
       "edition": "WMORPH.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3127,6 +3184,7 @@
       "name": "Confetti Factory",
       "file": "all/confetti.html",
       "edition": "CONFETTI.AD 1993",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3180,6 +3238,7 @@
       "name": "Daredevil Dan",
       "file": "all/daredevil.html",
       "edition": "DAREDEVI.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3207,6 +3266,7 @@
       "name": "Rat Race",
       "file": "all/ratrace.html",
       "edition": "RATRACE.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3242,6 +3302,7 @@
       "name": "You Bet Your Head",
       "file": "all/ybyh.html",
       "edition": "YBYH.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3289,6 +3350,7 @@
       "name": "Lunatic Fringe",
       "file": "all/lunatic.html",
       "edition": "LUNATIC.AD 1993",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3321,6 +3383,7 @@
       "name": "Aquatic Realm",
       "file": "all/aqua.html",
       "edition": "Aqua.ad",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3368,6 +3431,7 @@
       "name": "Fish Pro",
       "file": "all/fishpro.html",
       "edition": "FISHPRO.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3407,6 +3471,7 @@
       "name": "Fish World",
       "file": "all/fish-world.html",
       "edition": "FISH.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3455,6 +3520,7 @@
       "name": "Bugs",
       "file": "all/bugs.html",
       "edition": "BUGS.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3507,6 +3573,7 @@
       "name": "Rainforest",
       "file": "all/rainforest.html",
       "edition": "RAIN.AD 4.0",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -3576,6 +3643,7 @@
       "name": "Bungee Roulette",
       "file": "all/bungee.html",
       "edition": "BUNGEE.AD 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3633,6 +3701,7 @@
       "name": "Chameleon",
       "file": "all/cham.html",
       "edition": "CHAM.AD 1995",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -3688,6 +3757,7 @@
       "name": "Toxic Swamp",
       "file": "all/toxic.html",
       "edition": "Toxic.ad 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3737,6 +3807,7 @@
       "name": "Phlegm Boy",
       "file": "all/phlegm.html",
       "edition": "PHLEGM_B.AD 1995",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -3789,6 +3860,7 @@
       "name": "Marbles!",
       "file": "all/marbles-40.html",
       "edition": "MARBLES.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3833,6 +3905,7 @@
       "name": "Guernsey Madness",
       "file": "all/guernsey.html",
       "edition": "GUERNSEY.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3867,6 +3940,7 @@
       "name": "Ray",
       "file": "all/ray.html",
       "edition": "RAY.AD 1994",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -3935,6 +4009,7 @@
       "name": "Bad Dog!",
       "file": "all/baddog.html",
       "edition": "BADDOG3.AD 1994",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -3996,6 +4071,7 @@
       "name": "Bad Dog! (4.0)",
       "file": "all/baddog-40.html",
       "edition": "BADDOG.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4017,6 +4093,7 @@
       "name": "Swan Lake",
       "file": "all/swans.html",
       "edition": "SWANS.AD 1992",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4068,6 +4145,7 @@
       "name": "Mowin’ Boris",
       "file": "all/mboris.html",
       "edition": "MBORIS.AD 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4123,6 +4201,7 @@
       "name": "FrankenScreen",
       "file": "all/franken.html",
       "edition": "FRANKEN.AD 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4178,6 +4257,7 @@
       "name": "Mime Hunt",
       "file": "all/mimehunt.html",
       "edition": "MIMEHUNT.AD 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4232,6 +4312,7 @@
       "name": "Mike’s So-called Life",
       "file": "all/mikes.html",
       "edition": "MIKES.AD 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4259,6 +4340,7 @@
       "name": "Voyeur",
       "file": "all/voyeur.html",
       "edition": "VOYEUR.AD 1995",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4297,6 +4379,7 @@
       "name": "Shadow Agents",
       "file": "all/shadow.html",
       "edition": "SHADOW.AD 1996",
+      "usesDesktop": true,
       "kind": "ripped",
       "fields": [
         {
@@ -4332,6 +4415,7 @@
       "name": "Out ’n About",
       "file": "all/out.html",
       "edition": "OUT.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4357,6 +4441,7 @@
       "name": "Super Guy",
       "file": "all/superguy.html",
       "edition": "SUPERGUY.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [],
       "audio": {
@@ -4369,6 +4454,7 @@
       "name": "Hula Twins",
       "file": "all/hula.html",
       "edition": "HULA.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4397,6 +4483,7 @@
       "name": "CYb3r W@t",
       "file": "all/cyber.html",
       "edition": "CYBER.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4424,6 +4511,7 @@
       "name": "Life & All",
       "file": "all/life.html",
       "edition": "LIFE.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4466,6 +4554,7 @@
       "name": "Rodger Dodger",
       "file": "all/rodger.html",
       "edition": "RODGER.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4487,6 +4576,7 @@
       "name": "Rock Paper Scissors",
       "file": "all/rps.html",
       "edition": "RPS.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4521,6 +4611,7 @@
       "name": "Art Critic",
       "file": "all/critic.html",
       "edition": "CRITIC.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4590,6 +4681,7 @@
       "name": "Time Flies",
       "file": "all/time.html",
       "edition": "TIME.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4642,6 +4734,7 @@
       "name": "Messages 4.0",
       "file": "all/messages-40.html",
       "edition": "MESSAGES.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4695,6 +4788,7 @@
       "name": "Magic Turtle",
       "file": "all/turtle.html",
       "edition": "TURTLE.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4748,6 +4842,7 @@
       "name": "Points of View",
       "file": "all/points.html",
       "edition": "POINTS.AD 4.0",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4797,6 +4892,7 @@
       "name": "Slow Burn",
       "file": "all/slowburn.html",
       "edition": "SLOWBURN.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4825,6 +4921,7 @@
       "name": "Swirling Magic",
       "file": "all/swirling.html",
       "edition": "SWIRLING.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4884,6 +4981,7 @@
       "name": "Psycho Deli",
       "file": "all/psycho.html",
       "edition": "PSYCHO.AD 1996",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [
         {
@@ -4947,6 +5045,7 @@
       "name": "Hall of Fame",
       "file": "all/hall-of-fame.html",
       "edition": "Hall of Fame.ad 1999",
+      "usesDesktop": false,
       "kind": "ripped",
       "fields": [],
       "audio": {
@@ -4959,6 +5058,7 @@
       "name": "Bouncing Ball",
       "file": "all/bouncing-ball.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -4971,6 +5071,7 @@
       "name": "Fade Out",
       "file": "all/fade-out.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -4983,6 +5084,7 @@
       "name": "Fish",
       "file": "all/fish.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -4995,6 +5097,7 @@
       "name": "Flying Toasters",
       "file": "all/flying-toasters.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5007,6 +5110,7 @@
       "name": "Globe",
       "file": "all/globe.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5019,6 +5123,7 @@
       "name": "Hard Rain",
       "file": "all/hard-rain.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5031,6 +5136,7 @@
       "name": "Logo",
       "file": "all/logo.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5043,6 +5149,7 @@
       "name": "Messages",
       "file": "all/messages.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5055,6 +5162,7 @@
       "name": "Messages 2",
       "file": "all/messages2.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5067,6 +5175,7 @@
       "name": "Rainstorm",
       "file": "all/rainstorm.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5079,6 +5188,7 @@
       "name": "Spotlight",
       "file": "all/spotlight.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {
@@ -5091,6 +5201,7 @@
       "name": "Warp",
       "file": "all/warp.html",
       "edition": "CSS recreation",
+      "usesDesktop": false,
       "kind": "css",
       "fields": [],
       "audio": {

@@ -5,6 +5,10 @@
 #include <QMimeDatabase>
 #include <QWebEngineUrlRequestJob>
 #include <QWebEngineUrlScheme>
+#include <QBuffer>
+#include <QLocalSocket>
+#include <QImage>
+#include <QtEndian>
 
 Content::Content(const QString &root, QObject *parent) : QWebEngineUrlSchemeHandler(parent), m_root(root) {}
 
@@ -29,6 +33,10 @@ void Content::requestStarted(QWebEngineUrlRequestJob *job) {
     if (job->requestMethod() != "GET" || job->requestUrl().host() != "bundle") {
         job->fail(QWebEngineUrlRequestJob::RequestDenied); return;
     }
+    if (job->requestUrl().path() == "/runtime/desktop.png" && !m_frame.isEmpty()) {
+        auto frame = new QBuffer(job); frame->setData(m_frame); frame->open(QIODevice::ReadOnly);
+        job->reply("image/png", frame); return;
+    }
     const QString path = resolvePath(m_root, job->requestUrl().path());
     if (path.isEmpty()) { job->fail(QWebEngineUrlRequestJob::UrlNotFound); return; }
     auto file = new QFile(path, job);
@@ -36,4 +44,24 @@ void Content::requestStarted(QWebEngineUrlRequestJob *job) {
     QByteArray mime = QMimeDatabase().mimeTypeForFile(path).name().toUtf8();
     if (path.endsWith(".js")) mime = "text/javascript";
     job->reply(mime, file);
+}
+
+QByteArray Content::receiveDesktop(const QString &socketPath, const QString &token, QString &error) {
+    QLocalSocket socket; socket.connectToServer(socketPath);
+    if (!socket.waitForConnected(3000)) { error = "Cannot connect to desktop capture."; return {}; }
+    socket.write(token.toUtf8() + '\n'); socket.flush();
+    QByteArray bytes;
+    auto readBytes = [&](qint64 count) {
+        while (bytes.size() < count) {
+            bytes += socket.read(count - bytes.size());
+            if (bytes.size() < count && !socket.waitForReadyRead(5000)) return false;
+        }
+        return true;
+    };
+    if (!readBytes(4)) { error = "Incomplete desktop capture response."; return {}; }
+    const auto size = qFromBigEndian<quint32>(reinterpret_cast<const uchar *>(bytes.constData())); bytes.clear();
+    if (!size || size > 64 * 1024 * 1024 || !readBytes(size)) { error = "Invalid desktop capture frame."; return {}; }
+    const auto image = QImage::fromData(bytes, "PNG");
+    if (image.isNull()) { error = "Cannot decode the captured desktop."; return {}; }
+    return bytes;
 }
