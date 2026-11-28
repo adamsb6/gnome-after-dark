@@ -5,7 +5,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 let target;
 for (let i = 0; i < 100; i++) {
   try {
-    const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+    const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`, {signal: AbortSignal.timeout(1000)})).json();
     target = targets.find(item => item.url.startsWith('afterdark:'));
     if (target) break;
   } catch {}
@@ -32,7 +32,15 @@ async function send(method, params) {
     pending.set(id, resolve);
     ws.send(JSON.stringify({id, method, params}));
   });
-  const message = await response;
+  let timeout;
+  let message;
+  try {
+    message = await Promise.race([response, new Promise((_, reject) => {
+      timeout = setTimeout(() => reject(new Error(`Qt browser did not answer ${method}`)), 6000);
+    })]);
+  } finally {
+    clearTimeout(timeout);
+  }
   assert.equal(message.error, undefined);
   return message.result;
 }
