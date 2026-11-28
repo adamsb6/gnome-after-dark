@@ -73,6 +73,9 @@ The renderer matches the lock surface's resolution and display scale, sending
 lossless PNG frames at up to 30 fps. Double buffering keeps the previous frame
 visible until its replacement finishes decoding; slow displays request frames
 as they become ready instead of accumulating a playback queue.
+Canvas backing stores also follow scale-only changes, including fractional scale
+negotiation during startup. Locked playback takes its initial geometry from
+Hyprland's monitor mode and rotation rather than a surface awaiting configuration.
 A capture that cannot finish before the compositor locks falls back to the demo
 desktop, without delaying locking or retaining an older capture.
 A renderer failure reveals the native prompt; it never unlocks the session. Turn

@@ -241,6 +241,7 @@
 
   Screen.prototype.resize = function () {
     var dpr = global.devicePixelRatio || 1;
+    this._dpr = dpr;
     var w = this.host.clientWidth;
     var h = this.host.clientHeight;
     if (!w || !h) {
@@ -262,6 +263,9 @@
     var last = 0;
     global.AfterDarkAudio?.start(this.host);
     function tick(now) {
+      // Wayland can settle its fractional scale after the window is mapped,
+      // without a CSS viewport resize. Repair the backing store before drawing.
+      if (self._dpr !== (global.devicePixelRatio || 1)) { self.resize(); }
       var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
       last = now;
       step(dt, self.ctx, self.width, self.height);

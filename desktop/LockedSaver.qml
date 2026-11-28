@@ -14,13 +14,18 @@ FocusScope {
     property bool awaitingFrame: false
     property int displayedFrames: 0
     readonly property bool displayedFrameReady: (front === 0 ? firstFrame : secondFrame).status === Image.Ready
+    readonly property size framePixelSize: (front === 0 ? firstFrame : secondFrame).sourceSize
     property bool armed: false
     property point lastPointer: Qt.point(-1, -1)
     signal dismissed()
     focus: visible
     function arguments() {
-        const args = ["omarchy-after-dark", "render-lock", "--width", String(Math.round(width)), "--height", String(Math.round(height)),
-                      "--scale", String(Screen.devicePixelRatio), "--frame-requests"]
+        // A lock surface can acquire its geometry/DPR after the process starts.
+        // The prepare step already knows the mode and scale of each output.
+        const output = session.outputs && session.outputs[outputName]
+        const args = ["omarchy-after-dark", "render-lock", "--width", String(output ? output.width : Math.round(width)),
+                      "--height", String(output ? output.height : Math.round(height)),
+                      "--scale", String(output ? output.scale : Screen.devicePixelRatio), "--frame-requests"]
         if (session.module) args.push("--module", session.module)
         if (session.audioOwner === outputName) args.push("--audio-owner")
         if (session.socket && session.frames && session.frames[outputName])

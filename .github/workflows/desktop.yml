@@ -16,3 +16,7 @@ jobs:
         run: ./bin/build
       - name: Test settings, assets, integration and animations
         run: ./bin/test
+      - name: Test native browser pixels across fractional scale changes
+        env:
+          QTWEBENGINE_DISABLE_SANDBOX: "1"
+        run: python tests/resolution_smoke.py
