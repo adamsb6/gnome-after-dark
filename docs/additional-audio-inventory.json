@@ -1,0 +1,74 @@
+{
+  "modules": [
+    {
+      "id": "bungee",
+      "source": "BUNGEE.AD",
+      "waves": 8,
+      "sha256": "8a922f51802f986c46dc96de69bdc19700e65a6fa0e58453c7d5a1d1b97a9350"
+    },
+    {
+      "id": "cham",
+      "source": "CHAM.AD",
+      "waves": 8,
+      "sha256": "669efc2683db3812b823a07b08f67baf2d4fc6a3b62db5dbe968649a256321fd"
+    },
+    {
+      "id": "toxic",
+      "source": "TOXIC.AD",
+      "waves": 1,
+      "sha256": "052b940f8a91437252730f39670c1dfad471d0dd68ca1787e5b0785636e6edb1"
+    },
+    {
+      "id": "phlegm",
+      "source": "PHLEGM_B.AD",
+      "waves": 7,
+      "sha256": "633cf4bc0a026da4afd1f41b219780467a5194e94902f6b4fca142b20db22a3c"
+    },
+    {
+      "id": "mboris",
+      "source": "MBORIS.AD",
+      "waves": 5,
+      "sha256": "148ff52c48b6830d173f3e58266618bd25e8a4f08ac95c35d7fff299726b9ca3"
+    },
+    {
+      "id": "franken",
+      "source": "FRANKEN.AD",
+      "waves": 0,
+      "sha256": "7dc87f6775a2cb8d75cca64ba9591527085db8b1179254da46bd017a2a4b6264"
+    },
+    {
+      "id": "mimehunt",
+      "source": "MIMEHUNT.AD",
+      "waves": 3,
+      "sha256": "53e5cfbcb3895ea1fa2691509990cd2ee6382dd05614536b760892bb723ccf2e"
+    },
+    {
+      "id": "mikes",
+      "source": "MIKES.AD",
+      "waves": 16,
+      "sha256": "27e83ccc26607f8f3738b08df878d9ae1ccc17218332a8ee76b9d28b996127c7"
+    },
+    {
+      "id": "voyeur",
+      "source": "VOYEUR.AD",
+      "waves": 7,
+      "sha256": "5b25465f60069a95a303b34ddca5c3aa8dd90479dd2d8b90dc0ae66eded08574"
+    },
+    {
+      "id": "toilets",
+      "source": "TOILET.AD",
+      "waves": 4,
+      "sha256": "75884bad39b97b4eccc218d810c40be3480084fb513b1551da212dbef4a56e5c"
+    },
+    {
+      "id": "toilets-shared",
+      "source": "TT_SND.DLL",
+      "waves": 12
+    },
+    {
+      "id": "star-trek-shared",
+      "source": "ST_SND.DLL",
+      "waves": 71
+    }
+  ]
+}

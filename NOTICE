@@ -17,3 +17,11 @@ asset copyrights remain separate from the MIT code license. MIDI arrangements
 are rendered with TiMidity++ and the FluidR3 GM instruments; they may sound
 different from the original computer's MIDI synthesizer. FluidR3 is copyright
 2000–2002, 2008 Frank Wen (MIT); its notice is in all/audio/LICENSE.FluidR3.
+
+Star Trek Edition artwork, names, dialogue, sounds, bitmap fonts and text retain
+the original notice: TM, ® & © 1992 Paramount Pictures. Berkeley Systems
+Authorized User. These assets were recovered from user-supplied 1992 Star Trek
+Edition Windows floppy images. The new JavaScript animation code is MIT;
+that license grants no rights to the Paramount or Berkeley Systems assets.
+Totally Twisted audio was recovered from the user's TTW320CD disc image and
+retains Berkeley Systems' original asset copyright treatment.

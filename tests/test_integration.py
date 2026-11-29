@@ -24,10 +24,11 @@ class IntegrationTests(unittest.TestCase):
                 integration.set_timeout(-1, path)
             self.assertEqual(json.loads(path.read_text()), original)
 
-    def test_changes_only_the_launcher_and_retains_lock_guard(self):
-        source = 'prefix\nrunProcess(p, "screensaver", "[[ $(omarchy-shell lock isLocked 2>/dev/null) == \\"true\\" ]] || omarchy-launch-screensaver")\nsuffix\n'
+    def test_changes_only_the_launcher_and_monitor_and_retains_lock_guard(self):
+        source = 'prefix\nrunProcess(p, "screensaver", "[[ $(omarchy-shell lock isLocked 2>/dev/null) == \\"true\\" ]] || omarchy-launch-screensaver")\n' + integration.MONITOR + '\nsuffix\n'
         result = integration.patched_service(source)
-        self.assertEqual(result.replace('omarchy-after-dark launch', 'omarchy-launch-screensaver'), source)
+        self.assertEqual(result.replace('omarchy-after-dark launch --idle', 'omarchy-launch-screensaver').replace(integration.RELOADABLE_MONITOR, integration.MONITOR), source)
+        self.assertIn('|| omarchy-after-dark launch --idle"', result)
         self.assertIn('lock isLocked', result)
 
     def test_refuses_changed_or_ambiguous_upstream(self):

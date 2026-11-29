@@ -7,6 +7,7 @@
       "file": "all/toasters.html",
       "edition": "TOAST3.AD 1992",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -74,6 +75,7 @@
       "file": "all/toasters-2.html",
       "edition": "Toast2.ad 1990",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -131,6 +133,7 @@
       "file": "all/toasters-40.html",
       "edition": "TOASTERS.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -286,6 +289,7 @@
       "file": "all/toaster-2k.html",
       "edition": "Toast2k.ad 1999",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -327,6 +331,7 @@
       "file": "all/toilets.html",
       "edition": "TOILETS.AD 1995",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -411,6 +416,78 @@
             "duration": 4.0223,
             "name": "1009",
             "sha256": "af64c5cabe0db89c715ac33a9005ccb835e910a8150d560e27b04598446cc6fe"
+          },
+          "shared-30000": {
+            "src": "audio/twisted/shared/30000.ogg",
+            "duration": 3.036,
+            "sha256": "43725d58fb00ab1a94a1671a94332b8247766aee35c747f8c809f84d592ed8a4",
+            "name": "30000"
+          },
+          "shared-30001": {
+            "src": "audio/twisted/shared/30001.ogg",
+            "duration": 0.1148,
+            "sha256": "5c63e46a7c30ddf851eadecc5f6425c867c142963a8c775df73007b307242ebd",
+            "name": "30001"
+          },
+          "shared-30002": {
+            "src": "audio/twisted/shared/30002.ogg",
+            "duration": 0.9756,
+            "sha256": "ca0f7c9244a83abc96e725823e43ba87e4b71a297e633ea4d67d4d7afb800244",
+            "name": "30002"
+          },
+          "shared-30004": {
+            "src": "audio/twisted/shared/30004.ogg",
+            "duration": 0.8052,
+            "sha256": "1ad61e17b81305a6e07b34fc24dd0fdf64855a9daee04deb503b53aeb1168e51",
+            "name": "30004"
+          },
+          "shared-30005": {
+            "src": "audio/twisted/shared/30005.ogg",
+            "duration": 0.4626,
+            "sha256": "1a8f2ab986050782a3a3970a0cbd56555abecb0a3f9e2c603e33a8ab43b2bf39",
+            "name": "30005"
+          },
+          "shared-30006": {
+            "src": "audio/twisted/shared/30006.ogg",
+            "duration": 1.1546,
+            "sha256": "befe2c0fd6752b2d46c59eeead5b38338de20b951716794e7d594faa9ecc4e36",
+            "name": "30006"
+          },
+          "shared-30007": {
+            "src": "audio/twisted/shared/30007.ogg",
+            "duration": 0.2187,
+            "sha256": "afbb38057bfbeed99e4d68ce3a5da8fd1983ebd87ad0c3ad06161a7a0dc3aac5",
+            "name": "30007"
+          },
+          "shared-30008": {
+            "src": "audio/twisted/shared/30008.ogg",
+            "duration": 0.2496,
+            "sha256": "29ffed4e43e88f84bb34206b90e7100bb9ee356fd70b881565f2070e32f1979b",
+            "name": "30008"
+          },
+          "shared-30009": {
+            "src": "audio/twisted/shared/30009.ogg",
+            "duration": 0.204,
+            "sha256": "33e8ea7cab23e52d4474a4c1ddb0713c0cec854b667fc3ab77b0e3d98dd8f884",
+            "name": "30009"
+          },
+          "shared-30010": {
+            "src": "audio/twisted/shared/30010.ogg",
+            "duration": 0.1672,
+            "sha256": "a94ad395577129595fccbfd1c4100953189934f58e3082d37d447b28135219c1",
+            "name": "30010"
+          },
+          "shared-30011": {
+            "src": "audio/twisted/shared/30011.ogg",
+            "duration": 0.3226,
+            "sha256": "28b4594e1ca7696083f63300f62f8aecc65a1b86da152271d0fabcf9ace25a89",
+            "name": "30011"
+          },
+          "shared-30013": {
+            "src": "audio/twisted/shared/30013.ogg",
+            "duration": 0.4779,
+            "sha256": "4347c7e99942a8a5d5b809a75ef564d318ab3dfe1599da20eb48a759460adf0b",
+            "name": "30013"
           }
         }
       }
@@ -421,6 +498,7 @@
       "file": "all/marbles.html",
       "edition": "MARBLES2.AD 1992",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -524,6 +602,7 @@
       "file": "all/marbles-tilt.html",
       "edition": "MARBLES2 + accel",
       "usesDesktop": false,
+      "interaction": "direct",
       "kind": "ripped",
       "fields": [
         {
@@ -610,6 +689,7 @@
       "file": "all/flocks.html",
       "edition": "FLOCKS.AD 1992",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -679,6 +759,7 @@
       "file": "all/rebound.html",
       "edition": "REBOUND.AD 1992",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -770,6 +851,7 @@
       "file": "all/bogglins.html",
       "edition": "BOGGLINS.AD 1992",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -851,6 +933,7 @@
       "file": "all/om.html",
       "edition": "OM.AD 1992",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -954,6 +1037,7 @@
       "file": "all/gravity.html",
       "edition": "GRAVITY.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1021,6 +1105,7 @@
       "file": "all/snake.html",
       "edition": "SNAKE.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1092,6 +1177,7 @@
       "file": "all/zot.html",
       "edition": "ZOT.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1133,6 +1219,7 @@
       "file": "all/draino.html",
       "edition": "DRAINO.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1189,6 +1276,7 @@
       "file": "all/shapes.html",
       "edition": "SHAPES.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1221,6 +1309,7 @@
       "file": "all/spheres.html",
       "edition": "SPHERES.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1284,6 +1373,7 @@
       "file": "all/starry-night.html",
       "edition": "STARRYNI.AD 4.0",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1335,6 +1425,7 @@
       "file": "all/warp-ad.html",
       "edition": "WARP.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1403,6 +1494,7 @@
       "file": "all/hardrain.html",
       "edition": "RAIN.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1452,6 +1544,7 @@
       "file": "all/globe-ad.html",
       "edition": "GLOBE.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1520,6 +1613,7 @@
       "file": "all/messages-ad.html",
       "edition": "MESSAGE3.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1581,6 +1675,7 @@
       "file": "all/mandelbrot.html",
       "edition": "MANDELBR.AD 3.x",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -1639,6 +1734,7 @@
       "file": "all/rose.html",
       "edition": "ROSE.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1692,6 +1788,7 @@
       "file": "all/spiral.html",
       "edition": "SPIRAL.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1747,6 +1844,7 @@
       "file": "all/string.html",
       "edition": "STRING.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1813,6 +1911,7 @@
       "file": "all/tunnel.html",
       "edition": "TUNNEL.AD 3.x",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -1852,6 +1951,7 @@
       "file": "all/zoom.html",
       "edition": "ZOOM.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1928,6 +2028,7 @@
       "file": "all/spot.html",
       "edition": "SPOT.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -1985,6 +2086,7 @@
       "file": "all/punch.html",
       "edition": "PUNCH.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2054,6 +2156,7 @@
       "file": "all/puzzle.html",
       "edition": "PUZZLE.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2118,6 +2221,7 @@
       "file": "all/worms.html",
       "edition": "WORMS.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2203,6 +2307,7 @@
       "file": "all/einstein.html",
       "edition": "EINSTEIN.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2320,6 +2425,7 @@
       "file": "all/nonsense.html",
       "edition": "NONSENSE.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2373,6 +2479,7 @@
       "file": "all/dosshell.html",
       "edition": "DOSSHELL.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2468,6 +2575,7 @@
       "file": "all/nocturne.html",
       "edition": "NOCTURNE.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2526,6 +2634,7 @@
       "file": "all/meadow.html",
       "edition": "MEADOW.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2574,6 +2683,7 @@
       "file": "all/frost.html",
       "edition": "FROST.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2631,6 +2741,7 @@
       "file": "all/photon.html",
       "edition": "PHOTON.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2702,6 +2813,7 @@
       "file": "all/sunburst.html",
       "edition": "SUNBURST.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2732,6 +2844,7 @@
       "file": "all/vertigo.html",
       "edition": "VERTIGO.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2798,6 +2911,7 @@
       "file": "all/stained.html",
       "edition": "STAINED.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2850,6 +2964,7 @@
       "file": "all/strange.html",
       "edition": "STRANGE.AD 3.x",
       "usesDesktop": false,
+      "interaction": "toggle",
       "kind": "ripped",
       "fields": [
         {
@@ -2907,6 +3022,7 @@
       "file": "all/geobounce.html",
       "edition": "GEOBOUNC.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -2998,6 +3114,7 @@
       "file": "all/spin.html",
       "edition": "SPIN.AD 3.x",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3067,6 +3184,7 @@
       "file": "all/satori.html",
       "edition": "SATORI.AD 3.x",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -3152,6 +3270,7 @@
       "file": "all/boris.html",
       "edition": "BORIS.AD 1993",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3229,6 +3348,7 @@
       "file": "all/mowin.html",
       "edition": "MOWIN.AD 1993",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3311,6 +3431,7 @@
       "file": "all/clocks.html",
       "edition": "CLOCKS3.AD 1994",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3404,6 +3525,7 @@
       "file": "all/dominoes.html",
       "edition": "DOMINOES.AD 1993",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3460,6 +3582,7 @@
       "file": "all/modern.html",
       "edition": "MODERN.AD 1993",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3489,6 +3612,7 @@
       "file": "all/slide.html",
       "edition": "SLIDE.AD 1994",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3572,6 +3696,7 @@
       "file": "all/artist.html",
       "edition": "ARTIST.AD 1994",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3647,6 +3772,7 @@
       "file": "all/mountains.html",
       "edition": "MOUNTAIN.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3736,6 +3862,7 @@
       "file": "all/fractal.html",
       "edition": "FRACTAL.AD 3.x",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3861,6 +3988,7 @@
       "file": "all/nirvana.html",
       "edition": "NIRVANA.AD 1994",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -3935,6 +4063,7 @@
       "file": "all/drawmorph.html",
       "edition": "WMORPH.AD 1994",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -3981,6 +4110,7 @@
       "file": "all/confetti.html",
       "edition": "CONFETTI.AD 1993",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -4056,6 +4186,7 @@
       "file": "all/daredevil.html",
       "edition": "DAREDEVI.AD 1994",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -4171,6 +4302,7 @@
       "file": "all/ratrace.html",
       "edition": "RATRACE.AD 1994",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -4253,6 +4385,7 @@
       "file": "all/ybyh.html",
       "edition": "YBYH.AD 1994",
       "usesDesktop": false,
+      "interaction": "toggle",
       "kind": "ripped",
       "fields": [
         {
@@ -4407,6 +4540,7 @@
       "file": "all/lunatic.html",
       "edition": "LUNATIC.AD 1993",
       "usesDesktop": false,
+      "interaction": "toggle",
       "kind": "ripped",
       "fields": [
         {
@@ -4577,6 +4711,7 @@
       "file": "all/aqua.html",
       "edition": "Aqua.ad",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -4627,6 +4762,7 @@
       "file": "all/fishpro.html",
       "edition": "FISHPRO.AD 1994",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -4684,6 +4820,7 @@
       "file": "all/fish-world.html",
       "edition": "FISH.AD 4.0",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -4802,6 +4939,7 @@
       "file": "all/bugs.html",
       "edition": "BUGS.AD 1994",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -4872,6 +5010,7 @@
       "file": "all/rainforest.html",
       "edition": "RAIN.AD 4.0",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -4987,6 +5126,7 @@
       "file": "all/bungee.html",
       "edition": "BUNGEE.AD 1995",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -5038,7 +5178,56 @@
         "version": 1,
         "moduleId": "bungee",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "128": {
+            "src": "audio/twisted/bungee/128.ogg",
+            "duration": 0.9961,
+            "sha256": "fdf10424a7cb030f979efc27307560681430fd1f1a960c750463b7d7205357db",
+            "name": "128"
+          },
+          "129": {
+            "src": "audio/twisted/bungee/129.ogg",
+            "duration": 0.2823,
+            "sha256": "2d8969b8e10f2e015207efb73f9bce1561c373298730b12407650303fb32ee80",
+            "name": "129"
+          },
+          "130": {
+            "src": "audio/twisted/bungee/130.ogg",
+            "duration": 1.0979,
+            "sha256": "89916ddd7680672b60ab794bcbcc85c607baacb1a3b763b3fe791780bcd0f942",
+            "name": "130"
+          },
+          "131": {
+            "src": "audio/twisted/bungee/131.ogg",
+            "duration": 0.3889,
+            "sha256": "8805c075040de86b9a4e7882336e39e4a6dbf796683444667e0e9e2e503236e7",
+            "name": "131"
+          },
+          "132": {
+            "src": "audio/twisted/bungee/132.ogg",
+            "duration": 0.3227,
+            "sha256": "1bd769ef86b2aa217bbb3875673b04435ae45bc2184457e8f80ef4b523b75b77",
+            "name": "132"
+          },
+          "133": {
+            "src": "audio/twisted/bungee/133.ogg",
+            "duration": 0.9636,
+            "sha256": "36a14e49b28c149acbb82c3f26fa500117a993a8c962479b417f23e66b8c4702",
+            "name": "133"
+          },
+          "134": {
+            "src": "audio/twisted/bungee/134.ogg",
+            "duration": 1.0832,
+            "sha256": "ea73cdf2fb93105828c9d863e41cd33554819543409a7363d15ef4d7104fadf9",
+            "name": "134"
+          },
+          "135": {
+            "src": "audio/twisted/bungee/135.ogg",
+            "duration": 0.9613,
+            "sha256": "58c232998361278c05eeedc5a45955130780f376f2382ac0323b4d2c02a6f656",
+            "name": "135"
+          }
+        }
       }
     },
     {
@@ -5047,6 +5236,7 @@
       "file": "all/cham.html",
       "edition": "CHAM.AD 1995",
       "usesDesktop": true,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -5096,7 +5286,56 @@
         "version": 1,
         "moduleId": "cham",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "2000": {
+            "src": "audio/twisted/cham/2000.ogg",
+            "duration": 0.7176,
+            "sha256": "6057e3f0d09e08ec37e01b12e415e72cef740b12f1548e7dc714a2eeaf4181b7",
+            "name": "2000"
+          },
+          "2001": {
+            "src": "audio/twisted/cham/2001.ogg",
+            "duration": 0.4702,
+            "sha256": "8043d1942511f8b615db82dacbe3f384ec37fe148c8ed192bc34541ef2ababf4",
+            "name": "2001"
+          },
+          "2002": {
+            "src": "audio/twisted/cham/2002.ogg",
+            "duration": 0.6064,
+            "sha256": "61e99cec79afb480e8d3ecfa2ae88857f7b805a3190d8e70ab7c3faeae125b56",
+            "name": "2002"
+          },
+          "2003": {
+            "src": "audio/twisted/cham/2003.ogg",
+            "duration": 0.619,
+            "sha256": "62c1003e09dd86d9ba5a376c77da39e72780cd9a69dd422f8d6d3f8c8bba217b",
+            "name": "2003"
+          },
+          "2004": {
+            "src": "audio/twisted/cham/2004.ogg",
+            "duration": 0.3579,
+            "sha256": "8640a8a525e2f8bee43f7fd1e1df9d29c52c0e93eeac6345b6c6c244882e2eb9",
+            "name": "2004"
+          },
+          "2005": {
+            "src": "audio/twisted/cham/2005.ogg",
+            "duration": 0.4107,
+            "sha256": "6fa3153db4ec640c0d3f1f94f6242244804f4c22e6435ccde51de651dc352822",
+            "name": "2005"
+          },
+          "2007": {
+            "src": "audio/twisted/cham/2007.ogg",
+            "duration": 0.3062,
+            "sha256": "60b45d58be1d21501ad86655aecfe5eb623c5c700691e0187d97ac49fbe5745b",
+            "name": "2007"
+          },
+          "2008": {
+            "src": "audio/twisted/cham/2008.ogg",
+            "duration": 0.306,
+            "sha256": "e929272fcf0c71c09a97b9593c5feec6b631835f5faeab061611a9700b738636",
+            "name": "2008"
+          }
+        }
       }
     },
     {
@@ -5105,6 +5344,7 @@
       "file": "all/toxic.html",
       "edition": "Toxic.ad 1995",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -5148,7 +5388,14 @@
         "version": 1,
         "moduleId": "toxic",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "1000": {
+            "src": "audio/twisted/toxic/1000.ogg",
+            "duration": 0.1884,
+            "sha256": "02a4ea0f8027dc9191cddeb196fee0b358935ef9def0f6612aa1486063882559",
+            "name": "1000"
+          }
+        }
       }
     },
     {
@@ -5157,6 +5404,7 @@
       "file": "all/phlegm.html",
       "edition": "PHLEGM_B.AD 1995",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -5203,7 +5451,50 @@
         "version": 1,
         "moduleId": "phlegm",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "128": {
+            "src": "audio/twisted/phlegm_b/128.ogg",
+            "duration": 0.3167,
+            "sha256": "63f72044326c422d56ff2e971a714a6dbdbc2555b9de35ccbf51271b3e55ac7b",
+            "name": "128"
+          },
+          "129": {
+            "src": "audio/twisted/phlegm_b/129.ogg",
+            "duration": 0.1941,
+            "sha256": "9c91db5687aeb138105ab411100d80e1c73d7520bb462c675afe2e648f8b45ba",
+            "name": "129"
+          },
+          "130": {
+            "src": "audio/twisted/phlegm_b/130.ogg",
+            "duration": 0.2932,
+            "sha256": "66e8e11ff607f96ab839dcf86bf50d51e8758d02b2d86a443d938a33143329bc",
+            "name": "130"
+          },
+          "132": {
+            "src": "audio/twisted/phlegm_b/132.ogg",
+            "duration": 0.4988,
+            "sha256": "87cfa0740464926f41345de809513838415735a1580f22bd32ba8a2927b00130",
+            "name": "132"
+          },
+          "133": {
+            "src": "audio/twisted/phlegm_b/133.ogg",
+            "duration": 0.7514,
+            "sha256": "7a68b34399a9867220faed6132d925ce2d09488454576035a3c3355a79e28103",
+            "name": "133"
+          },
+          "136": {
+            "src": "audio/twisted/phlegm_b/136.ogg",
+            "duration": 0.237,
+            "sha256": "02dce2d4631f0fba690f6a5abc1c1ddc3496e3f9f2abe9c828fe8ddd889d428d",
+            "name": "136"
+          },
+          "138": {
+            "src": "audio/twisted/phlegm_b/138.ogg",
+            "duration": 0.4747,
+            "sha256": "0d1246cfa1dc681c636f32e9baf78f8126ad9bd90c2b1b669e59491c7a14f835",
+            "name": "138"
+          }
+        }
       }
     },
     {
@@ -5212,6 +5503,7 @@
       "file": "all/marbles-40.html",
       "edition": "MARBLES.AD 4.0",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -5452,6 +5744,7 @@
       "file": "all/guernsey.html",
       "edition": "GUERNSEY.AD 4.0",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -5526,6 +5819,7 @@
       "file": "all/ray.html",
       "edition": "RAY.AD 1994",
       "usesDesktop": true,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -5597,6 +5891,7 @@
       "file": "all/baddog.html",
       "edition": "BADDOG3.AD 1994",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -5782,6 +6077,7 @@
       "file": "all/baddog-40.html",
       "edition": "BADDOG.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -6011,6 +6307,7 @@
       "file": "all/swans.html",
       "edition": "SWANS.AD 1992",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -6065,6 +6362,7 @@
       "file": "all/mboris.html",
       "edition": "MBORIS.AD 1995",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -6114,7 +6412,44 @@
         "version": 1,
         "moduleId": "mboris",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "1001": {
+            "src": "audio/twisted/mboris/1001.ogg",
+            "duration": 0.1666,
+            "sha256": "58eb563251aa1fed7a7770d31c99a8dd10b563e79eff586088c5b2399949b8a2",
+            "name": "1001"
+          },
+          "1002": {
+            "src": "audio/twisted/mboris/1002.ogg",
+            "duration": 0.0526,
+            "sha256": "878046a18e9a6e32493bd33fdf2a5fea8755a61a3e78bdab5f99c13891232173",
+            "name": "1002"
+          },
+          "1003": {
+            "src": "audio/twisted/mboris/1003.ogg",
+            "duration": 0.6333,
+            "sha256": "78573115b778fd33d090a5cee846248597c37c5ea0f65737167df237ae62c8c7",
+            "name": "1003"
+          },
+          "1004": {
+            "src": "audio/twisted/mboris/1004.ogg",
+            "duration": 0.6187,
+            "sha256": "d8db1d5f0a0bde825450d302e90d7a2d2868edcac4dfb12de6d959ed2074010b",
+            "name": "1004"
+          },
+          "1005": {
+            "src": "audio/twisted/mboris/1005.ogg",
+            "duration": 0.4087,
+            "sha256": "e6afdbbcd7860731db7cbc41aaed925eade1e566772987f4e14bf08219a6f77f",
+            "name": "1005"
+          },
+          "dawn": {
+            "src": "audio/twisted/music/dawn.ogg",
+            "duration": 17.9986,
+            "sha256": "344f4371a7c0280df0f8b8da9722640b4658c4c50c81570af5bf54cbbf03faa5",
+            "music": true
+          }
+        }
       }
     },
     {
@@ -6123,6 +6458,7 @@
       "file": "all/franken.html",
       "edition": "FRANKEN.AD 1995",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -6172,7 +6508,14 @@
         "version": 1,
         "moduleId": "franken",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "horror": {
+            "src": "audio/twisted/music/horror.ogg",
+            "duration": 33.6992,
+            "sha256": "73b9eb0b62a8c4cdbde0d9a88413ca3353aa382aeb4885b9d12d08d4ddf96902",
+            "music": true
+          }
+        }
       }
     },
     {
@@ -6181,6 +6524,7 @@
       "file": "all/mimehunt.html",
       "edition": "MIMEHUNT.AD 1995",
       "usesDesktop": false,
+      "interaction": "toggle",
       "kind": "ripped",
       "fields": [
         {
@@ -6229,7 +6573,32 @@
         "version": 1,
         "moduleId": "mimehunt",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "1000": {
+            "src": "audio/twisted/mimehunt/1000.ogg",
+            "duration": 0.8567,
+            "sha256": "518571885d58686e214dc198ea4b37ed666732c3f6422f8089138578af8b476e",
+            "name": "1000"
+          },
+          "2000": {
+            "src": "audio/twisted/mimehunt/2000.ogg",
+            "duration": 2.2022,
+            "sha256": "3861d43d3441f9462161be07d15a193750edff2df4d210243d62a285c29db2dc",
+            "name": "2000"
+          },
+          "5000": {
+            "src": "audio/twisted/mimehunt/5000.ogg",
+            "duration": 0.4125,
+            "sha256": "c8155bf7cb17c3213888312e5e9f734912fb1506296e593c229b96520efb1f68",
+            "name": "5000"
+          },
+          "mimehunt": {
+            "src": "audio/twisted/music/mimehunt.ogg",
+            "duration": 55.4438,
+            "sha256": "267e80c2ac204a648942137d1102746db439fa9cf68caffe70f54a45735f204b",
+            "music": true
+          }
+        }
       }
     },
     {
@@ -6238,6 +6607,7 @@
       "file": "all/mikes.html",
       "edition": "MIKES.AD 1995",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -6259,7 +6629,104 @@
         "version": 1,
         "moduleId": "mikes",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "1004": {
+            "src": "audio/twisted/mikes/1004.ogg",
+            "duration": 0.0992,
+            "sha256": "01c35f58e809912ac505ab447bca8c3263b0bb64fbab648cdaf17d271cbfa86e",
+            "name": "1004"
+          },
+          "1005": {
+            "src": "audio/twisted/mikes/1005.ogg",
+            "duration": 0.3024,
+            "sha256": "c29f393d142a40835a9a8b3c3ed8b0d553e16c54d3f07107888cf1f1f14548d8",
+            "name": "1005"
+          },
+          "1006": {
+            "src": "audio/twisted/mikes/1006.ogg",
+            "duration": 2.2433,
+            "sha256": "6cc7d14d141257a7c4ef9c84f266942000589791321eb86ecfef883a59b0717b",
+            "name": "1006"
+          },
+          "1007": {
+            "src": "audio/twisted/mikes/1007.ogg",
+            "duration": 0.0542,
+            "sha256": "44c030ab523078415e28ddf51730f3d18d973e53aea06184eb9920a5e4bfad6e",
+            "name": "1007"
+          },
+          "1008": {
+            "src": "audio/twisted/mikes/1008.ogg",
+            "duration": 0.141,
+            "sha256": "657188c38a226ee6606218129436fa0298f3d6a65e91f957b4b758b0eec2a246",
+            "name": "1008"
+          },
+          "1009": {
+            "src": "audio/twisted/mikes/1009.ogg",
+            "duration": 0.0965,
+            "sha256": "3bf073ea4437a27ddd1771656dc72198d8914d411cdbb7dfc7575ffca0dda149",
+            "name": "1009"
+          },
+          "1011": {
+            "src": "audio/twisted/mikes/1011.ogg",
+            "duration": 0.2848,
+            "sha256": "b61a04a29a9c96b60ccc8223001db552e980007cf97f32e8bce91dc28cac254a",
+            "name": "1011"
+          },
+          "1012": {
+            "src": "audio/twisted/mikes/1012.ogg",
+            "duration": 1.2988,
+            "sha256": "34111ce021c8dcd9eb9dc05ef1dd947795eedd3a80a07d0f56e973e7855d125b",
+            "name": "1012"
+          },
+          "1014": {
+            "src": "audio/twisted/mikes/1014.ogg",
+            "duration": 1.7988,
+            "sha256": "2eda3d6e9b20736bb96de98d6896e3c1406f5fbe3afc4cf054b3cd5262ae4169",
+            "name": "1014"
+          },
+          "1016": {
+            "src": "audio/twisted/mikes/1016.ogg",
+            "duration": 1.1557,
+            "sha256": "33e830e9db3d1f7925347ff9d115fcbbfdf394e4b7a4ed3b0fca20c3a224aea3",
+            "name": "1016"
+          },
+          "1017": {
+            "src": "audio/twisted/mikes/1017.ogg",
+            "duration": 2.0236,
+            "sha256": "1fe09728de94d983988d8b94adcbd70e8d4b908427f57fcb3f86498812762940",
+            "name": "1017"
+          },
+          "1020": {
+            "src": "audio/twisted/mikes/1020.ogg",
+            "duration": 0.3273,
+            "sha256": "cc2cdef8d15945e00ce18ac491500c0629d37bd9b1b5a7151e7a10b9ecdb7252",
+            "name": "1020"
+          },
+          "1021": {
+            "src": "audio/twisted/mikes/1021.ogg",
+            "duration": 0.4073,
+            "sha256": "a56a89904e6ab7135f5042bdbb3c69d94137241b8d79589d2665cd836b4fb696",
+            "name": "1021"
+          },
+          "1022": {
+            "src": "audio/twisted/mikes/1022.ogg",
+            "duration": 0.0445,
+            "sha256": "8d39be6b8cb4ffe36c068ccaa83a48ae618f6f39c46fac585e11876f0ee32462",
+            "name": "1022"
+          },
+          "1023": {
+            "src": "audio/twisted/mikes/1023.ogg",
+            "duration": 0.0983,
+            "sha256": "4c6816ecb35f8c40b53abd938f765a24c5d824ff908cf7a591fd9b2131a9f567",
+            "name": "1023"
+          },
+          "1027": {
+            "src": "audio/twisted/mikes/1027.ogg",
+            "duration": 0.5529,
+            "sha256": "1a4db270b84941ba5a55e35e1fcace33ecb64540feef844da4231fc8dd279867",
+            "name": "1027"
+          }
+        }
       }
     },
     {
@@ -6268,6 +6735,7 @@
       "file": "all/voyeur.html",
       "edition": "VOYEUR.AD 1995",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -6300,7 +6768,50 @@
         "version": 1,
         "moduleId": "voyeur",
         "playback": "",
-        "cues": {}
+        "cues": {
+          "1000": {
+            "src": "audio/twisted/voyeur/1000.ogg",
+            "duration": 0.7927,
+            "sha256": "517c160d7f14d9105e67b15f0ce1f9b3ccc05f1a90cdca4663b4b983c6eaf33a",
+            "name": "1000"
+          },
+          "1001": {
+            "src": "audio/twisted/voyeur/1001.ogg",
+            "duration": 0.9549,
+            "sha256": "94926a3a5a47085595a1fe969d5c4b7f40d480a60667dabd4ca14d1a53fc8674",
+            "name": "1001"
+          },
+          "1002": {
+            "src": "audio/twisted/voyeur/1002.ogg",
+            "duration": 0.7927,
+            "sha256": "517c160d7f14d9105e67b15f0ce1f9b3ccc05f1a90cdca4663b4b983c6eaf33a",
+            "name": "1002"
+          },
+          "1003": {
+            "src": "audio/twisted/voyeur/1003.ogg",
+            "duration": 0.0709,
+            "sha256": "a7289c08b28a4369b82dd5548f35ef35c777fa48fef04e3e9cb319438487ed1e",
+            "name": "1003"
+          },
+          "1004": {
+            "src": "audio/twisted/voyeur/1004.ogg",
+            "duration": 2.2663,
+            "sha256": "1c3b37d516430e80141579e3b6de150ce658c148596ee08ad18be51f2fd9f070",
+            "name": "1004"
+          },
+          "1005": {
+            "src": "audio/twisted/voyeur/1005.ogg",
+            "duration": 0.3347,
+            "sha256": "b64fd62e165d7f2286344787bf93ac23354473363cd32d4c29fdd922e578793a",
+            "name": "1005"
+          },
+          "1006": {
+            "src": "audio/twisted/voyeur/1006.ogg",
+            "duration": 1.9173,
+            "sha256": "b45762a79302610fc0f47571662d875819e6aa7b8f88faabf065c3a5ebf9e063",
+            "name": "1006"
+          }
+        }
       }
     },
     {
@@ -6309,6 +6820,7 @@
       "file": "all/shadow.html",
       "edition": "SHADOW.AD 1996",
       "usesDesktop": true,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -6384,6 +6896,7 @@
       "file": "all/out.html",
       "edition": "OUT.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -6671,6 +7184,7 @@
       "file": "all/superguy.html",
       "edition": "SUPERGUY.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [],
       "audio": {
@@ -6837,6 +7351,7 @@
       "file": "all/hula.html",
       "edition": "HULA.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -7001,6 +7516,7 @@
       "file": "all/cyber.html",
       "edition": "CYBER.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -7158,6 +7674,7 @@
       "file": "all/life.html",
       "edition": "LIFE.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -7444,6 +7961,7 @@
       "file": "all/rodger.html",
       "edition": "RODGER.AD 1996",
       "usesDesktop": false,
+      "interaction": "toggle",
       "kind": "ripped",
       "fields": [
         {
@@ -7595,6 +8113,7 @@
       "file": "all/rps.html",
       "edition": "RPS.AD 1996",
       "usesDesktop": false,
+      "interaction": "toggle",
       "kind": "ripped",
       "fields": [
         {
@@ -7855,6 +8374,7 @@
       "file": "all/critic.html",
       "edition": "CRITIC.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -8042,6 +8562,7 @@
       "file": "all/time.html",
       "edition": "TIME.AD 4.0",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -8332,6 +8853,7 @@
       "file": "all/messages-40.html",
       "edition": "MESSAGES.AD 4.0",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -8743,6 +9265,7 @@
       "file": "all/turtle.html",
       "edition": "TURTLE.AD 4.0",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -8799,6 +9322,7 @@
       "file": "all/points.html",
       "edition": "POINTS.AD 4.0",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -8873,6 +9397,7 @@
       "file": "all/slowburn.html",
       "edition": "SLOWBURN.AD 1996",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [
         {
@@ -8926,6 +9451,7 @@
       "file": "all/swirling.html",
       "edition": "SWIRLING.AD 1996",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -9010,6 +9536,7 @@
       "file": "all/psycho.html",
       "edition": "PSYCHO.AD 1996",
       "usesDesktop": false,
+      "interaction": "action",
       "kind": "ripped",
       "fields": [
         {
@@ -9076,6 +9603,7 @@
       "file": "all/hall-of-fame.html",
       "edition": "Hall of Fame.ad 1999",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "ripped",
       "fields": [],
       "audio": {
@@ -9091,6 +9619,7 @@
       "file": "all/bouncing-ball.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9106,6 +9635,7 @@
       "file": "all/fade-out.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9121,6 +9651,7 @@
       "file": "all/fish.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9136,6 +9667,7 @@
       "file": "all/flying-toasters.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9151,6 +9683,7 @@
       "file": "all/globe.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9166,6 +9699,7 @@
       "file": "all/hard-rain.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9181,6 +9715,7 @@
       "file": "all/logo.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9196,6 +9731,7 @@
       "file": "all/messages.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9211,6 +9747,7 @@
       "file": "all/messages2.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9226,6 +9763,7 @@
       "file": "all/rainstorm.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9241,6 +9779,7 @@
       "file": "all/spotlight.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9256,6 +9795,7 @@
       "file": "all/warp.html",
       "edition": "CSS recreation",
       "usesDesktop": false,
+      "interaction": "",
       "kind": "css",
       "fields": [],
       "audio": {
@@ -9263,6 +9803,1805 @@
         "moduleId": "warp",
         "playback": "",
         "cues": {}
+      }
+    },
+    {
+      "id": "star-trek-brain-cells",
+      "name": "Star Trek: Brain Cells",
+      "file": "all/star-trek-brain-cells.html",
+      "edition": "BRAINCEL.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "max-cells",
+          "label": "Max # Cells",
+          "type": "choice",
+          "default": "Many",
+          "values": [
+            "One",
+            "Very Few",
+            "Few",
+            "Some",
+            "More",
+            "Many",
+            "Much",
+            "Schools",
+            "Herds",
+            "Flocks",
+            "Swarms"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-every",
+          "label": "Clear Every",
+          "type": "choice",
+          "default": "1 min",
+          "values": [
+            "15 sec",
+            "30 sec",
+            "1 min",
+            "2 min",
+            "5 min",
+            "10 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-brain-cells",
+        "playback": "effects",
+        "cues": {
+          "1400": {
+            "src": "audio/startrek/shared/1400.ogg",
+            "duration": 1.0715,
+            "sha256": "01b5f9c55a7efe7cd905f84e1190cd6b975da337d367b11b89f900931855fca9",
+            "name": "1400"
+          },
+          "1401": {
+            "src": "audio/startrek/shared/1401.ogg",
+            "duration": 1.5415,
+            "sha256": "1ed0ac1907387cd16ebf252011bf66e60e1bf020dc527d1ddf0db67ed23d0c8e",
+            "name": "1401"
+          },
+          "1402": {
+            "src": "audio/startrek/shared/1402.ogg",
+            "duration": 1.3944,
+            "sha256": "008bfcc01daffdd3ff804eb6a0dcaae1546f93bf3c4cee7d7dd51151617122ea",
+            "name": "1402"
+          },
+          "1403": {
+            "src": "audio/startrek/shared/1403.ogg",
+            "duration": 1.6412,
+            "sha256": "c47f32564842283dd6a82c6190719d2a25e5164442a9d433de3063c5acd3b7af",
+            "name": "1403"
+          },
+          "1404": {
+            "src": "audio/startrek/shared/1404.ogg",
+            "duration": 1.9397,
+            "sha256": "89e85ab4a2c7cd15924c4de658eacdb6df6395a930cf71f176515a2f4d1e8f3e",
+            "name": "1404"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-communications",
+      "name": "Star Trek: Communications",
+      "file": "all/star-trek-communications.html",
+      "edition": "COMMS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Subspace 10",
+            "Subspace 24",
+            "Zap Klingon 30",
+            "Hortavetica 22",
+            "Beam 10",
+            "Beam 24"
+          ],
+          "editable": false
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Out to Lunch",
+            "Gone...",
+            "Neutral Zone",
+            "Nomad",
+            "Spock",
+            "Herbert!",
+            "Destruct",
+            "Lower Shields",
+            "Custom"
+          ],
+          "editable": false
+        },
+        {
+          "name": "custom-message",
+          "label": "Custom message",
+          "type": "choice",
+          "values": [
+            "Live long and prosper."
+          ],
+          "default": "Live long and prosper.",
+          "editable": true
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-communications",
+        "playback": "effects",
+        "cues": {
+          "1700": {
+            "src": "audio/startrek/shared/1700.ogg",
+            "duration": 0.6273,
+            "sha256": "30800c716263189b2c8d191981e3576f34b3b4e679de013ce00c2611b4f0081f",
+            "name": "1700"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-final-exam",
+      "name": "Star Trek: Final Exam",
+      "file": "all/star-trek-final-exam.html",
+      "edition": "FINAL.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "timer",
+          "label": "Timer",
+          "type": "choice",
+          "default": "20 Seconds",
+          "values": [
+            "5 Seconds",
+            "6 Seconds",
+            "7 Seconds",
+            "8 Seconds",
+            "9 Seconds",
+            "10 Seconds",
+            "11 Seconds",
+            "12 Seconds",
+            "13 Seconds",
+            "14 Seconds",
+            "15 Seconds",
+            "16 Seconds",
+            "17 Seconds",
+            "18 Seconds",
+            "19 Seconds",
+            "20 Seconds",
+            "21 Seconds",
+            "22 Seconds",
+            "23 Seconds",
+            "24 Seconds",
+            "25 Seconds",
+            "26 Seconds",
+            "27 Seconds",
+            "28 Seconds",
+            "29 Seconds",
+            "30 Seconds"
+          ],
+          "editable": false
+        },
+        {
+          "name": "show-answer",
+          "label": "Show Answer",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "text-only",
+          "label": "Text Only",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "numlock",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-final-exam",
+        "playback": "effects",
+        "cues": {
+          "1300": {
+            "src": "audio/startrek/shared/1300.ogg",
+            "duration": 0.4225,
+            "sha256": "00053035ff9115ea4ce4a084d31453b2209e5a1d375d8b5c948cb0f583da27f3",
+            "name": "1300"
+          },
+          "1301": {
+            "src": "audio/startrek/shared/1301.ogg",
+            "duration": 0.6505,
+            "sha256": "46d2542b903203edf60a2cae2213039b6dd0d4b79740d290621267701af11fdb",
+            "name": "1301"
+          },
+          "1302": {
+            "src": "audio/startrek/shared/1302.ogg",
+            "duration": 0.5138,
+            "sha256": "2fddbf23faf32c4f01cd62961310ab12975f8b7917608c9be8ce8ca27de96318",
+            "name": "1302"
+          },
+          "1303": {
+            "src": "audio/startrek/shared/1303.ogg",
+            "duration": 1.0568,
+            "sha256": "826d2e549624bf19f3e2ccc2ae17db93029b34364e8a30da7720e59258d8ba7c",
+            "name": "1303"
+          },
+          "1304": {
+            "src": "audio/startrek/shared/1304.ogg",
+            "duration": 1.0875,
+            "sha256": "deb9eccf81db7429fb28ef54ddab7d269ac061572f6fccae975a489c3ea7680d",
+            "name": "1304"
+          },
+          "1305": {
+            "src": "audio/startrek/shared/1305.ogg",
+            "duration": 1.5995,
+            "sha256": "57a7c52d3e18b9ce3f3868c9c806efbb2942b54a1967783f6b556977a7bdf236",
+            "name": "1305"
+          },
+          "1306": {
+            "src": "audio/startrek/shared/1306.ogg",
+            "duration": 1.1614,
+            "sha256": "6661d36916d161691b3e0be85ea5883b92d7fca7af521d18132320e12c08c2a5",
+            "name": "1306"
+          },
+          "1307": {
+            "src": "audio/startrek/shared/1307.ogg",
+            "duration": 0.4417,
+            "sha256": "620f90c2a101c5158a12ff2f529a2f9d8c22a1736b52d44d2d22c12226d4b835",
+            "name": "1307"
+          },
+          "1308": {
+            "src": "audio/startrek/shared/1308.ogg",
+            "duration": 1.1156,
+            "sha256": "5dabf70a9f4dd8c617068860efcec1bd7e1216d561c7ea5f3ff1a7b43bac9afe",
+            "name": "1308"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-final-frontier",
+      "name": "Star Trek: Final Frontier",
+      "file": "all/star-trek-final-frontier.html",
+      "edition": "FRONTIER.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "show-title",
+          "label": "Show Title",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "spin-planets",
+          "label": "Spin Planets",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-final-frontier",
+        "playback": "effects",
+        "cues": {
+          "1800": {
+            "src": "audio/startrek/shared/1800.ogg",
+            "duration": 0.5723,
+            "sha256": "8857727189114bce1d23d2a114ed685aac51e2ab798065b40e8db1a77072772b",
+            "name": "1800"
+          },
+          "1801": {
+            "src": "audio/startrek/shared/1801.ogg",
+            "duration": 0.4428,
+            "sha256": "938795264ae6cf2ca664dc5eaac2c886852cc408f9813899c11e5faa7fc6f1c8",
+            "name": "1801"
+          },
+          "1802": {
+            "src": "audio/startrek/shared/1802.ogg",
+            "duration": 0.6734,
+            "sha256": "78b90782f1ffb8cf3b9aef650c35b100582d87fd45e225064b6a1376ca5fcc98",
+            "name": "1802"
+          },
+          "1803": {
+            "src": "audio/startrek/shared/1803.ogg",
+            "duration": 0.1782,
+            "sha256": "1162bc671b6c917107de41ce19fd1e5e2011e307f2a6812d268b30c8f65cf9ce",
+            "name": "1803"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-horta",
+      "name": "Star Trek: Horta",
+      "file": "all/star-trek-horta.html",
+      "edition": "HORTA.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "horta",
+          "label": "# Horta",
+          "type": "choice",
+          "default": "2",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "editable": false
+        },
+        {
+          "name": "red-shirts",
+          "label": "# Red Shirts",
+          "type": "choice",
+          "default": "4",
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "fertility",
+          "label": "Fertility",
+          "type": "choice",
+          "default": "Seldom",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Average",
+            "Often",
+            "Frequent",
+            "Explosive"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-horta",
+        "playback": "effects",
+        "cues": {
+          "1600": {
+            "src": "audio/startrek/shared/1600.ogg",
+            "duration": 0.656,
+            "sha256": "d9d29a2a5a3a564c73c29d8d75523f5b67c8a31f9a7a077df5e1c1ee65e23711",
+            "name": "1600"
+          },
+          "1601": {
+            "src": "audio/startrek/shared/1601.ogg",
+            "duration": 0.5774,
+            "sha256": "efc31ce916ff529be1a10e3e6e4b2c64f177568dd5c45a7ce1966d001de8d3c5",
+            "name": "1601"
+          },
+          "1602": {
+            "src": "audio/startrek/shared/1602.ogg",
+            "duration": 0.1631,
+            "sha256": "1ea37f12184d0440869da98953ee9bf521ca444b63a783ae8af8f99255f0304f",
+            "name": "1602"
+          },
+          "1603": {
+            "src": "audio/startrek/shared/1603.ogg",
+            "duration": 0.5968,
+            "sha256": "581ae2281170196ef9149b39b0f4bafb81b0e8bab50c7f243aa1792d9f5a158b",
+            "name": "1603"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-ion-storm",
+      "name": "Star Trek: Ion Storm",
+      "file": "all/star-trek-ion-storm.html",
+      "edition": "IONSTORM.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "colors",
+          "label": "Colors",
+          "type": "choice",
+          "default": "Hologram",
+          "values": [
+            "Hologram",
+            "Fluorescence",
+            "Laser",
+            "Radiation",
+            "Random",
+            "System Colors"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color-speed",
+          "label": "Color Speed",
+          "type": "choice",
+          "default": "Warp 8",
+          "values": [
+            "Impulse",
+            "Warp 1",
+            "Warp 2",
+            "Warp 4",
+            "Warp 8",
+            "Li2 Melts"
+          ],
+          "editable": false
+        },
+        {
+          "name": "trail-length",
+          "label": "Trail Length",
+          "type": "choice",
+          "default": "1000 Lt-Yr",
+          "values": [
+            "1 Lt-Yr",
+            "10 Lt-Yr",
+            "100 Lt-Yr",
+            "1000 Lt-Yr",
+            "Infinite"
+          ],
+          "editable": false
+        },
+        {
+          "name": "big-dots",
+          "label": "Big Dots",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "action",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-ion-storm",
+        "playback": "",
+        "cues": {}
+      }
+    },
+    {
+      "id": "star-trek-mission",
+      "name": "Star Trek: The Mission",
+      "file": "all/star-trek-mission.html",
+      "edition": "MISSION.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-mission",
+        "playback": "effects",
+        "cues": {
+          "1900": {
+            "src": "audio/startrek/shared/1900.ogg",
+            "duration": 3.4331,
+            "sha256": "932a3b22ad3936eabb08ac7931ff7aecfb0cc4ae9367d76c1cbd29f86ebc9d5f",
+            "name": "1900"
+          },
+          "1901": {
+            "src": "audio/startrek/shared/1901.ogg",
+            "duration": 0.6855,
+            "sha256": "6fb7fe5c33cdf94adc21d5ae00a8503f2c5463de66556b1f0b076a91a908b10d",
+            "name": "1901"
+          },
+          "1902": {
+            "src": "audio/startrek/shared/1902.ogg",
+            "duration": 0.8882,
+            "sha256": "8c9b6629ab823a254eb75acfadda03273dd0880aa693a9f90bfcca396c003928",
+            "name": "1902"
+          },
+          "1904": {
+            "src": "audio/startrek/shared/1904.ogg",
+            "duration": 0.5128,
+            "sha256": "4fa29409b3af5503ca357fdf11adbe72652598f7e715ef47fdd83ef96c663a19",
+            "name": "1904"
+          },
+          "1905": {
+            "src": "audio/startrek/shared/1905.ogg",
+            "duration": 0.657,
+            "sha256": "194c9d07ce22572ccb96c15f8a429246ee1b47123f5b73fa0e49536272262fd0",
+            "name": "1905"
+          },
+          "1906": {
+            "src": "audio/startrek/shared/1906.ogg",
+            "duration": 0.8437,
+            "sha256": "f0014e57312d26dd6a6a848ec06b39424be4a95619912fd1cc101f9da4f0a0ad",
+            "name": "1906"
+          },
+          "1907": {
+            "src": "audio/startrek/shared/1907.ogg",
+            "duration": 1.2829,
+            "sha256": "8a8389394b84ca1053200d353194e9e0c8889ff28fbc70b34d66cd186c013f9c",
+            "name": "1907"
+          },
+          "1908": {
+            "src": "audio/startrek/shared/1908.ogg",
+            "duration": 0.2801,
+            "sha256": "c6b79dcbfbc419f5b61940efe45d69d92882db8bad69ab81cdd53be6f35af516",
+            "name": "1908"
+          },
+          "1909": {
+            "src": "audio/startrek/shared/1909.ogg",
+            "duration": 0.8588,
+            "sha256": "17c891130f9c1c2f2d2103bff5f4d78f189401f3e10ec74a1ee93d89a7c91ab7",
+            "name": "1909"
+          },
+          "1910": {
+            "src": "audio/startrek/shared/1910.ogg",
+            "duration": 1.3526,
+            "sha256": "e5b9ccd1f31cfd9c83a251a2a8ed82fc58b194f50b300deaf51ea4a4353ececa",
+            "name": "1910"
+          },
+          "1911": {
+            "src": "audio/startrek/shared/1911.ogg",
+            "duration": 1.0005,
+            "sha256": "9d1cf39d9d224cdfc8a518c4ee303357bb3669f73055de0e39744d487d45b7df",
+            "name": "1911"
+          },
+          "1912": {
+            "src": "audio/startrek/shared/1912.ogg",
+            "duration": 1.1722,
+            "sha256": "67cb04a7bc8cd6ca93a395f0642aa26add6ca8744a7a0eba34137fe128ecb225",
+            "name": "1912"
+          },
+          "1913": {
+            "src": "audio/startrek/shared/1913.ogg",
+            "duration": 0.6037,
+            "sha256": "290842dffc3f4d2964164bb9329ba5d1e7076b7920f7820a0d63b95a1c26d09c",
+            "name": "1913"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-ship-panels",
+      "name": "Star Trek: Ship Panels",
+      "file": "all/star-trek-ship-panels.html",
+      "edition": "PANELS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "display",
+          "label": "Display",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Chronometer",
+            "Coolant Temp.",
+            "Eng. Panel",
+            "Food Disp.",
+            "Intercom",
+            "M-5 Computer",
+            "Shuttle Panel",
+            "Spock's Screen"
+          ],
+          "editable": false
+        },
+        {
+          "name": "redraw-every",
+          "label": "Redraw Every",
+          "type": "choice",
+          "default": "15 sec.",
+          "values": [
+            "10 sec.",
+            "15 sec.",
+            "20 sec.",
+            "25 sec.",
+            "30 sec.",
+            "35 sec.",
+            "40 sec.",
+            "45 sec.",
+            "50 sec.",
+            "55 sec.",
+            "1 min.",
+            "2 min.",
+            "4 min.",
+            "6 min.",
+            "8 min.",
+            "10 min."
+          ],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-ship-panels",
+        "playback": "effects",
+        "cues": {
+          "1100": {
+            "src": "audio/startrek/shared/1100.ogg",
+            "duration": 0.1723,
+            "sha256": "fd1b270ec8d3a2d9a4fdab6e0a1d836e163fcade2523fbd80fc124eb7d1d4017",
+            "name": "1100"
+          },
+          "1101": {
+            "src": "audio/startrek/shared/1101.ogg",
+            "duration": 0.2828,
+            "sha256": "460e80c44c17f8ba10d93892b0611505392c7212b60b95c765ea14d566186a59",
+            "name": "1101"
+          },
+          "1102": {
+            "src": "audio/startrek/shared/1102.ogg",
+            "duration": 0.4582,
+            "sha256": "c0106ed39130ad6cf0f4f069ecc3a3aa58480019061cc8d28b8c3e722824034b",
+            "name": "1102"
+          },
+          "1103": {
+            "src": "audio/startrek/shared/1103.ogg",
+            "duration": 0.2346,
+            "sha256": "02694f61dd1d34242a84512b047b24b452793acd77498e09e41b6ccf12c14b08",
+            "name": "1103"
+          },
+          "1104": {
+            "src": "audio/startrek/shared/1104.ogg",
+            "duration": 0.402,
+            "sha256": "a035c6b406a21a1b8f7e03d829ba72b49fec8f6cf61f4d2c103692f2bf60e4dd",
+            "name": "1104"
+          },
+          "1105": {
+            "src": "audio/startrek/shared/1105.ogg",
+            "duration": 0.2382,
+            "sha256": "729e34025f96d9fabc084676f4f3ec389574f6cdcc9f13d617af60f59bb92b55",
+            "name": "1105"
+          },
+          "1106": {
+            "src": "audio/startrek/shared/1106.ogg",
+            "duration": 0.5821,
+            "sha256": "236cb8b4dc6ca356ad630623a857d59c398ba28f2c0e2bd4327b38ea35002de5",
+            "name": "1106"
+          },
+          "1107": {
+            "src": "audio/startrek/shared/1107.ogg",
+            "duration": 0.3291,
+            "sha256": "60304a18c0e7e6dcfb48888835a52d0e8f68424e6b561dc659cc35c932557c04",
+            "name": "1107"
+          },
+          "1108": {
+            "src": "audio/startrek/shared/1108.ogg",
+            "duration": 0.5021,
+            "sha256": "3e191ccf31397e53a777f01c7447a6739f983de1a801f7408561e430a00f9593",
+            "name": "1108"
+          },
+          "1109": {
+            "src": "audio/startrek/shared/1109.ogg",
+            "duration": 1.0213,
+            "sha256": "4e6fc252a1f60fb1b7dc4cbc93902e87d4d7a39215f7c136a90ced57210f107a",
+            "name": "1109"
+          },
+          "1110": {
+            "src": "audio/startrek/shared/1110.ogg",
+            "duration": 0.39,
+            "sha256": "55886df58181fea589a0d637f5b1286b56f796e18e8b0d4139348b96c36a3f12",
+            "name": "1110"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-planetary-atlas",
+      "name": "Star Trek: Planetary Atlas",
+      "file": "all/star-trek-planetary-atlas.html",
+      "edition": "PLANETS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pause",
+          "label": "Pause",
+          "type": "choice",
+          "default": "30 seconds",
+          "values": [
+            "None",
+            "15 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "90 seconds",
+            "2 minutes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "planet-only",
+          "label": "Planet Only",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "stars",
+          "label": "Stars",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "action",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-planetary-atlas",
+        "playback": "",
+        "cues": {}
+      }
+    },
+    {
+      "id": "star-trek-scottys-files",
+      "name": "Star Trek: Scotty's Files",
+      "file": "all/star-trek-scottys-files.html",
+      "edition": "SCOTTYS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pause",
+          "label": "Pause",
+          "type": "choice",
+          "default": "15 seconds",
+          "values": [
+            "None",
+            "15 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "90 seconds",
+            "2 minutes"
+          ],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-scottys-files",
+        "playback": "",
+        "cues": {}
+      }
+    },
+    {
+      "id": "star-trek-sickbay",
+      "name": "Star Trek: Sickbay",
+      "file": "all/star-trek-sickbay.html",
+      "edition": "SICKBAY.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "mccoy-s-quotes",
+          "label": "McCoy's Quotes",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "diagnostic-text",
+          "label": "Diagnostic Text",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-sickbay",
+        "playback": "effects",
+        "cues": {
+          "1000": {
+            "src": "audio/startrek/shared/1000.ogg",
+            "duration": 3.007,
+            "sha256": "158b766ca87e769e38dc7076e1b60be7109387c7b8c99741d7004f6d2289a5f8",
+            "name": "1000"
+          },
+          "1001": {
+            "src": "audio/startrek/shared/1001.ogg",
+            "duration": 3.959,
+            "sha256": "ac0d075ca49dcce98d7912f1dec245dc2deb6884f00221e7af7112a0880d8990",
+            "name": "1001"
+          },
+          "1002": {
+            "src": "audio/startrek/shared/1002.ogg",
+            "duration": 3.5759,
+            "sha256": "bb503e69f2852e0b5081b1a5bfd902d15821543273851479b12b161755fdcc33",
+            "name": "1002"
+          },
+          "1003": {
+            "src": "audio/startrek/shared/1003.ogg",
+            "duration": 1.5209,
+            "sha256": "2a7bfcc86f2f446b688a6fef257f6ffb55026e655dde202bff0369ec43162959",
+            "name": "1003"
+          },
+          "1004": {
+            "src": "audio/startrek/shared/1004.ogg",
+            "duration": 1.4396,
+            "sha256": "d22573ec59eb14aa265a6182c57007c8602a33119a7c40e7acf5dfd6b4d80948",
+            "name": "1004"
+          },
+          "1005": {
+            "src": "audio/startrek/shared/1005.ogg",
+            "duration": 14.4627,
+            "sha256": "4ea861eee301c1df2d8385a102c806ed0b7fc3205f4b4a3317e3cad3d1dc54d1",
+            "name": "1005"
+          },
+          "1006": {
+            "src": "audio/startrek/shared/1006.ogg",
+            "duration": 6.1765,
+            "sha256": "87a436f1419e68bc0dd7c220dbf6c4ae750d61a5f0778e02fad44460659670ca",
+            "name": "1006"
+          },
+          "1007": {
+            "src": "audio/startrek/shared/1007.ogg",
+            "duration": 2.8611,
+            "sha256": "2d20d1231a95ecd1f3c21d233e077df68e750e5b38f71983766c0f2b4884f96f",
+            "name": "1007"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-sounder",
+      "name": "Star Trek: Sounder",
+      "file": "all/star-trek-sounder.html",
+      "edition": "SOUNDER.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "sequence",
+          "label": "Sequence",
+          "type": "choice",
+          "default": "In Order",
+          "values": [
+            "In Order",
+            "Shuffle",
+            "Random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "Minimal",
+          "values": [
+            "Minimal",
+            "5 sec",
+            "10 sec",
+            "15 sec",
+            "20 sec",
+            "25 sec",
+            "30 sec",
+            "35 sec",
+            "40 sec",
+            "45 sec",
+            "50 sec",
+            "55 sec",
+            "1 min",
+            "2 min",
+            "3 min",
+            "4 min",
+            "5 min",
+            "10 min",
+            "0-15 sec",
+            "0-60 sec",
+            "0-120 sec",
+            "30 sec - 1 min",
+            "30 sec - 5 min",
+            "1-5 min",
+            "1-10 min",
+            "5-30 min",
+            "10-60 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "blank-screen",
+          "label": "Blank Screen",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sounds",
+          "label": "Sounds",
+          "type": "choice",
+          "values": [
+            "Jim clip",
+            "Star Trek library"
+          ],
+          "default": "Jim clip",
+          "editable": false
+        },
+        {
+          "name": "sound-directory",
+          "label": "WAV folder (optional)",
+          "type": "choice",
+          "values": [
+            ""
+          ],
+          "default": "",
+          "editable": true
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-sounder",
+        "playback": "effects",
+        "cues": {
+          "1000": {
+            "src": "audio/startrek/shared/1000.ogg",
+            "duration": 3.007,
+            "sha256": "158b766ca87e769e38dc7076e1b60be7109387c7b8c99741d7004f6d2289a5f8",
+            "name": "1000"
+          },
+          "1001": {
+            "src": "audio/startrek/shared/1001.ogg",
+            "duration": 3.959,
+            "sha256": "ac0d075ca49dcce98d7912f1dec245dc2deb6884f00221e7af7112a0880d8990",
+            "name": "1001"
+          },
+          "1002": {
+            "src": "audio/startrek/shared/1002.ogg",
+            "duration": 3.5759,
+            "sha256": "bb503e69f2852e0b5081b1a5bfd902d15821543273851479b12b161755fdcc33",
+            "name": "1002"
+          },
+          "1003": {
+            "src": "audio/startrek/shared/1003.ogg",
+            "duration": 1.5209,
+            "sha256": "2a7bfcc86f2f446b688a6fef257f6ffb55026e655dde202bff0369ec43162959",
+            "name": "1003"
+          },
+          "1004": {
+            "src": "audio/startrek/shared/1004.ogg",
+            "duration": 1.4396,
+            "sha256": "d22573ec59eb14aa265a6182c57007c8602a33119a7c40e7acf5dfd6b4d80948",
+            "name": "1004"
+          },
+          "1005": {
+            "src": "audio/startrek/shared/1005.ogg",
+            "duration": 14.4627,
+            "sha256": "4ea861eee301c1df2d8385a102c806ed0b7fc3205f4b4a3317e3cad3d1dc54d1",
+            "name": "1005"
+          },
+          "1006": {
+            "src": "audio/startrek/shared/1006.ogg",
+            "duration": 6.1765,
+            "sha256": "87a436f1419e68bc0dd7c220dbf6c4ae750d61a5f0778e02fad44460659670ca",
+            "name": "1006"
+          },
+          "1007": {
+            "src": "audio/startrek/shared/1007.ogg",
+            "duration": 2.8611,
+            "sha256": "2d20d1231a95ecd1f3c21d233e077df68e750e5b38f71983766c0f2b4884f96f",
+            "name": "1007"
+          },
+          "1100": {
+            "src": "audio/startrek/shared/1100.ogg",
+            "duration": 0.1723,
+            "sha256": "fd1b270ec8d3a2d9a4fdab6e0a1d836e163fcade2523fbd80fc124eb7d1d4017",
+            "name": "1100"
+          },
+          "1101": {
+            "src": "audio/startrek/shared/1101.ogg",
+            "duration": 0.2828,
+            "sha256": "460e80c44c17f8ba10d93892b0611505392c7212b60b95c765ea14d566186a59",
+            "name": "1101"
+          },
+          "1102": {
+            "src": "audio/startrek/shared/1102.ogg",
+            "duration": 0.4582,
+            "sha256": "c0106ed39130ad6cf0f4f069ecc3a3aa58480019061cc8d28b8c3e722824034b",
+            "name": "1102"
+          },
+          "1103": {
+            "src": "audio/startrek/shared/1103.ogg",
+            "duration": 0.2346,
+            "sha256": "02694f61dd1d34242a84512b047b24b452793acd77498e09e41b6ccf12c14b08",
+            "name": "1103"
+          },
+          "1104": {
+            "src": "audio/startrek/shared/1104.ogg",
+            "duration": 0.402,
+            "sha256": "a035c6b406a21a1b8f7e03d829ba72b49fec8f6cf61f4d2c103692f2bf60e4dd",
+            "name": "1104"
+          },
+          "1105": {
+            "src": "audio/startrek/shared/1105.ogg",
+            "duration": 0.2382,
+            "sha256": "729e34025f96d9fabc084676f4f3ec389574f6cdcc9f13d617af60f59bb92b55",
+            "name": "1105"
+          },
+          "1106": {
+            "src": "audio/startrek/shared/1106.ogg",
+            "duration": 0.5821,
+            "sha256": "236cb8b4dc6ca356ad630623a857d59c398ba28f2c0e2bd4327b38ea35002de5",
+            "name": "1106"
+          },
+          "1107": {
+            "src": "audio/startrek/shared/1107.ogg",
+            "duration": 0.3291,
+            "sha256": "60304a18c0e7e6dcfb48888835a52d0e8f68424e6b561dc659cc35c932557c04",
+            "name": "1107"
+          },
+          "1108": {
+            "src": "audio/startrek/shared/1108.ogg",
+            "duration": 0.5021,
+            "sha256": "3e191ccf31397e53a777f01c7447a6739f983de1a801f7408561e430a00f9593",
+            "name": "1108"
+          },
+          "1109": {
+            "src": "audio/startrek/shared/1109.ogg",
+            "duration": 1.0213,
+            "sha256": "4e6fc252a1f60fb1b7dc4cbc93902e87d4d7a39215f7c136a90ced57210f107a",
+            "name": "1109"
+          },
+          "1110": {
+            "src": "audio/startrek/shared/1110.ogg",
+            "duration": 0.39,
+            "sha256": "55886df58181fea589a0d637f5b1286b56f796e18e8b0d4139348b96c36a3f12",
+            "name": "1110"
+          },
+          "1200": {
+            "src": "audio/startrek/shared/1200.ogg",
+            "duration": 1.2584,
+            "sha256": "981f2483e6025433c7ebc3546eb90db4cb8aa414c944aa48cfe29333ac357c04",
+            "name": "1200"
+          },
+          "1201": {
+            "src": "audio/startrek/shared/1201.ogg",
+            "duration": 0.9607,
+            "sha256": "21c3bbc70a537da84eec37f6a804e5028303d71d4cf7ae3a9424c71c2c9dbb47",
+            "name": "1201"
+          },
+          "1202": {
+            "src": "audio/startrek/shared/1202.ogg",
+            "duration": 0.179,
+            "sha256": "a253694f52427b0c2e94becbd820b6d8990b56d502e9ddcb7d324d4b838e0db3",
+            "name": "1202"
+          },
+          "1203": {
+            "src": "audio/startrek/shared/1203.ogg",
+            "duration": 1.4397,
+            "sha256": "f413b6bad97255a8985d1aaaeadf4109ebc74f8d78e1a737cd837a3e3c9ec0d0",
+            "name": "1203"
+          },
+          "1204": {
+            "src": "audio/startrek/shared/1204.ogg",
+            "duration": 1.39,
+            "sha256": "6fdc148127a3404d5b1beb64d55b539756f8ac14a743330c5be3daf600ed85a3",
+            "name": "1204"
+          },
+          "1205": {
+            "src": "audio/startrek/shared/1205.ogg",
+            "duration": 0.3735,
+            "sha256": "e0262ba6b9f8643c439a496a3b00342159ee347d5158bd2bf2da93a526570ff2",
+            "name": "1205"
+          },
+          "1206": {
+            "src": "audio/startrek/shared/1206.ogg",
+            "duration": 0.8835,
+            "sha256": "ad5d190c6c480346ec4bd255c2de38003a9036dceb8a68eac33f973c382d54ef",
+            "name": "1206"
+          },
+          "1300": {
+            "src": "audio/startrek/shared/1300.ogg",
+            "duration": 0.4225,
+            "sha256": "00053035ff9115ea4ce4a084d31453b2209e5a1d375d8b5c948cb0f583da27f3",
+            "name": "1300"
+          },
+          "1301": {
+            "src": "audio/startrek/shared/1301.ogg",
+            "duration": 0.6505,
+            "sha256": "46d2542b903203edf60a2cae2213039b6dd0d4b79740d290621267701af11fdb",
+            "name": "1301"
+          },
+          "1302": {
+            "src": "audio/startrek/shared/1302.ogg",
+            "duration": 0.5138,
+            "sha256": "2fddbf23faf32c4f01cd62961310ab12975f8b7917608c9be8ce8ca27de96318",
+            "name": "1302"
+          },
+          "1303": {
+            "src": "audio/startrek/shared/1303.ogg",
+            "duration": 1.0568,
+            "sha256": "826d2e549624bf19f3e2ccc2ae17db93029b34364e8a30da7720e59258d8ba7c",
+            "name": "1303"
+          },
+          "1304": {
+            "src": "audio/startrek/shared/1304.ogg",
+            "duration": 1.0875,
+            "sha256": "deb9eccf81db7429fb28ef54ddab7d269ac061572f6fccae975a489c3ea7680d",
+            "name": "1304"
+          },
+          "1305": {
+            "src": "audio/startrek/shared/1305.ogg",
+            "duration": 1.5995,
+            "sha256": "57a7c52d3e18b9ce3f3868c9c806efbb2942b54a1967783f6b556977a7bdf236",
+            "name": "1305"
+          },
+          "1306": {
+            "src": "audio/startrek/shared/1306.ogg",
+            "duration": 1.1614,
+            "sha256": "6661d36916d161691b3e0be85ea5883b92d7fca7af521d18132320e12c08c2a5",
+            "name": "1306"
+          },
+          "1307": {
+            "src": "audio/startrek/shared/1307.ogg",
+            "duration": 0.4417,
+            "sha256": "620f90c2a101c5158a12ff2f529a2f9d8c22a1736b52d44d2d22c12226d4b835",
+            "name": "1307"
+          },
+          "1308": {
+            "src": "audio/startrek/shared/1308.ogg",
+            "duration": 1.1156,
+            "sha256": "5dabf70a9f4dd8c617068860efcec1bd7e1216d561c7ea5f3ff1a7b43bac9afe",
+            "name": "1308"
+          },
+          "1400": {
+            "src": "audio/startrek/shared/1400.ogg",
+            "duration": 1.0715,
+            "sha256": "01b5f9c55a7efe7cd905f84e1190cd6b975da337d367b11b89f900931855fca9",
+            "name": "1400"
+          },
+          "1401": {
+            "src": "audio/startrek/shared/1401.ogg",
+            "duration": 1.5415,
+            "sha256": "1ed0ac1907387cd16ebf252011bf66e60e1bf020dc527d1ddf0db67ed23d0c8e",
+            "name": "1401"
+          },
+          "1402": {
+            "src": "audio/startrek/shared/1402.ogg",
+            "duration": 1.3944,
+            "sha256": "008bfcc01daffdd3ff804eb6a0dcaae1546f93bf3c4cee7d7dd51151617122ea",
+            "name": "1402"
+          },
+          "1403": {
+            "src": "audio/startrek/shared/1403.ogg",
+            "duration": 1.6412,
+            "sha256": "c47f32564842283dd6a82c6190719d2a25e5164442a9d433de3063c5acd3b7af",
+            "name": "1403"
+          },
+          "1404": {
+            "src": "audio/startrek/shared/1404.ogg",
+            "duration": 1.9397,
+            "sha256": "89e85ab4a2c7cd15924c4de658eacdb6df6395a930cf71f176515a2f4d1e8f3e",
+            "name": "1404"
+          },
+          "1500": {
+            "src": "audio/startrek/shared/1500.ogg",
+            "duration": 0.9076,
+            "sha256": "d02e761520cb63a384185c3f3ada8396160abbc9df01f2e548dfe5635550c43d",
+            "name": "1500"
+          },
+          "1501": {
+            "src": "audio/startrek/shared/1501.ogg",
+            "duration": 1.7899,
+            "sha256": "3d0447b0de116b0bcc343ee103613f21bb0cc3f69f7f4e9adda6bfba71e35df9",
+            "name": "1501"
+          },
+          "1502": {
+            "src": "audio/startrek/shared/1502.ogg",
+            "duration": 0.8417,
+            "sha256": "a7efbd6822ae1b9430d2367d5d1b4cf497528d7ad1f9551259e706f9c7a39c0f",
+            "name": "1502"
+          },
+          "1503": {
+            "src": "audio/startrek/shared/1503.ogg",
+            "duration": 1.1862,
+            "sha256": "ff92974328e020802459d5cbed69e07fdebb6b36ec2f9737d2efbe48ac91fc90",
+            "name": "1503"
+          },
+          "1504": {
+            "src": "audio/startrek/shared/1504.ogg",
+            "duration": 1.6042,
+            "sha256": "2eca387f4318725fc019072a42c8ae7e821c859459f84ba7f5ae01be9c5d4c42",
+            "name": "1504"
+          },
+          "1505": {
+            "src": "audio/startrek/shared/1505.ogg",
+            "duration": 1.3555,
+            "sha256": "597127ba142e60a32d84c9e72153dde955ec0885349bcfe58d341a6e3684d944",
+            "name": "1505"
+          },
+          "1506": {
+            "src": "audio/startrek/shared/1506.ogg",
+            "duration": 2.976,
+            "sha256": "78bc973124884fb68916bfff1a83c5686aa24ab05df28f756ca0d09febf6b1bf",
+            "name": "1506"
+          },
+          "1507": {
+            "src": "audio/startrek/shared/1507.ogg",
+            "duration": 1.4171,
+            "sha256": "f957341cde81033149b83f08e2e6035a9daf449c1e2662eabd9c3e13220a3e3e",
+            "name": "1507"
+          },
+          "1508": {
+            "src": "audio/startrek/shared/1508.ogg",
+            "duration": 0.9429,
+            "sha256": "0116799cd57245f5ff0c3f2fa9eb6364c8bdb4ade35ce65dfde9e7bd8ba12cb2",
+            "name": "1508"
+          },
+          "1600": {
+            "src": "audio/startrek/shared/1600.ogg",
+            "duration": 0.656,
+            "sha256": "d9d29a2a5a3a564c73c29d8d75523f5b67c8a31f9a7a077df5e1c1ee65e23711",
+            "name": "1600"
+          },
+          "1601": {
+            "src": "audio/startrek/shared/1601.ogg",
+            "duration": 0.5774,
+            "sha256": "efc31ce916ff529be1a10e3e6e4b2c64f177568dd5c45a7ce1966d001de8d3c5",
+            "name": "1601"
+          },
+          "1602": {
+            "src": "audio/startrek/shared/1602.ogg",
+            "duration": 0.1631,
+            "sha256": "1ea37f12184d0440869da98953ee9bf521ca444b63a783ae8af8f99255f0304f",
+            "name": "1602"
+          },
+          "1603": {
+            "src": "audio/startrek/shared/1603.ogg",
+            "duration": 0.5968,
+            "sha256": "581ae2281170196ef9149b39b0f4bafb81b0e8bab50c7f243aa1792d9f5a158b",
+            "name": "1603"
+          },
+          "1700": {
+            "src": "audio/startrek/shared/1700.ogg",
+            "duration": 0.6273,
+            "sha256": "30800c716263189b2c8d191981e3576f34b3b4e679de013ce00c2611b4f0081f",
+            "name": "1700"
+          },
+          "1800": {
+            "src": "audio/startrek/shared/1800.ogg",
+            "duration": 0.5723,
+            "sha256": "8857727189114bce1d23d2a114ed685aac51e2ab798065b40e8db1a77072772b",
+            "name": "1800"
+          },
+          "1801": {
+            "src": "audio/startrek/shared/1801.ogg",
+            "duration": 0.4428,
+            "sha256": "938795264ae6cf2ca664dc5eaac2c886852cc408f9813899c11e5faa7fc6f1c8",
+            "name": "1801"
+          },
+          "1802": {
+            "src": "audio/startrek/shared/1802.ogg",
+            "duration": 0.6734,
+            "sha256": "78b90782f1ffb8cf3b9aef650c35b100582d87fd45e225064b6a1376ca5fcc98",
+            "name": "1802"
+          },
+          "1803": {
+            "src": "audio/startrek/shared/1803.ogg",
+            "duration": 0.1782,
+            "sha256": "1162bc671b6c917107de41ce19fd1e5e2011e307f2a6812d268b30c8f65cf9ce",
+            "name": "1803"
+          },
+          "1900": {
+            "src": "audio/startrek/shared/1900.ogg",
+            "duration": 3.4331,
+            "sha256": "932a3b22ad3936eabb08ac7931ff7aecfb0cc4ae9367d76c1cbd29f86ebc9d5f",
+            "name": "1900"
+          },
+          "1901": {
+            "src": "audio/startrek/shared/1901.ogg",
+            "duration": 0.6855,
+            "sha256": "6fb7fe5c33cdf94adc21d5ae00a8503f2c5463de66556b1f0b076a91a908b10d",
+            "name": "1901"
+          },
+          "1902": {
+            "src": "audio/startrek/shared/1902.ogg",
+            "duration": 0.8882,
+            "sha256": "8c9b6629ab823a254eb75acfadda03273dd0880aa693a9f90bfcca396c003928",
+            "name": "1902"
+          },
+          "1904": {
+            "src": "audio/startrek/shared/1904.ogg",
+            "duration": 0.5128,
+            "sha256": "4fa29409b3af5503ca357fdf11adbe72652598f7e715ef47fdd83ef96c663a19",
+            "name": "1904"
+          },
+          "1905": {
+            "src": "audio/startrek/shared/1905.ogg",
+            "duration": 0.657,
+            "sha256": "194c9d07ce22572ccb96c15f8a429246ee1b47123f5b73fa0e49536272262fd0",
+            "name": "1905"
+          },
+          "1906": {
+            "src": "audio/startrek/shared/1906.ogg",
+            "duration": 0.8437,
+            "sha256": "f0014e57312d26dd6a6a848ec06b39424be4a95619912fd1cc101f9da4f0a0ad",
+            "name": "1906"
+          },
+          "1907": {
+            "src": "audio/startrek/shared/1907.ogg",
+            "duration": 1.2829,
+            "sha256": "8a8389394b84ca1053200d353194e9e0c8889ff28fbc70b34d66cd186c013f9c",
+            "name": "1907"
+          },
+          "1908": {
+            "src": "audio/startrek/shared/1908.ogg",
+            "duration": 0.2801,
+            "sha256": "c6b79dcbfbc419f5b61940efe45d69d92882db8bad69ab81cdd53be6f35af516",
+            "name": "1908"
+          },
+          "1909": {
+            "src": "audio/startrek/shared/1909.ogg",
+            "duration": 0.8588,
+            "sha256": "17c891130f9c1c2f2d2103bff5f4d78f189401f3e10ec74a1ee93d89a7c91ab7",
+            "name": "1909"
+          },
+          "1910": {
+            "src": "audio/startrek/shared/1910.ogg",
+            "duration": 1.3526,
+            "sha256": "e5b9ccd1f31cfd9c83a251a2a8ed82fc58b194f50b300deaf51ea4a4353ececa",
+            "name": "1910"
+          },
+          "1911": {
+            "src": "audio/startrek/shared/1911.ogg",
+            "duration": 1.0005,
+            "sha256": "9d1cf39d9d224cdfc8a518c4ee303357bb3669f73055de0e39744d487d45b7df",
+            "name": "1911"
+          },
+          "1912": {
+            "src": "audio/startrek/shared/1912.ogg",
+            "duration": 1.1722,
+            "sha256": "67cb04a7bc8cd6ca93a395f0642aa26add6ca8744a7a0eba34137fe128ecb225",
+            "name": "1912"
+          },
+          "1913": {
+            "src": "audio/startrek/shared/1913.ogg",
+            "duration": 0.6037,
+            "sha256": "290842dffc3f4d2964164bb9329ba5d1e7076b7920f7820a0d63b95a1c26d09c",
+            "name": "1913"
+          },
+          "jim": {
+            "src": "audio/startrek/jim.ogg",
+            "duration": 0.3236,
+            "sha256": "78348a085641ff7223e14cc2b6f72d5a6b8fb164ae4b634380f7e2b2a87f34d9",
+            "name": "JIM.WAV"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-space",
+      "name": "Star Trek: Space",
+      "file": "all/star-trek-space.html",
+      "edition": "SPACE.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "redraw-every",
+          "label": "Redraw Every",
+          "type": "choice",
+          "default": "10 min",
+          "values": [
+            "5 min",
+            "10 min",
+            "15 min",
+            "20 min",
+            "30 min",
+            "40 min",
+            "50 min",
+            "1 hr"
+          ],
+          "editable": false
+        },
+        {
+          "name": "ships",
+          "label": "# Ships",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "nebulae",
+          "label": "# Nebulae",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-space",
+        "playback": "",
+        "cues": {}
+      }
+    },
+    {
+      "id": "star-trek-spock",
+      "name": "Star Trek: Spock",
+      "file": "all/star-trek-spock.html",
+      "edition": "SPOCK.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-spock",
+        "playback": "effects",
+        "cues": {
+          "1500": {
+            "src": "audio/startrek/shared/1500.ogg",
+            "duration": 0.9076,
+            "sha256": "d02e761520cb63a384185c3f3ada8396160abbc9df01f2e548dfe5635550c43d",
+            "name": "1500"
+          },
+          "1501": {
+            "src": "audio/startrek/shared/1501.ogg",
+            "duration": 1.7899,
+            "sha256": "3d0447b0de116b0bcc343ee103613f21bb0cc3f69f7f4e9adda6bfba71e35df9",
+            "name": "1501"
+          },
+          "1502": {
+            "src": "audio/startrek/shared/1502.ogg",
+            "duration": 0.8417,
+            "sha256": "a7efbd6822ae1b9430d2367d5d1b4cf497528d7ad1f9551259e706f9c7a39c0f",
+            "name": "1502"
+          },
+          "1503": {
+            "src": "audio/startrek/shared/1503.ogg",
+            "duration": 1.1862,
+            "sha256": "ff92974328e020802459d5cbed69e07fdebb6b36ec2f9737d2efbe48ac91fc90",
+            "name": "1503"
+          },
+          "1504": {
+            "src": "audio/startrek/shared/1504.ogg",
+            "duration": 1.6042,
+            "sha256": "2eca387f4318725fc019072a42c8ae7e821c859459f84ba7f5ae01be9c5d4c42",
+            "name": "1504"
+          },
+          "1505": {
+            "src": "audio/startrek/shared/1505.ogg",
+            "duration": 1.3555,
+            "sha256": "597127ba142e60a32d84c9e72153dde955ec0885349bcfe58d341a6e3684d944",
+            "name": "1505"
+          },
+          "1506": {
+            "src": "audio/startrek/shared/1506.ogg",
+            "duration": 2.976,
+            "sha256": "78bc973124884fb68916bfff1a83c5686aa24ab05df28f756ca0d09febf6b1bf",
+            "name": "1506"
+          },
+          "1507": {
+            "src": "audio/startrek/shared/1507.ogg",
+            "duration": 1.4171,
+            "sha256": "f957341cde81033149b83f08e2e6035a9daf449c1e2662eabd9c3e13220a3e3e",
+            "name": "1507"
+          },
+          "1508": {
+            "src": "audio/startrek/shared/1508.ogg",
+            "duration": 0.9429,
+            "sha256": "0116799cd57245f5ff0c3f2fa9eb6364c8bdb4ade35ce65dfde9e7bd8ba12cb2",
+            "name": "1508"
+          }
+        }
+      }
+    },
+    {
+      "id": "star-trek-tholian-web",
+      "name": "Star Trek: Tholian Web",
+      "file": "all/star-trek-tholian-web.html",
+      "edition": "THOLIAN.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "ship-speed",
+          "label": "Ship Speed",
+          "type": "choice",
+          "default": "Medium",
+          "values": [
+            "Slow",
+            "Medium",
+            "Fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-tholian-web",
+        "playback": "",
+        "cues": {}
+      }
+    },
+    {
+      "id": "star-trek-tribbles",
+      "name": "Star Trek: Tribbles",
+      "file": "all/star-trek-tribbles.html",
+      "edition": "TRIBBLE.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "reproduce",
+          "label": "Reproduce",
+          "type": "choice",
+          "default": "Average",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Average",
+            "Often",
+            "Rapidly",
+            "Explosive"
+          ],
+          "editable": false
+        },
+        {
+          "name": "klingon",
+          "label": "Klingon",
+          "type": "choice",
+          "default": "Seldom",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Often",
+            "Very Often"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": "",
+      "audio": {
+        "version": 1,
+        "moduleId": "star-trek-tribbles",
+        "playback": "effects",
+        "cues": {
+          "1200": {
+            "src": "audio/startrek/shared/1200.ogg",
+            "duration": 1.2584,
+            "sha256": "981f2483e6025433c7ebc3546eb90db4cb8aa414c944aa48cfe29333ac357c04",
+            "name": "1200"
+          },
+          "1201": {
+            "src": "audio/startrek/shared/1201.ogg",
+            "duration": 0.9607,
+            "sha256": "21c3bbc70a537da84eec37f6a804e5028303d71d4cf7ae3a9424c71c2c9dbb47",
+            "name": "1201"
+          },
+          "1202": {
+            "src": "audio/startrek/shared/1202.ogg",
+            "duration": 0.179,
+            "sha256": "a253694f52427b0c2e94becbd820b6d8990b56d502e9ddcb7d324d4b838e0db3",
+            "name": "1202"
+          },
+          "1203": {
+            "src": "audio/startrek/shared/1203.ogg",
+            "duration": 1.4397,
+            "sha256": "f413b6bad97255a8985d1aaaeadf4109ebc74f8d78e1a737cd837a3e3c9ec0d0",
+            "name": "1203"
+          },
+          "1204": {
+            "src": "audio/startrek/shared/1204.ogg",
+            "duration": 1.39,
+            "sha256": "6fdc148127a3404d5b1beb64d55b539756f8ac14a743330c5be3daf600ed85a3",
+            "name": "1204"
+          },
+          "1205": {
+            "src": "audio/startrek/shared/1205.ogg",
+            "duration": 0.3735,
+            "sha256": "e0262ba6b9f8643c439a496a3b00342159ee347d5158bd2bf2da93a526570ff2",
+            "name": "1205"
+          },
+          "1206": {
+            "src": "audio/startrek/shared/1206.ogg",
+            "duration": 0.8835,
+            "sha256": "ad5d190c6c480346ec4bd255c2de38003a9036dceb8a68eac33f973c382d54ef",
+            "name": "1206"
+          }
+        }
       }
     }
   ]

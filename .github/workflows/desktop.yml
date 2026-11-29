@@ -20,3 +20,17 @@ jobs:
         env:
           QTWEBENGINE_DISABLE_SANDBOX: "1"
         run: python tests/resolution_smoke.py
+      - name: Test native search and touchpad gestures
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_QPA_PLATFORMTHEME: generic
+          QT_QUICK_BACKEND: software
+          QTWEBENGINE_CHROMIUM_FLAGS: --disable-gpu --disable-dev-shm-usage
+          QTWEBENGINE_DISABLE_SANDBOX: "1"
+          AFTER_DARK_TEST_ROOT: ${{ github.workspace }}
+        run: |
+          mkdir -p build/gui-tests
+          cd build/gui-tests
+          qmake6 ../../tests/gui_tests.pro
+          make -j2
+          ./gui_tests searchTypingLatency touchpadUsesNativePixelAndMomentumScrolling

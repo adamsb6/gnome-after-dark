@@ -32,8 +32,6 @@ ApplicationWindow {
     property bool closingApproved: false
     property bool helpVisible: false
     property bool editingText: activeFocusItem !== null && (activeFocusItem instanceof TextInput || activeFocusItem instanceof TextEdit)
-    property var visibleModules: backend.modules.filter(m =>
-        (showCss.checked || m.kind !== "css") && (m.name + " " + m.edition).toLowerCase().includes(search.text.toLowerCase()))
     Component.onCompleted: backend.refreshIntegration()
     Timer { interval: 5000; repeat: true; running: win.visible; onTriggered: backend.refreshIntegration() }
     Connections {
@@ -44,11 +42,11 @@ ApplicationWindow {
     onClosing: function(event) {
         if (backend.dirty && !closingApproved) { event.accepted = false; discard.open() }
     }
-    Shortcut { sequence: "Ctrl+S"; context: Qt.ApplicationShortcut; onActivated: { win.contentItem.forceActiveFocus(); backend.save() } }
-    Shortcut { sequence: "Ctrl+Z"; context: Qt.ApplicationShortcut; onActivated: backend.revert() }
-    Shortcut { sequence: "Ctrl+P"; context: Qt.ApplicationShortcut; onActivated: backend.preview() }
-    Shortcut { sequence: "?"; enabled: !win.editingText; context: Qt.ApplicationShortcut; onActivated: win.helpVisible = !win.helpVisible }
-    Shortcut { sequence: "Q"; enabled: !win.editingText; context: Qt.ApplicationShortcut; onActivated: win.close() }
+    Shortcut { sequence: "Ctrl+S"; context: Qt.ApplicationShortcut; enabled: !keyCapture.visible; onActivated: { win.contentItem.forceActiveFocus(); backend.save() } }
+    Shortcut { sequence: "Ctrl+Z"; context: Qt.ApplicationShortcut; enabled: !keyCapture.visible; onActivated: backend.revert() }
+    Shortcut { sequence: "Ctrl+P"; context: Qt.ApplicationShortcut; enabled: !keyCapture.visible; onActivated: backend.preview() }
+    Shortcut { sequence: "?"; enabled: !win.editingText && !keyCapture.visible; context: Qt.ApplicationShortcut; onActivated: win.helpVisible = !win.helpVisible }
+    Shortcut { sequence: "Q"; enabled: !win.editingText && !keyCapture.visible; context: Qt.ApplicationShortcut; onActivated: win.close() }
     Item {
         anchors.fill: parent
         LayoutMirroring.enabled: translator.language !== "" && Qt.locale().textDirection === Qt.RightToLeft
@@ -120,10 +118,18 @@ ApplicationWindow {
                         Text { anchors.centerIn: parent; text: "▾"; color: timeout.enabled && timeout.value > timeout.from ? theme.foreground : theme.secondary; font.pixelSize: 12 }
                     }
                 }
-                Label { text: qsTr("minutes of inactivity · 0 disables the screensaver"); color: theme.secondary }
+                Label { text: qsTr("minutes · 0 disables"); color: theme.secondary }
                 Item { Layout.fillWidth: true }
+                Label { text: qsTr("Interactive key"); color: theme.secondary }
+                Button {
+                    objectName: "interaction-key"; text: backend.interactionKey
+                    Layout.preferredWidth: 120; Layout.preferredHeight: 32
+                    onClicked: keyCapture.open()
+                    ToolTip.visible: hovered; ToolTip.text: qsTr("Choose a key such as F10. Caps Lock can stay remapped to Control.")
+                }
             }
             RowLayout {
+                Layout.fillWidth: true
                 Switch {
                     objectName: "lock-override"
                     text: qsTr("Show screensaver when locked")
@@ -131,30 +137,40 @@ ApplicationWindow {
                     enabled: backend.integrationKnown && !backend.integrationBusy
                     onToggled: backend.integration(checked ? "lock-enable" : "lock-disable")
                 }
-                Label { text: qsTr("Locks immediately. Activity reveals the password prompt."); color: theme.secondary; font.pixelSize: 11 }
+                Label {
+                    Layout.fillWidth: true; wrapMode: Text.Wrap
+                    text: qsTr("Idle activation locks immediately. Activity reveals the password prompt.")
+                    color: theme.secondary; font.pixelSize: 11
+                }
             }
             RowLayout {
                 Layout.fillWidth: true; Layout.fillHeight: true; spacing: 24
                 ColumnLayout {
                     Layout.preferredWidth: 280; Layout.fillHeight: true
-                    TextField { id: search; objectName: "module-search"; Layout.fillWidth: true; placeholderText: qsTr("Find a screensaver"); selectByMouse: true }
-                    CheckBox { id: showCss; text: qsTr("Include CSS recreations") }
+                    TextField { id: search; objectName: "module-search"; Layout.fillWidth: true; placeholderText: qsTr("Find a screensaver"); selectByMouse: true; onTextChanged: backend.moduleSearch.query = text }
+                    CheckBox { id: showCss; text: qsTr("Include CSS recreations"); onToggled: backend.moduleSearch.includeCss = checked }
                     Rectangle {
                         color: theme.surface; radius: theme.radius
                         Layout.fillWidth: true; Layout.fillHeight: true
                         SmoothList {
                             id: list; objectName: "module-list"; anchors.fill: parent; anchors.margins: 5
-                            model: win.visibleModules
-                            currentIndex: win.visibleModules.findIndex(m => m.id === backend.selected)
+                            model: backend.moduleSearch
+                            currentIndex: {
+                                backend.moduleSearch.query
+                                backend.moduleSearch.includeCss
+                                return backend.moduleSearch.indexOf(backend.selected)
+                            }
                             onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
                             Component.onCompleted: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
                             delegate: ItemDelegate {
                                 id: moduleRow
-                                required property var modelData
+                                required property string moduleId
+                                required property string moduleName
+                                required property string edition
                                 width: ListView.view.width - 18
                                 implicitHeight: 54
-                                highlighted: backend.selected === modelData.id
-                                onClicked: backend.selected = modelData.id
+                                highlighted: backend.selected === moduleId
+                                onClicked: backend.selected = moduleId
                                 background: Rectangle {
                                     radius: theme.radius
                                     color: moduleRow.highlighted ? theme.selection : moduleRow.hovered ? Qt.alpha(theme.foreground, 0.06) : "transparent"
@@ -162,13 +178,13 @@ ApplicationWindow {
                                 }
                                 contentItem: Column {
                                     spacing: 3
-                                    Label { width: parent.width; text: moduleRow.modelData.name; textFormat: Text.PlainText; elide: Text.ElideRight }
-                                    Label { width: parent.width; text: moduleRow.modelData.edition; textFormat: Text.PlainText; font.pixelSize: 10; color: theme.secondary; elide: Text.ElideRight }
+                                    Label { width: parent.width; text: moduleRow.moduleName; textFormat: Text.PlainText; elide: Text.ElideRight }
+                                    Label { width: parent.width; text: moduleRow.edition; textFormat: Text.PlainText; font.pixelSize: 10; color: theme.secondary; elide: Text.ElideRight }
                                 }
                             }
                         }
                     }
-                    Label { text: qsTr("%1 screensavers").arg(win.visibleModules.length.toLocaleString(Qt.locale(), 'f', 0)); color: theme.secondary }
+                    Label { text: qsTr("%1 screensavers").arg(backend.moduleSearch.count.toLocaleString(Qt.locale(), 'f', 0)); color: theme.secondary }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true; Layout.fillHeight: true; spacing: 10
@@ -263,6 +279,26 @@ ApplicationWindow {
                 Button { objectName: "apply"; text: qsTr("Apply"); highlighted: true; enabled: backend.dirty; onClicked: backend.save() }
             }
             Label { text: "After Dark © 1989–1998 Berkeley Systems · Browser preservation by Vortitron / Bryan Braun"; color: theme.secondary; font.pixelSize: 10 }
+        }
+    }
+    Dialog {
+        id: keyCapture; anchors.centerIn: parent; modal: true; focus: true
+        popupType: Popup.Item
+        title: qsTr("Choose an interaction key")
+        standardButtons: Dialog.Cancel
+        onOpened: captureFocus.forceActiveFocus()
+        contentItem: FocusScope {
+            id: captureFocus; focus: true; implicitWidth: 470; implicitHeight: keyText.implicitHeight
+            Keys.onPressed: function(event) {
+                event.accepted = true
+                if (event.key === Qt.Key_Escape) keyCapture.reject()
+                else if (!event.isAutoRepeat && !(event.modifiers & (Qt.ShiftModifier | Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)) && backend.captureInteractionKey(event.key)) keyCapture.accept()
+            }
+            Column {
+                id: keyText; width: parent.width; spacing: 12
+                Label { width: parent.width; wrapMode: Text.Wrap; text: qsTr("Press a single key to enter interactive mode on supported screensavers. Press it again to return; Esc always exits.") }
+                Label { width: parent.width; wrapMode: Text.Wrap; text: backend.error; textFormat: Text.PlainText; color: theme.error }
+            }
         }
     }
     Dialog {

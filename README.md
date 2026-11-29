@@ -7,10 +7,16 @@ playback and an Omarchy shell widget. Forked from
 [Vortitron's browser preservation](https://github.com/Vortitron/after-dark), itself
 based on [Bryan Braun's CSS recreations](https://github.com/bryanbraun/after-dark-css).
 
-Includes 99 decoded/reconstructed modules and 12 CSS variants, with all 272 controls
-exposed by the upstream browser catalog. Per-module choices persist across sessions.
+Includes 99 upstream decoded/reconstructed modules, 16 Star Trek Edition translations
+and 12 CSS variants, with 349 module controls. See [Star Trek coverage and fidelity
+notes](docs/star-trek.md). Per-module choices persist across sessions.
 The settings window provides search, a live preview, fullscreen preview, defaults,
 Apply/Revert, shuffle on each start, and all-monitor or focused-monitor playback.
+
+Search uses cached name/edition strings in a native proxy model and updates rows
+incrementally. Settings and audio metadata stay outside the search list. Touchpad
+gestures use Qt's native pixel scrolling and momentum without an extra wheel
+animation.
 
 ## Install on Omarchy
 
@@ -49,13 +55,18 @@ or installs packages in the background.
 
 Keyboard input, clicks, scrolling, touch, or mouse movement dismiss fullscreen playback.
 Activity on one output dismisses all outputs through a local session-scoped channel.
+With **Show screensaver when locked** enabled, idle activation requests and verifies
+Omarchy's native secure lock immediately; activity reveals authentication instead
+of the desktop. Fullscreen previews and manual tray launches stay unlocked. With
+the lock override off, Omarchy's separate screensaver and lock timers apply.
 Shuffle chooses one decoded module for the whole launch, retaining each module's
 saved options. With **All monitors** off, playback uses the focused monitor.
 
 The integration copies the currently installed `omarchy.idle` plugin into
 `~/.config/omarchy/plugins/io.github.adamsb6.after-dark-idle/`, retaining its idle
-and lock timers, inhibitor handling and stay-awake behavior. It changes only the
-screensaver launch command. No packaged Omarchy files are edited. The player uses
+and lock timers, inhibitor handling and stay-awake behavior. It replaces the
+screensaver launch command and recreates the idle monitor when its timeout changes,
+working around lost idle notifications in the installed Quickshell version. No packaged Omarchy files are edited. The player uses
 Omarchy's screensaver app ID so the normal lock command terminates it.
 
 After an Omarchy update, run `omarchy-after-dark integration enable` to refresh the
@@ -155,14 +166,15 @@ capture of each actual output. Captures are sent through a private one-shot Unix
 socket, stay in memory, and are discarded with the session. The small settings
 preview continues to use the demo desktop. Capturing may show sensitive content
 until the animation is dismissed.
-Interactive modules are displayed as screensavers: normal fullscreen input dismisses
-them. These are candidates for later fidelity work.
+**Interactive key** defaults to Caps Lock and is remappable to a single key such
+as F10. Press it to enter or leave interactive mode on supported savers; Esc
+always exits. Caps Lock can remain remapped to Control. While interactive mode is
+off, activity dismisses all outputs. Lock overlays stay noninteractive.
 
-Original audio is now opt-in through **Play original audio** and Volume. The first
-playback pass covers 25 entries, with 586 imported assets available for further
-cue restoration. The settings thumbnail stays silent and one fullscreen output
+Original audio is now opt-in through **Play original audio** and Volume. Playback coverage includes 36 entries, with 729 distinct imported assets available
+for playback and further cue restoration. The settings thumbnail stays silent and one fullscreen output
 owns audio. See [docs/audio.md](docs/audio.md) for playback coverage, reproducible
-extraction, and the 10th Anniversary / Totally Twisted assets still needed.
+extraction, remaining 10th Anniversary sources and the imported Totally Twisted library.
 
 ## Remove
 

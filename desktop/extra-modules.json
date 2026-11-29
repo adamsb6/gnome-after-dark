@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "star-trek-brain-cells",
+      "name": "Star Trek: Brain Cells",
+      "file": "all/star-trek-brain-cells.html",
+      "edition": "BRAINCEL.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "max-cells",
+          "label": "Max # Cells",
+          "type": "choice",
+          "default": "Many",
+          "values": [
+            "One",
+            "Very Few",
+            "Few",
+            "Some",
+            "More",
+            "Many",
+            "Much",
+            "Schools",
+            "Herds",
+            "Flocks",
+            "Swarms"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-every",
+          "label": "Clear Every",
+          "type": "choice",
+          "default": "1 min",
+          "values": [
+            "15 sec",
+            "30 sec",
+            "1 min",
+            "2 min",
+            "5 min",
+            "10 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-communications",
+      "name": "Star Trek: Communications",
+      "file": "all/star-trek-communications.html",
+      "edition": "COMMS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Subspace 10",
+            "Subspace 24",
+            "Zap Klingon 30",
+            "Hortavetica 22",
+            "Beam 10",
+            "Beam 24"
+          ],
+          "editable": false
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Out to Lunch",
+            "Gone...",
+            "Neutral Zone",
+            "Nomad",
+            "Spock",
+            "Herbert!",
+            "Destruct",
+            "Lower Shields",
+            "Custom"
+          ],
+          "editable": false
+        },
+        {
+          "name": "custom-message",
+          "label": "Custom message",
+          "type": "choice",
+          "values": [
+            "Live long and prosper."
+          ],
+          "default": "Live long and prosper.",
+          "editable": true
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-final-exam",
+      "name": "Star Trek: Final Exam",
+      "file": "all/star-trek-final-exam.html",
+      "edition": "FINAL.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "timer",
+          "label": "Timer",
+          "type": "choice",
+          "default": "20 Seconds",
+          "values": [
+            "5 Seconds",
+            "6 Seconds",
+            "7 Seconds",
+            "8 Seconds",
+            "9 Seconds",
+            "10 Seconds",
+            "11 Seconds",
+            "12 Seconds",
+            "13 Seconds",
+            "14 Seconds",
+            "15 Seconds",
+            "16 Seconds",
+            "17 Seconds",
+            "18 Seconds",
+            "19 Seconds",
+            "20 Seconds",
+            "21 Seconds",
+            "22 Seconds",
+            "23 Seconds",
+            "24 Seconds",
+            "25 Seconds",
+            "26 Seconds",
+            "27 Seconds",
+            "28 Seconds",
+            "29 Seconds",
+            "30 Seconds"
+          ],
+          "editable": false
+        },
+        {
+          "name": "show-answer",
+          "label": "Show Answer",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "text-only",
+          "label": "Text Only",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "numlock"
+    },
+    {
+      "id": "star-trek-final-frontier",
+      "name": "Star Trek: Final Frontier",
+      "file": "all/star-trek-final-frontier.html",
+      "edition": "FRONTIER.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "show-title",
+          "label": "Show Title",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "spin-planets",
+          "label": "Spin Planets",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-horta",
+      "name": "Star Trek: Horta",
+      "file": "all/star-trek-horta.html",
+      "edition": "HORTA.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "horta",
+          "label": "# Horta",
+          "type": "choice",
+          "default": "2",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "editable": false
+        },
+        {
+          "name": "red-shirts",
+          "label": "# Red Shirts",
+          "type": "choice",
+          "default": "4",
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "fertility",
+          "label": "Fertility",
+          "type": "choice",
+          "default": "Seldom",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Average",
+            "Often",
+            "Frequent",
+            "Explosive"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-ion-storm",
+      "name": "Star Trek: Ion Storm",
+      "file": "all/star-trek-ion-storm.html",
+      "edition": "IONSTORM.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "colors",
+          "label": "Colors",
+          "type": "choice",
+          "default": "Hologram",
+          "values": [
+            "Hologram",
+            "Fluorescence",
+            "Laser",
+            "Radiation",
+            "Random",
+            "System Colors"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color-speed",
+          "label": "Color Speed",
+          "type": "choice",
+          "default": "Warp 8",
+          "values": [
+            "Impulse",
+            "Warp 1",
+            "Warp 2",
+            "Warp 4",
+            "Warp 8",
+            "Li2 Melts"
+          ],
+          "editable": false
+        },
+        {
+          "name": "trail-length",
+          "label": "Trail Length",
+          "type": "choice",
+          "default": "1000 Lt-Yr",
+          "values": [
+            "1 Lt-Yr",
+            "10 Lt-Yr",
+            "100 Lt-Yr",
+            "1000 Lt-Yr",
+            "Infinite"
+          ],
+          "editable": false
+        },
+        {
+          "name": "big-dots",
+          "label": "Big Dots",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "action"
+    },
+    {
+      "id": "star-trek-mission",
+      "name": "Star Trek: The Mission",
+      "file": "all/star-trek-mission.html",
+      "edition": "MISSION.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-ship-panels",
+      "name": "Star Trek: Ship Panels",
+      "file": "all/star-trek-ship-panels.html",
+      "edition": "PANELS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "display",
+          "label": "Display",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Chronometer",
+            "Coolant Temp.",
+            "Eng. Panel",
+            "Food Disp.",
+            "Intercom",
+            "M-5 Computer",
+            "Shuttle Panel",
+            "Spock's Screen"
+          ],
+          "editable": false
+        },
+        {
+          "name": "redraw-every",
+          "label": "Redraw Every",
+          "type": "choice",
+          "default": "15 sec.",
+          "values": [
+            "10 sec.",
+            "15 sec.",
+            "20 sec.",
+            "25 sec.",
+            "30 sec.",
+            "35 sec.",
+            "40 sec.",
+            "45 sec.",
+            "50 sec.",
+            "55 sec.",
+            "1 min.",
+            "2 min.",
+            "4 min.",
+            "6 min.",
+            "8 min.",
+            "10 min."
+          ],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-planetary-atlas",
+      "name": "Star Trek: Planetary Atlas",
+      "file": "all/star-trek-planetary-atlas.html",
+      "edition": "PLANETS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pause",
+          "label": "Pause",
+          "type": "choice",
+          "default": "30 seconds",
+          "values": [
+            "None",
+            "15 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "90 seconds",
+            "2 minutes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "planet-only",
+          "label": "Planet Only",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "stars",
+          "label": "Stars",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": "action"
+    },
+    {
+      "id": "star-trek-scottys-files",
+      "name": "Star Trek: Scotty's Files",
+      "file": "all/star-trek-scottys-files.html",
+      "edition": "SCOTTYS.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "pause",
+          "label": "Pause",
+          "type": "choice",
+          "default": "15 seconds",
+          "values": [
+            "None",
+            "15 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "90 seconds",
+            "2 minutes"
+          ],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-sickbay",
+      "name": "Star Trek: Sickbay",
+      "file": "all/star-trek-sickbay.html",
+      "edition": "SICKBAY.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "mccoy-s-quotes",
+          "label": "McCoy's Quotes",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "diagnostic-text",
+          "label": "Diagnostic Text",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-sounder",
+      "name": "Star Trek: Sounder",
+      "file": "all/star-trek-sounder.html",
+      "edition": "SOUNDER.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "sequence",
+          "label": "Sequence",
+          "type": "choice",
+          "default": "In Order",
+          "values": [
+            "In Order",
+            "Shuffle",
+            "Random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "Minimal",
+          "values": [
+            "Minimal",
+            "5 sec",
+            "10 sec",
+            "15 sec",
+            "20 sec",
+            "25 sec",
+            "30 sec",
+            "35 sec",
+            "40 sec",
+            "45 sec",
+            "50 sec",
+            "55 sec",
+            "1 min",
+            "2 min",
+            "3 min",
+            "4 min",
+            "5 min",
+            "10 min",
+            "0-15 sec",
+            "0-60 sec",
+            "0-120 sec",
+            "30 sec - 1 min",
+            "30 sec - 5 min",
+            "1-5 min",
+            "1-10 min",
+            "5-30 min",
+            "10-60 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "blank-screen",
+          "label": "Blank Screen",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sounds",
+          "label": "Sounds",
+          "type": "choice",
+          "values": [
+            "Jim clip",
+            "Star Trek library"
+          ],
+          "default": "Jim clip",
+          "editable": false
+        },
+        {
+          "name": "sound-directory",
+          "label": "WAV folder (optional)",
+          "type": "choice",
+          "values": [
+            ""
+          ],
+          "default": "",
+          "editable": true
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-space",
+      "name": "Star Trek: Space",
+      "file": "all/star-trek-space.html",
+      "edition": "SPACE.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "redraw-every",
+          "label": "Redraw Every",
+          "type": "choice",
+          "default": "10 min",
+          "values": [
+            "5 min",
+            "10 min",
+            "15 min",
+            "20 min",
+            "30 min",
+            "40 min",
+            "50 min",
+            "1 hr"
+          ],
+          "editable": false
+        },
+        {
+          "name": "ships",
+          "label": "# Ships",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "nebulae",
+          "label": "# Nebulae",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        }
+      ],
+      "usesDesktop": false,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-spock",
+      "name": "Star Trek: Spock",
+      "file": "all/star-trek-spock.html",
+      "edition": "SPOCK.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-tholian-web",
+      "name": "Star Trek: Tholian Web",
+      "file": "all/star-trek-tholian-web.html",
+      "edition": "THOLIAN.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "ship-speed",
+          "label": "Ship Speed",
+          "type": "choice",
+          "default": "Medium",
+          "values": [
+            "Slow",
+            "Medium",
+            "Fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": ""
+    },
+    {
+      "id": "star-trek-tribbles",
+      "name": "Star Trek: Tribbles",
+      "file": "all/star-trek-tribbles.html",
+      "edition": "TRIBBLE.AD · Star Trek 1992",
+      "kind": "ripped",
+      "fields": [
+        {
+          "name": "reproduce",
+          "label": "Reproduce",
+          "type": "choice",
+          "default": "Average",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Average",
+            "Often",
+            "Rapidly",
+            "Explosive"
+          ],
+          "editable": false
+        },
+        {
+          "name": "klingon",
+          "label": "Klingon",
+          "type": "choice",
+          "default": "Seldom",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Often",
+            "Very Often"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "usesDesktop": true,
+      "interaction": ""
+    }
+  ]
+}

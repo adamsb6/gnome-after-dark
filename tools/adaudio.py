@@ -54,10 +54,39 @@ def source_for(module, source):
     return path
 
 
+def normalise_adpcm_wave(data):
+    """Discard impossible sub-header tail packets and retain the declared sample count.
+
+    Two Mike's Life resources have two extra bytes after complete ADPCM blocks.
+    Those bytes cannot contain a predictor header, and are not another sound.
+    """
+    if data[:4] != b'RIFF' or data[8:12] != b'WAVE': return data, None
+    chunks, pos = [], 12
+    while pos + 8 <= len(data):
+        size = struct.unpack_from('<I',data,pos+4)[0]
+        if pos+8+size > len(data): return data, None
+        chunks.append((data[pos:pos+4],data[pos+8:pos+8+size]));pos+=8+size+(size&1)
+    fmt = next((payload for tag,payload in chunks if tag==b'fmt '),b'')
+    if len(fmt)<16:return data,None
+    codec,channels=struct.unpack_from('<HH',fmt);align=struct.unpack_from('<H',fmt,12)[0]
+    if codec not in (2,17) or not channels or not align:return data,None
+    fact=next((struct.unpack_from('<I',payload)[0] for tag,payload in chunks if tag==b'fact' and len(payload)>=4),None)
+    normal=[]
+    for tag,payload in chunks:
+        remainder=len(payload)%align
+        if tag==b'data' and 0<remainder<(7 if codec==2 else 4)*channels:payload=payload[:-remainder]
+        normal.append(tag+struct.pack('<I',len(payload))+payload+(b'\0' if len(payload)&1 else b''))
+    body=b'WAVE'+b''.join(normal)
+    return b'RIFF'+struct.pack('<I',len(body))+body, fact
+
+
 def encode(wav, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', str(wav),
-                    '-map_metadata', '-1', '-c:a', 'libvorbis', '-q:a', '4', str(dest)], check=True)
+    data,samples=normalise_adpcm_wave(Path(wav).read_bytes())
+    trim=['-af','atrim=end_sample='+str(samples)] if samples else []
+    result=subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', 'pipe:0',
+                    *trim, '-map_metadata', '-1', '-c:a', 'libvorbis', '-q:a', '4', str(dest)],input=data,stderr=subprocess.PIPE,check=True)
+    if result.stderr:raise ValueError('Audio conversion reported an error for '+str(dest)+': '+result.stderr.decode())
     duration = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
                      'format=duration', '-of', 'default=nw=1:nk=1', str(dest)]))
     return round(duration, 4)

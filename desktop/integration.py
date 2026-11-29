@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a user-owned idle clone from the installed Omarchy version, changing only its launcher."""
+"""Build a user-owned idle clone with the After Dark launcher and live timeout handling."""
 import argparse
 import hashlib
 import json
@@ -15,6 +15,39 @@ import fcntl
 PLUGIN_ID = 'io.github.adamsb6.after-dark-idle'
 SOURCE_ID = 'omarchy.idle'
 
+MONITOR = '''  IdleMonitor {
+    id: idleMonitor
+    enabled: root.idleEnabled && root.idleTimersEnabled
+    timeout: Math.max(1, root.firstIdleTimeoutSeconds)
+    respectInhibitors: true
+    onIsIdleChanged: root.handleIdleChanged()
+  }'''
+
+RELOADABLE_MONITOR = '''  Component {
+    id: afterDarkIdleMonitor
+    IdleMonitor {
+      enabled: root.idleEnabled && root.idleTimersEnabled
+      timeout: Math.max(1, root.firstIdleTimeoutSeconds)
+      respectInhibitors: true
+    }
+  }
+  Loader {
+    id: idleMonitor
+    active: root.idleEnabled && root.idleTimersEnabled
+    sourceComponent: afterDarkIdleMonitor
+    readonly property bool isIdle: item ? item.isIdle : false
+    onIsIdleChanged: root.handleIdleChanged()
+  }
+  Connections {
+    target: root
+    function onFirstIdleTimeoutSecondsChanged() {
+      // Recreate the monitor: this Quickshell version receives the new Wayland
+      // notification but loses its isIdle callback when timeout is mutated.
+      idleMonitor.sourceComponent = null
+      idleMonitor.sourceComponent = afterDarkIdleMonitor
+    }
+  }'''
+
 
 def run(*args):
     return subprocess.run(args, check=True, capture_output=True, text=True).stdout.strip()
@@ -22,9 +55,9 @@ def run(*args):
 
 def patched_service(source):
     old = '|| omarchy-launch-screensaver"'
-    if source.count(old) != 1:
+    if source.count(old) != 1 or source.count(MONITOR) != 1:
         raise ValueError('This Omarchy idle service has changed. No files were modified; update After Dark integration support.')
-    return source.replace(old, '|| omarchy-after-dark launch"')
+    return source.replace(old, '|| omarchy-after-dark launch --idle"').replace(MONITOR, RELOADABLE_MONITOR)
 
 
 def enable():

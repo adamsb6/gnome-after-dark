@@ -7,8 +7,8 @@ all monitors. Per-module Music, Song type, Sounds and Sound effects controls app
 alongside the output controls. The panel reports the selected module's current
 audio coverage; unconnected modules stay silent.
 
-The first playback pass covers **25 entries**: eight with music and seventeen
-with effects. Effects follow animation events (slides, impacts, typing, chalk,
+Playback covers **36 entries**: eight with music and twenty-eight with effects,
+including eleven Star Trek modules. Effects follow animation events (slides, impacts, typing, chalk,
 mowing and shots), rather than a timer that plays arbitrary recordings. Some
 modules have only part of their effects connected. Music includes the original
 Flying Toasters themes, adult/baby 4.0 toaster songs, Hula Twins, Points of View,
@@ -72,15 +72,20 @@ Upstream explicitly identifies these absent sources:
   the animated cards in the SRF, not just in the AD module.
 - **Aquatic Realm:** `Aqua.ad`, including its Sound resources and any companions.
 
-**After Dark Totally Twisted for Windows**, or a later collection containing its
-complete modules and support files, is needed for Bungee Roulette, Chameleon,
-Toxic Swamp, Phlegm Boy, Mowin' Boris, FrankenScreen, Mime Hunt, Mike's So-called
-Life and Voyeur. Their corresponding module files are `BUNGEE.AD`, `CHAM.AD`,
-`TOXIC.AD`, `PHLEGM_B.AD`, `MBORIS.AD`, `FRANKEN.AD`, `MIMEHUNT.AD`, `MIKES.AD`
-and `VOYEUR.AD`. Keep the adjacent MIDI/WAV files and sound DLLs as well.
-**Flying Toilets references `TT_SND.DLL` twice in the supplied binary.** Deluxe
-contains six inline WAV resources but no copy of that DLL, so the Twisted sound
-library is also needed to audit and restore its full sound set.
+The supplied **Totally Twisted** disc has now been ingested: 59 embedded WAVs
+across its ten matching modules, 12 shared TT_SND.DLL sounds and four MIDI
+arrangements. Four inline Flying Toilets sounds duplicate the Deluxe resources
+and reuse their existing files. Cue mapping for the Twisted animations remains
+pending; the recovered assets do not yet make those modules audible. DAWN.MID
+belongs to Mowin' Boris, HORROR.MID to FrankenScreen, MIMEHUNT.MID to Mime Hunt,
+and FTTHEME.MID to the unported Coming Soon module. It is not substituted for
+Flying Toilets music. The disc also includes modules absent from the browser
+catalog; this release does not claim to port those modules.
+
+Star Trek adds 72 distinct original clips and eleven audible modules. The source,
+per-module fidelity limits and reproduction commands are in [star-trek.md](star-trek.md).
+Across all supplied releases the active cue manifests reference 729 distinct
+assets. The remaining source gaps below are not filled by the Twisted disc.
 
 `SWANS.AD` (Swan Lake) and `Toast2.ad` (the 1990 toasters) are absent too. Their
 source audio has not been audited, so they are **unverified**, not assertions that
@@ -114,7 +119,7 @@ window.AfterDarkAudio?.stop('tellloop');
 Cues are stable original resource IDs or lowercase MIDI stems. Sources are local
 URLs relative to the module page (`all/`), validated against the bundle's host,
 protocol and origin. The native player also blocks external network requests.
-Web Audio decodes each requested cue once, reuses buffers, mixes up to 24 voices
+Web Audio reuses decoded buffers within a 64 MiB cache budget, mixes up to 24 voices
 and throttles repeated collisions. `play()` resolves to whether it started;
 missing/muted/unowned cues return false. Decode failures are reported in the
 console and diagnostic `status()`. Stop, mute, page hide and navigation cancel

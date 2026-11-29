@@ -6,6 +6,7 @@
   let generation = 0, elapsed = 0, clockStart = 0, host, effects = true, musicUntil = Infinity;
   let musicID, musicLimit = Infinity, lastError = '';
   const cues = new Map(), buffers = new Map(), voices = new Set(), last = new Map(), tickets = new Map(), musicCounts = new Map(), stops = new Map();
+  const sizes = new Map(); let cachedBytes = 0;
   function stop(id) {
     if (id !== undefined) {
       id = String(id); tickets.delete(id); stops.set(id, (stops.get(id) || 0) + 1);
@@ -26,10 +27,21 @@
   }
   async function buffer(id) {
     if (!buffers.has(id)) {
-      buffers.set(id, fetch(cues.get(id).src).then(response => {
+      const pending = fetch(cues.get(id).src).then(response => {
         if (!response.ok) throw Error('Cannot load audio ' + id);
         return response.arrayBuffer();
-      }).then(bytes => engine().decodeAudioData(bytes)));
+      }).then(bytes => engine().decodeAudioData(bytes)).then(decoded => {
+        if (buffers.get(id) === pending) {
+          const bytes = (decoded.length || 0) * (decoded.numberOfChannels || 1) * 4;
+          sizes.set(id,bytes);cachedBytes+=bytes;
+          for (const old of Array.from(buffers.keys())) {
+            if (cachedBytes <= 64*1024*1024) break;
+            buffers.delete(old);cachedBytes-=sizes.get(old)||0;sizes.delete(old);
+          }
+        }
+        return decoded;
+      });
+      buffers.set(id,pending);
     }
     return buffers.get(id);
   }
@@ -93,7 +105,7 @@
       if (!enabled || muted) stopAll();
     },
     register(value = {}) {
-      stopAll(); cues.clear(); buffers.clear(); last.clear(); musicCounts.clear();
+      stopAll(); cues.clear(); buffers.clear(); sizes.clear(); cachedBytes=0; last.clear(); musicCounts.clear();
       manifest = value; elapsed = 0; musicID = undefined; lastError = '';
       Object.entries(value.cues || {}).forEach(([id, cue]) => {
         const url = new URL(cue.src, document.baseURI);
@@ -132,7 +144,9 @@
     },
     effect(id, options = {}) { return play(id, {effect: true, overlap: true, ...options}); },
     music, duration, setting, play, stop, stopAll,
-    status() { return {active: voices.size, decoded: buffers.size, error: lastError}; }
+    catalog() { return Array.from(cues, ([id,cue]) => ({id,name:cue.name || id,duration:cue.duration || 0})); },
+    isPlaying(id) { return Array.from(voices).some(voice => voice.id === String(id)); },
+    status() { return {active: voices.size, decoded: buffers.size, cacheBytes: cachedBytes, error: lastError, enabled, muted}; }
   });
   root.addEventListener('pagehide', stopAll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });

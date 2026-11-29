@@ -1,0 +1,823 @@
+{
+  "source": "1992 Star Trek Edition, two Windows floppies",
+  "modules": [
+    {
+      "id": "star-trek-brain-cells",
+      "source": "BRAINCEL.AD",
+      "sha256": "010ed3eab534fc10b05190e163fd4aad88acd5aa3c9bdfb3b288958e851501d8",
+      "images": 17,
+      "groups": 1,
+      "fields": [
+        {
+          "name": "max-cells",
+          "label": "Max # Cells",
+          "type": "choice",
+          "default": "Many",
+          "values": [
+            "One",
+            "Very Few",
+            "Few",
+            "Some",
+            "More",
+            "Many",
+            "Much",
+            "Schools",
+            "Herds",
+            "Flocks",
+            "Swarms"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-every",
+          "label": "Clear Every",
+          "type": "choice",
+          "default": "1 min",
+          "values": [
+            "15 sec",
+            "30 sec",
+            "1 min",
+            "2 min",
+            "5 min",
+            "10 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "BRAIN CELLS\r\n\r\nThese are the giant brain cell creatures from \"Operation - Annihilate\" that attach themselves to one's nervous system, causing great pain and ultimately death. Ours fly about, sticking to the inside of your monitor. The U.S.S. Enterprise(TM) crew discovered that ultraviolet light would kill the cells. Warning: Be careful when you turn off your \r\ncomputer. They like to hide near the switch.\r\n\r\nProgramming by Ben Resner.     \r\nArtwork by Dana Muise.\r\nTM, ® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-communications",
+      "source": "COMMS.AD",
+      "sha256": "18519debd33ec0b32df6b27561391ab121ef83b2ef97f5b40df8d07b7dc29e85",
+      "images": 16,
+      "groups": 4,
+      "fields": [
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Subspace 10",
+            "Subspace 24",
+            "Zap Klingon 30",
+            "Hortavetica 22",
+            "Beam 10",
+            "Beam 24"
+          ],
+          "editable": false
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Out to Lunch",
+            "Gone...",
+            "Neutral Zone",
+            "Nomad",
+            "Spock",
+            "Herbert!",
+            "Destruct",
+            "Lower Shields",
+            "Custom"
+          ],
+          "editable": false
+        },
+        {
+          "name": "custom-message",
+          "label": "Custom message",
+          "type": "choice",
+          "values": [
+            "Live long and prosper."
+          ],
+          "default": "Live long and prosper.",
+          "editable": true
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "COMMUNICATIONS\r\n\r\nLeave \"subspace\" communications on your screen with the Communications module. Have your message beam onto the screen, or be typed out via subspace data transmission. Use the standard font, Klingon, or Hortavetica (drawn on the screen by our friend the Horta). Select a prerecorded message or click \"Edit Custom\" to change the message.\r\n\r\nProgramming by Dan Michaeloff.\r\nArtwork by Jarir Maani and Igor Gasowski.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-final-exam",
+      "source": "FINAL.AD",
+      "sha256": "723dacbf2e579958073fcbf060381cd000d44f3b4a771fbee1b4f13615484c6d",
+      "images": 21,
+      "groups": 4,
+      "fields": [
+        {
+          "name": "timer",
+          "label": "Timer",
+          "type": "choice",
+          "default": "20 Seconds",
+          "values": [
+            "5 Seconds",
+            "6 Seconds",
+            "7 Seconds",
+            "8 Seconds",
+            "9 Seconds",
+            "10 Seconds",
+            "11 Seconds",
+            "12 Seconds",
+            "13 Seconds",
+            "14 Seconds",
+            "15 Seconds",
+            "16 Seconds",
+            "17 Seconds",
+            "18 Seconds",
+            "19 Seconds",
+            "20 Seconds",
+            "21 Seconds",
+            "22 Seconds",
+            "23 Seconds",
+            "24 Seconds",
+            "25 Seconds",
+            "26 Seconds",
+            "27 Seconds",
+            "28 Seconds",
+            "29 Seconds",
+            "30 Seconds"
+          ],
+          "editable": false
+        },
+        {
+          "name": "show-answer",
+          "label": "Show Answer",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "text-only",
+          "label": "Text Only",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "FINAL EXAM\r\n\r\nCadet: Welcome to the Starfleet Academy Final Exam. Depress the Num Lock key to begin, and type the number of your answer. Move the mouse to end the exam. If you discontinue the exam or leave it running in review mode, it will display text only after 90 minutes. Good luck, Cadet.\r\n\r\nProgramming by Andy Karn.\r\nArtwork by Sarah Gahagan.\r\nResearch by William Chase.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-final-frontier",
+      "source": "FRONTIER.AD",
+      "sha256": "0f73ec0fedfd072212593624be594071b6816a459dee6e2bd580f7aa292c7663",
+      "images": 8,
+      "groups": 3,
+      "fields": [
+        {
+          "name": "show-title",
+          "label": "Show Title",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "spin-planets",
+          "label": "Spin Planets",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "FINAL FRONTIER\r\n\r\nThis module loosely reproduces the opening credits of Star Trek. It is based on the third \r\nseason credits. How can you tell? The credits here are blue. In the first two seasons, the \r\ncredits were yellow.\r\n\r\nProgramming by Jon Hartshorne.\r\nArtwork by Jarir Maani and Dana Muise.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-horta",
+      "source": "HORTA.AD",
+      "sha256": "f30e779b6eec06c14dbadfcb73e7d0dbc9b220ab6280de5fa6de54af111abbeb",
+      "images": 15,
+      "groups": 4,
+      "fields": [
+        {
+          "name": "horta",
+          "label": "# Horta",
+          "type": "choice",
+          "default": "2",
+          "values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "editable": false
+        },
+        {
+          "name": "red-shirts",
+          "label": "# Red Shirts",
+          "type": "choice",
+          "default": "4",
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "fertility",
+          "label": "Fertility",
+          "type": "choice",
+          "default": "Seldom",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Average",
+            "Often",
+            "Frequent",
+            "Explosive"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "HORTA\r\n\r\nFrom \"Devil in the Dark,\" the Horta is a silicon-based life form on Janus VI that moves \r\nthrough rock as easily as we move through air. This module shows the underground caverns with the Horta burning tunnels and leaving behind the occasional egg. The Horta gives new meaning to \"screen burn-in.\"\r\n\r\nProgramming by Ben Resner.\r\nArtwork by Sarah Gahagan and Igor Gasowski.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-ion-storm",
+      "source": "IONSTORM.AD",
+      "sha256": "88ec826a8d8026bd055b823accb5e01878af1dfbb439afd88f2f073c444a13e2",
+      "images": 0,
+      "groups": 0,
+      "fields": [
+        {
+          "name": "colors",
+          "label": "Colors",
+          "type": "choice",
+          "default": "Hologram",
+          "values": [
+            "Hologram",
+            "Fluorescence",
+            "Laser",
+            "Radiation",
+            "Random",
+            "System Colors"
+          ],
+          "editable": false
+        },
+        {
+          "name": "color-speed",
+          "label": "Color Speed",
+          "type": "choice",
+          "default": "Warp 8",
+          "values": [
+            "Impulse",
+            "Warp 1",
+            "Warp 2",
+            "Warp 4",
+            "Warp 8",
+            "Li2 Melts"
+          ],
+          "editable": false
+        },
+        {
+          "name": "trail-length",
+          "label": "Trail Length",
+          "type": "choice",
+          "default": "1000 Lt-Yr",
+          "values": [
+            "1 Lt-Yr",
+            "10 Lt-Yr",
+            "100 Lt-Yr",
+            "1000 Lt-Yr",
+            "Infinite"
+          ],
+          "editable": false
+        },
+        {
+          "name": "big-dots",
+          "label": "Big Dots",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "ION STORM\r\n\r\nIn exploring the frontiers of space, the crew of the U.S.S. Enterprise(TM) hazarded powerful ion storms. These storms played havoc with the ship’s sensors and equipment, but you'll weather them in relative comfort. Select a color scheme from the menu and set \"Color Speed\" and \"Trail Length\" with the slider controls. Press the Caps Lock key to \r\nchange colors.\r\n\r\nProgramming by Andy Karn and Jeff Falkner.\r\n1992 After Dark Contest Winner.\r\nTM, ® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-mission",
+      "source": "MISSION.AD",
+      "sha256": "12cdbcc9f6142095be64f4859a1c4d6eb969464e4540be49e2609c17b6622e04",
+      "images": 72,
+      "groups": 15,
+      "fields": [
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "THE MISSION\r\n\r\nJoin Captain Kirk and the U.S.S. Enterprise(TM) crew on their ultimate mission, featuring the most famous aliens, enemies and anomalies ever to cross the main viewscreen. Scotty, meanwhile, is hard at work in the Jeffries Tube.\r\n\r\nProgramming by Mike Overlin and Ian Zimmerman.\r\nArtwork by Jarir Maani, Sarah Gahagan and Dana Muise.\r\nTM, ® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-ship-panels",
+      "source": "PANELS.AD",
+      "sha256": "570d7284142c5d147223e5f3934955af11d061c2259e6d74686620c9df7261b5",
+      "images": 2,
+      "groups": 1,
+      "fields": [
+        {
+          "name": "display",
+          "label": "Display",
+          "type": "choice",
+          "default": "Random",
+          "values": [
+            "Random",
+            "Chronometer",
+            "Coolant Temp.",
+            "Eng. Panel",
+            "Food Disp.",
+            "Intercom",
+            "M-5 Computer",
+            "Shuttle Panel",
+            "Spock's Screen"
+          ],
+          "editable": false
+        },
+        {
+          "name": "redraw-every",
+          "label": "Redraw Every",
+          "type": "choice",
+          "default": "15 sec.",
+          "values": [
+            "10 sec.",
+            "15 sec.",
+            "20 sec.",
+            "25 sec.",
+            "30 sec.",
+            "35 sec.",
+            "40 sec.",
+            "45 sec.",
+            "50 sec.",
+            "55 sec.",
+            "1 min.",
+            "2 min.",
+            "4 min.",
+            "6 min.",
+            "8 min.",
+            "10 min."
+          ],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "SHIP PANELS\r\n\r\nThis is a database of panels, displays and controls found on Federation Starships. From navigational controls to food dispensers to temperature gauges, you enjoy a close-up view of hardware found on ships like the U.S.S. Enterprise(TM). Set how long each display is shown with the duration slider.\r\n\r\nProgramming by Jarir Maani.\r\nArtwork by Jarir Maani and Dana Muise.\r\nTM, ® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-planetary-atlas",
+      "source": "PLANETS.AD",
+      "sha256": "c7eb5372325821472521a21cf5ac9b7e08d22d9078a95ad4896b58cc9fab70b3",
+      "images": 0,
+      "groups": 0,
+      "fields": [
+        {
+          "name": "pause",
+          "label": "Pause",
+          "type": "choice",
+          "default": "30 seconds",
+          "values": [
+            "None",
+            "15 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "90 seconds",
+            "2 minutes"
+          ],
+          "editable": false
+        },
+        {
+          "name": "planet-only",
+          "label": "Planet Only",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "stars",
+          "label": "Stars",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "PLANETARY ATLAS\r\n\r\nPlanetary Atlas provides you with a catalog of the planets the U.S.S. Enterprise(TM) visited. Computer simulations of the planets are accurate to the episodes themselves, or accurate to the inhabitants of the planet. Press the Caps Lock key to go to the next planet.\r\n\r\nProgramming by Andy Karn.\r\nArtwork by Igor Gasowski.\r\nResearch by William Chase.\r\nTM, ® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-scottys-files",
+      "source": "SCOTTYS.AD",
+      "sha256": "782536566d3a8e8a93342a12d413321c1a95d476c1c321769f86105524f9ae6b",
+      "images": 95,
+      "groups": 16,
+      "fields": [
+        {
+          "name": "pause",
+          "label": "Pause",
+          "type": "choice",
+          "default": "15 seconds",
+          "values": [
+            "None",
+            "15 seconds",
+            "30 seconds",
+            "45 seconds",
+            "1 minute",
+            "90 seconds",
+            "2 minutes"
+          ],
+          "editable": false
+        }
+      ],
+      "description": "SCOTTY'S FILES\r\n\r\nThis module draws out carefully detailed schematic drawings of various Star Trek hardware, including the U.S.S. Enterprise(TM), a Klingon battle cruiser, the universal translator, the Vulcan lyrette and more. These are accurate to Starfleet specifications. Use \r\nthem to build your own Starship or at least a phaser.\r\n\r\nProgramming by Greg Thatcher.\r\nArtwork by Steven Soshea and Dana Muise.\r\nTM, ® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-sickbay",
+      "source": "SICKBAY.AD",
+      "sha256": "9ce03ecd5ed003b89e9aec70636e45ac3ec2913edf3c72d5094f5d824697b454",
+      "images": 20,
+      "groups": 1,
+      "fields": [
+        {
+          "name": "mccoy-s-quotes",
+          "label": "McCoy's Quotes",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "diagnostic-text",
+          "label": "Diagnostic Text",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "SICKBAY\r\n\r\nWatch Dr. McCoy's official Sickbay Monitor come to life. Compare notes with the doctor on his various patients as they rest under the monitor. Though it is accurate to Starfleet specifications, we don't recommend it for home use.  Note: The monitor's displays occasionally shift around to avoid screen burn-in. \r\n\r\nProgramming by Jack Eastman and Tom DiZoglio.\r\nArtwork by Tomoya Ikeda and Jarir Maani.\r\nResearch by William Chase.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-sounder",
+      "source": "SOUNDER.AD",
+      "sha256": "7f2276059c160b7c122c8afba9f46b700b71191b7535107656b81fc785fbf94b",
+      "images": 0,
+      "groups": 0,
+      "fields": [
+        {
+          "name": "sequence",
+          "label": "Sequence",
+          "type": "choice",
+          "default": "In Order",
+          "values": [
+            "In Order",
+            "Shuffle",
+            "Random"
+          ],
+          "editable": false
+        },
+        {
+          "name": "delay",
+          "label": "Delay",
+          "type": "choice",
+          "default": "Minimal",
+          "values": [
+            "Minimal",
+            "5 sec",
+            "10 sec",
+            "15 sec",
+            "20 sec",
+            "25 sec",
+            "30 sec",
+            "35 sec",
+            "40 sec",
+            "45 sec",
+            "50 sec",
+            "55 sec",
+            "1 min",
+            "2 min",
+            "3 min",
+            "4 min",
+            "5 min",
+            "10 min",
+            "0-15 sec",
+            "0-60 sec",
+            "0-120 sec",
+            "30 sec - 1 min",
+            "30 sec - 5 min",
+            "1-5 min",
+            "1-10 min",
+            "5-30 min",
+            "10-60 min"
+          ],
+          "editable": false
+        },
+        {
+          "name": "blank-screen",
+          "label": "Blank Screen",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sounds",
+          "label": "Sounds",
+          "type": "choice",
+          "values": [
+            "Jim clip",
+            "Star Trek library"
+          ],
+          "default": "Jim clip",
+          "editable": false
+        },
+        {
+          "name": "sound-directory",
+          "label": "WAV folder (optional)",
+          "type": "choice",
+          "values": [
+            ""
+          ],
+          "default": "",
+          "editable": true
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "SOUNDER (tm)\r\n\r\nNo graphics, just snazzy sound.\r\nPlays sound files from the directory of your choice.\r\n\r\n  To specify the sequence that sounds are played\r\nuse the \"sequence\" control.\r\n\r\n  To control the delay between sounds use the \"delay\" slide bar control.\r\n\r\n  To select the directory to play sound files from, use the \"sounds\" button. The default directory is the SOUNDS sub-directory of your After Dark directory.\r\n\r\nNote: Sound files must be in the WAVE sound format (with the WAV extension)."
+    },
+    {
+      "id": "star-trek-space",
+      "source": "SPACE.AD",
+      "sha256": "2b46e905f5876b410209ec03d2e51487deaeb2eaa6bfec9b462e45189daa2ea0",
+      "images": 36,
+      "groups": 3,
+      "fields": [
+        {
+          "name": "redraw-every",
+          "label": "Redraw Every",
+          "type": "choice",
+          "default": "10 min",
+          "values": [
+            "5 min",
+            "10 min",
+            "15 min",
+            "20 min",
+            "30 min",
+            "40 min",
+            "50 min",
+            "1 hr"
+          ],
+          "editable": false
+        },
+        {
+          "name": "ships",
+          "label": "# Ships",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        },
+        {
+          "name": "nebulae",
+          "label": "# Nebulae",
+          "type": "choice",
+          "default": "3",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "editable": false
+        }
+      ],
+      "description": "SPACE\r\n\r\nEnjoy the view from your own Starbase [location classified]. Watch Federation starships mingle with those from the Klingon and Romulan Empires, along with various vessels from across the galaxy.\r\n\r\nProgramming by Jon Hartshorne.\r\nArtwork by Dana Muise and Igor Gasowski.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-spock",
+      "source": "SPOCK.AD",
+      "sha256": "080ac3c72daeba2f9e85c38cdf2134e8b1e486688f2df3157ef8dc82cdce469f",
+      "images": 67,
+      "groups": 8,
+      "fields": [
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "no",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "SPOCK\r\n\r\nEveryone’s favorite Vulcan beams onto your desktop (or blank screen) and engages in classic Spock activities. Spock will take tricorder readings, play his Vulcan lyrette, mind-meld with the Horta, and burn phaser holes in your desktop.\r\n\r\nProgramming by Ben Resner.\r\nArtwork by Dana Muise.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-tholian-web",
+      "source": "THOLIAN.AD",
+      "sha256": "68ec713409db4250092cce22e08d9afb2f4d71fc36044f5c1f33a8df116fa0f2",
+      "images": 1,
+      "groups": 1,
+      "fields": [
+        {
+          "name": "ship-speed",
+          "label": "Ship Speed",
+          "type": "choice",
+          "default": "Medium",
+          "values": [
+            "Slow",
+            "Medium",
+            "Fast"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "THOLIAN WEB\r\n\r\nThe U.S.S. Enterprise(TM) is being entrapped by a Tholian energy field web in \"The Tholian Web.\" But the crew can't leave because Kirk is caught in an alternate space continuum, and they can only get him back during \"interphase,\" when the two layers of space overlap. Watch the drama unfold on your desktop, or in space with the \"Clear Screen First\" checkbox.\r\n\r\nProgramming by Greg Thatcher.\r\nArtwork by Dana Muise and Jarir Maani.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    },
+    {
+      "id": "star-trek-tribbles",
+      "source": "TRIBBLE.AD",
+      "sha256": "583983304a73078b40af638d74ead2fecaa762ad169c2da8574f0ee75639d6fe",
+      "images": 1,
+      "groups": 1,
+      "fields": [
+        {
+          "name": "reproduce",
+          "label": "Reproduce",
+          "type": "choice",
+          "default": "Average",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Average",
+            "Often",
+            "Rapidly",
+            "Explosive"
+          ],
+          "editable": false
+        },
+        {
+          "name": "klingon",
+          "label": "Klingon",
+          "type": "choice",
+          "default": "Seldom",
+          "values": [
+            "Never",
+            "Rarely",
+            "Seldom",
+            "Often",
+            "Very Often"
+          ],
+          "editable": false
+        },
+        {
+          "name": "clear-screen-first",
+          "label": "Clear Screen First",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        },
+        {
+          "name": "sound",
+          "label": "Sound effects",
+          "type": "boolean",
+          "default": "yes",
+          "values": [],
+          "editable": false
+        }
+      ],
+      "description": "TRIBBLES\r\n\r\nFrom \"The Trouble with Tribbles,\" watch the highly reproductive tribbles fall into the Klingon cruiser’s engine room (where Scotty beamed them at the end of the episode). A Klingon warrior will look in from a bulkhead door, and the tribbles go crazy. Making this module was \"no tribble at all.\" Use the \"Reproduce\" slider to control their fertility, and the \"Klingon\" slider, to set the frequency of the Klingon.\r\n\r\nProgramming by Rob Gale.\r\nArtwork by Dana Muise and Sarah Gahagan.\r\n® & © 1992 Paramount Pictures\r\nBerkeley Systems Authorized User."
+    }
+  ]
+}

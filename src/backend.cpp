@@ -1,4 +1,5 @@
 #include "backend.h"
+#include "playerinput.h"
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -34,6 +35,7 @@ Backend::Backend(const QString &root, const QString &configPath, QObject *parent
         const int names = collator.compare(a.value("name").toString(), b.value("name").toString());
         return names ? names < 0 : collator.compare(a.value("edition").toString(), b.value("edition").toString()) < 0;
     });
+    m_moduleSearch.setModules(m_catalog);
     m_saved = defaults();
     QFile settings(m_configPath);
     if (settings.exists()) {
@@ -53,7 +55,7 @@ Backend::Backend(const QString &root, const QString &configPath, QObject *parent
 
 QJsonObject Backend::defaults() const {
     return {{"schemaVersion", 1}, {"selected", "toasters"}, {"settings", QJsonObject()},
-            {"playback", QJsonObject{{"shuffle", false}, {"allMonitors", true}, {"realScreen", false}}},
+            {"playback", QJsonObject{{"shuffle", false}, {"allMonitors", true}, {"realScreen", false}, {"interactionKey", "CapsLock"}}},
             {"audio", QJsonObject{{"muted", true}, {"volume", 0.7}}}};
 }
 
@@ -73,9 +75,23 @@ QString Backend::edition() const { return module().value("edition").toString(); 
 bool Backend::shuffle() const { return m_draft.value("playback").toObject().value("shuffle").toBool(); }
 bool Backend::allMonitors() const { return m_draft.value("playback").toObject().value("allMonitors").toBool(true); }
 bool Backend::realScreen() const { return m_draft.value("playback").toObject().value("realScreen").toBool(false); }
+QString Backend::interactionKey() const { return m_draft.value("playback").toObject().value("interactionKey").toString("CapsLock"); }
+bool Backend::captureInteractionKey(int key) {
+    const auto name = PlayerInput::nameForKey(key);
+    if (name.isEmpty()) { m_error = tr("Choose a single key such as F10. Esc and modifier keys are reserved."); emit changed(); return false; }
+    auto playback = m_draft.value("playback").toObject(); playback["interactionKey"] = name;
+    m_draft["playback"] = playback; if (!m_loadFailed) m_error.clear(); emit changed(); return true;
+}
 bool Backend::muted() const { return m_draft.value("audio").toObject().value("muted").toBool(true); }
 double Backend::volume() const { return m_draft.value("audio").toObject().value("volume").toDouble(0.7); }
+QString Backend::soundDirectory() const {
+    if (selected() != "star-trek-sounder") return {};
+    auto directory = value("sound-directory");
+    if (directory.startsWith("~/")) directory = QDir::home().filePath(directory.mid(2));
+    return directory;
+}
 QString Backend::audioStatus() const {
+    if (!soundDirectory().isEmpty()) return QFileInfo(soundDirectory()).isDir() ? tr("Audio: WAV folder") : tr("Audio: folder not found");
     const auto mode = module().value("audio").toObject().value("playback").toString();
     if (mode == "music") return tr("Audio: music");
     if (mode == "effects") return tr("Audio: effects");
@@ -159,6 +175,8 @@ bool Backend::validate(const QJsonObject &config, QString &error) const {
     for (const auto *key : {"shuffle", "allMonitors"})
         if (!playback.value(key).isBool()) return fail(tr("Invalid playback settings."));
     if (playback.contains("realScreen") && !playback.value("realScreen").isBool()) return fail(tr("Invalid screen capture setting."));
+    if (playback.contains("interactionKey") && (!playback.value("interactionKey").isString()
+        || PlayerInput::keyForName(playback.value("interactionKey").toString()) == Qt::Key_unknown)) return fail(tr("Invalid interaction key."));
     const auto audio = config.value("audio").toObject();
     if (!audio.value("muted").isBool() || !audio.value("volume").isDouble()
         || audio.value("volume").toDouble() < 0 || audio.value("volume").toDouble() > 1)
@@ -202,9 +220,26 @@ QString Backend::hostScript() const {
     auto audio = m_draft.value("audio").toObject(); audio["enabled"] = m_audioOwner;
     QString desktop;
     if (m_desktopFrame) { QFile file(":/desktop.js"); if (file.open(QIODevice::ReadOnly)) desktop = QString::fromUtf8(file.readAll()); }
-    return desktop + '\n' + QString::fromUtf8(script.readAll()) + "\nAfterDarkAudio.configure("
+    QFile bridge(":/interaction.js"); QString interaction;
+    if (bridge.open(QIODevice::ReadOnly)) interaction = QString::fromUtf8(bridge.readAll())
+        + "\nAfterDarkInteraction.configure(" + QString::fromUtf8(QJsonDocument(QJsonObject{
+            {"enabled", m_interactionHost && interactiveSupported()}, {"kind", module().value("interaction")}, {"keyName", interactionKey()}}).toJson(QJsonDocument::Compact)) + ");\n";
+    auto audioManifest = module().value("audio").toObject();
+    if (!soundDirectory().isEmpty()) {
+        QJsonObject cues;
+        const auto files = QDir(soundDirectory()).entryInfoList(QDir::Files | QDir::NoSymLinks, QDir::Name);
+        int index = 0;
+        for (const auto &file : files) {
+            if (index >= 1000) break;
+            if (file.suffix().compare("wav",Qt::CaseInsensitive) || file.size() > 64*1024*1024) continue;
+            cues.insert("user-" + QString::number(index++), QJsonObject{
+                {"src", "afterdark://bundle/user-audio/" + QString::fromUtf8(QUrl::toPercentEncoding(file.fileName()))}, {"name",file.fileName()}});
+        }
+        audioManifest["cues"] = cues;
+    }
+    return desktop + '\n' + interaction + QString::fromUtf8(script.readAll()) + "\nAfterDarkAudio.configure("
         + QString::fromUtf8(QJsonDocument(audio).toJson(QJsonDocument::Compact)) + ");\nAfterDarkAudio.register("
-        + QString::fromUtf8(QJsonDocument(module().value("audio").toObject()).toJson(QJsonDocument::Compact)) + ");";
+        + QString::fromUtf8(QJsonDocument(audioManifest).toJson(QJsonDocument::Compact)) + ");";
 }
 void Backend::randomModule() {
     // CSS variants remain selectable, while shuffle uses the decoded original collection.

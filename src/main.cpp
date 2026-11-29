@@ -20,6 +20,7 @@
 #include <QSaveFile>
 #include <memory>
 #include <cmath>
+#include <functional>
 #include <QBuffer>
 #include <QImage>
 #include <QImageWriter>
@@ -29,6 +30,7 @@
 #include <QTimer>
 #include <QTextStream>
 #include "backend.h"
+#include "playerinput.h"
 #include "content.h"
 #include "theme.h"
 #include "translator.h"
@@ -51,13 +53,12 @@ public:
         for (auto peer : m_peers) QObject::disconnect(peer, nullptr, this, nullptr);
     }
     Dismissal(bool preview, QObject *parent) : QObject(parent) {
-        m_timer.start();
         if (!preview) {
             const auto name = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation)
-                + "/omarchy-after-dark-" + QString::number(qHash(qgetenv("WAYLAND_DISPLAY"))) + ".sock";
+                + "/omarchy-after-dark-" + QString::number(qHash(qgetenv("WAYLAND_DISPLAY"))) + "-v2.sock";
             m_peer.connectToServer(name);
             if (m_peer.waitForConnected(200)) {
-                connect(&m_peer, &QLocalSocket::readyRead, qApp, &QCoreApplication::quit);
+                connect(&m_peer, &QLocalSocket::readyRead, this, [this] { receive(&m_peer, false); });
                 connect(&m_peer, &QLocalSocket::disconnected, qApp, &QCoreApplication::quit);
             } else {
                 m_peer.abort(); QLocalServer::removeServer(name);
@@ -66,41 +67,43 @@ public:
                 connect(&m_server, &QLocalServer::newConnection, this, [this] {
                     while (m_server.hasPendingConnections()) {
                         auto peer = m_server.nextPendingConnection(); m_peers.append(peer);
-                        connect(peer, &QLocalSocket::readyRead, this, [this] { dismiss(); });
+                        connect(peer, &QLocalSocket::readyRead, this, [this, peer] { receive(peer, true); });
+                        peer->write(m_interactive ? "interactive:1\n" : "interactive:0\n");
                         connect(peer, &QLocalSocket::disconnected, this, [this] { dismiss(); });
                     }
                 });
             }
         }
-        qApp->installEventFilter(this);
+    }
+    std::function<void(bool)> onInteractive;
+    void setInteractive(bool active) {
+        m_interactive = active;
+        const QByteArray line = active ? "interactive:1\n" : "interactive:0\n";
+        if (m_peer.state() == QLocalSocket::ConnectedState) { m_peer.write(line); m_peer.flush(); }
+        for (auto peer : m_peers) { peer->write(line); peer->flush(); }
+    }
+    void receive(QLocalSocket *socket, bool server) {
+        while (socket->canReadLine()) {
+            const auto line = socket->readLine(64).trimmed();
+            if (line == "interactive:1" || line == "interactive:0") {
+                m_interactive = line == "interactive:1";
+                if (onInteractive) onInteractive(m_interactive);
+                if (server) for (auto peer : m_peers) { peer->write(line + '\n'); peer->flush(); }
+            } else { dismiss(); return; }
+        }
     }
     void dismiss() {
         if (m_dismissing) return;
         m_dismissing = true;
-        if (m_peer.state() == QLocalSocket::ConnectedState) { m_peer.write("dismiss"); m_peer.flush(); }
-        for (auto peer : m_peers) { peer->write("dismiss"); peer->flush(); }
+        if (m_peer.state() == QLocalSocket::ConnectedState) { m_peer.write("dismiss\n"); m_peer.flush(); }
+        for (auto peer : m_peers) { peer->write("dismiss\n"); peer->flush(); }
         QCoreApplication::quit();
-    }
-protected:
-    bool eventFilter(QObject *, QEvent *event) override {
-        if (m_timer.elapsed() < 600) return false;
-        if (event->type() == QEvent::MouseMove) {
-            const auto pos = static_cast<QMouseEvent *>(event)->globalPosition();
-            if (!m_havePosition) { m_position = pos; m_havePosition = true; }
-            else if ((pos - m_position).manhattanLength() > 8) { dismiss(); return true; }
-        } else if (event->type() == QEvent::KeyPress || event->type() == QEvent::MouseButtonPress
-                   || event->type() == QEvent::Wheel || event->type() == QEvent::TouchBegin) {
-            dismiss(); return true;
-        }
-        return false;
     }
 private:
     QLocalServer m_server;
     QLocalSocket m_peer;
     QList<QLocalSocket *> m_peers;
-    QElapsedTimer m_timer;
-    QPointF m_position;
-    bool m_havePosition = false, m_dismissing = false;
+    bool m_dismissing = false, m_interactive = false;
 };
 
 int main(int argc, char **argv) {
@@ -130,7 +133,7 @@ int main(int argc, char **argv) {
     if (graphical) QtWebEngineQuick::initialize();
     QGuiApplication app(argc, argv);
     app.setApplicationName("omarchy-after-dark");
-    app.setApplicationVersion("0.3.2");
+    app.setApplicationVersion("0.4.0");
     const bool run = command == "run" || renderLock, preview = args.contains("--preview");
     app.setDesktopFileName(run && !preview ? "org.omarchy.screensaver" : "omarchy-after-dark");
     QQuickStyle::setStyle("Material");
@@ -208,11 +211,15 @@ int main(int argc, char **argv) {
         else if (backend.shuffle() && !preview) backend.randomModule();
         backend.setAudioOwner(args.contains("--audio-owner"));
     }
+    backend.setInteractionHost(run && !renderLock);
+    PlayerInput input(backend.interactionKey(), backend.interactiveSupported(), run && !renderLock);
     auto profile = QQuickWebEngineProfile::defaultProfile();
     profile->setOffTheRecord(true);
     profile->setHttpCacheType(QQuickWebEngineProfile::MemoryHttpCache);
     profile->setPersistentCookiesPolicy(QQuickWebEngineProfile::NoPersistentCookies);
     Content content(root); OfflineOnly offline;
+    content.setAudioDirectory(backend.soundDirectory());
+    QObject::connect(&backend, &Backend::changed, &content, [&] { content.setAudioDirectory(backend.soundDirectory()); });
     if (run && !argument("--desktop-socket").isEmpty()) {
         QString error;
         const auto frame = Content::receiveDesktop(argument("--desktop-socket"), argument("--desktop-token"), error);
@@ -225,6 +232,7 @@ int main(int argc, char **argv) {
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
     engine.rootContext()->setContextProperty("backend", &backend);
+    engine.rootContext()->setContextProperty("playerInput", &input);
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("translator", &translator);
     const int requestedWidth = qBound(320, argument("--width").toInt(), 7680);
@@ -237,6 +245,13 @@ int main(int argc, char **argv) {
     if (run && !renderLock) {
         app.setOverrideCursor(Qt::BlankCursor);
         dismissal = std::make_unique<Dismissal>(preview, &app);
+        dismissal->onInteractive = [&input](bool active) { input.setActiveFromSession(active); };
+        QObject::connect(&input, &PlayerInput::activationRequested, &app, [&dismissal](bool active) { dismissal->setInteractive(active); });
+        QObject::connect(&input, &PlayerInput::dismissRequested, &app, [&dismissal] { dismissal->dismiss(); });
+        QObject::connect(&input, &PlayerInput::activeChanged, &app, [&input] {
+            if (input.active()) QGuiApplication::restoreOverrideCursor();
+            else QGuiApplication::setOverrideCursor(Qt::BlankCursor);
+        });
     }
     QTimer frameTimer; QFile frameOutput;
     std::unique_ptr<QSocketNotifier> frameRequests;

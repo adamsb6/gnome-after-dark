@@ -68,4 +68,11 @@ for (const module of Object.values(assets)) for (const cue of Object.values(modu
   assert.ok(existsSync(new URL('../all/' + cue.src, import.meta.url)), cue.src);
   assert.ok(cue.duration > 0); assert.match(cue.sha256, /^[a-f0-9]{64}$/);
 }
-console.log('ok — ownership, mute, overlap, buffer reuse, cancellation, local assets and music duration');
+AudioContext.prototype.decodeAudioData = async () => ({length: 20000000, numberOfChannels: 2});
+bus.register(manifest); bus.configure({enabled: true, muted: false, volume: 0});
+assert.equal(await bus.play('song'), true);
+assert.equal(bus.status().active, 1);
+assert.equal(bus.status().decoded, 0, 'A track larger than the cache budget must not remain cached');
+assert.equal(bus.status().cacheBytes, 0);
+bus.stopAll();
+console.log('ok — ownership, mute, overlap, bounded buffer cache, cancellation, local assets and music duration');

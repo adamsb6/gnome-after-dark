@@ -17,6 +17,13 @@ const savers = declaration('SAVERS', 'var list =');
 const options = declaration('OPTIONS', '/** What the user has picked');
 const audio = JSON.parse(readFileSync(resolve(root, 'desktop/audio-manifests.json'), 'utf8'));
 const playback = JSON.parse(readFileSync(resolve(root, 'desktop/audio-playback.json'), 'utf8'));
+const interactions = {
+  'marbles-tilt': 'direct', lunatic: 'toggle', rodger: 'toggle', mimehunt: 'toggle', rps: 'toggle', ybyh: 'toggle',
+  time: 'action', nirvana: 'action', franken: 'action', swirling: 'action', mandelbrot: 'action', confetti: 'action',
+  fishpro: 'action', psycho: 'action', cham: 'action', points: 'action', tunnel: 'action', shadow: 'action',
+  satori: 'action', strange: 'toggle'
+};
+const extras = existsSync(resolve(root, 'desktop/extra-modules.json')) ? JSON.parse(readFileSync(resolve(root, 'desktop/extra-modules.json'), 'utf8')).modules : [];
 const modules = savers.map(s => {
   const id = s.file.replace(/^all\//, '').replace(/\.html$/, '');
   if (!/^[a-z0-9-]+$/.test(id) || !existsSync(resolve(root, s.file))) throw Error(`Invalid page ${s.file}`);
@@ -46,9 +53,13 @@ const modules = savers.map(s => {
   const page = readFileSync(resolve(root, s.file), 'utf8');
   const usesDesktop = Array.from(page.matchAll(/<script[^>]*src="(modules\/[^"?]+)(?:\?[^"]*)?"/g))
     .some(m => /(?:AfterDark|AD)\.desktop\s*\(/.test(readFileSync(resolve(root, 'all', m[1]), 'utf8')));
-  return {id, name: s.name, file: s.file, edition: s.tag || 'CSS recreation', usesDesktop,
+  return {id, name: s.name, file: s.file, edition: s.tag || 'CSS recreation', usesDesktop, interaction: interactions[id] || '',
     kind: s.kind, fields, audio: {version: 1, moduleId: id, playback: playback.modules[id] || '', cues: sound?.cues || {}}};
 });
+for (const module of extras) {
+  if (!/^[a-z0-9-]+$/.test(module.id) || modules.some(m => m.id === module.id) || !existsSync(resolve(root, module.file))) throw Error(`Invalid extra module ${module.id}`);
+  modules.push({...module, audio: {version:1, moduleId:module.id, playback:playback.modules[module.id] || '', cues:audio.modules[module.id]?.cues || {}}});
+}
 const output = JSON.stringify({schemaVersion: 1, modules}, null, 2) + '\n';
 const target = resolve(root, 'desktop/catalog.json');
 if (process.argv.includes('--check')) {

@@ -5,5 +5,6 @@
     <file alias="SmoothList.qml">SmoothList.qml</file>
     <file alias="audio.js">../desktop/audio.js</file>
     <file alias="desktop.js">../desktop/desktop.js</file>
+    <file alias="interaction.js">../desktop/interaction.js</file>
     <file alias="i18n/da.json">i18n/da.json</file>
 </qresource></RCC>

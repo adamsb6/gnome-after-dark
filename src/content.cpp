@@ -29,6 +29,15 @@ QString Content::resolvePath(const QString &root, const QString &path) {
     return file;
 }
 
+QString Content::resolveAudioPath(const QString &directory, const QString &name) {
+    const auto base = QFileInfo(directory).canonicalFilePath();
+    const auto path = QFileInfo(QDir(directory).filePath(name)).canonicalFilePath();
+    if (base.isEmpty() || name.isEmpty() || name.contains('/') || name.contains('\\')
+        || !name.endsWith(".wav", Qt::CaseInsensitive) || !path.startsWith(base + '/')
+        || !QFileInfo(path).isFile() || QFileInfo(path).size() > 64*1024*1024) return {};
+    return path;
+}
+
 void Content::requestStarted(QWebEngineUrlRequestJob *job) {
     if (job->requestMethod() != "GET" || job->requestUrl().host() != "bundle") {
         job->fail(QWebEngineUrlRequestJob::RequestDenied); return;
@@ -36,6 +45,16 @@ void Content::requestStarted(QWebEngineUrlRequestJob *job) {
     if (job->requestUrl().path() == "/runtime/desktop.png" && !m_frame.isEmpty()) {
         auto frame = new QBuffer(job); frame->setData(m_frame); frame->open(QIODevice::ReadOnly);
         job->reply("image/png", frame); return;
+    }
+    if (job->requestUrl().path().startsWith("/user-audio/")) {
+        const auto name = job->requestUrl().path().mid(12);
+        const auto path = resolveAudioPath(m_audioDirectory, name);
+        if (path.isEmpty()) {
+            job->fail(QWebEngineUrlRequestJob::RequestDenied); return;
+        }
+        auto file = new QFile(path,job);
+        if (!file->open(QIODevice::ReadOnly)) { job->fail(QWebEngineUrlRequestJob::RequestFailed); return; }
+        job->reply("audio/wav",file); return;
     }
     const QString path = resolvePath(m_root, job->requestUrl().path());
     if (path.isEmpty()) { job->fail(QWebEngineUrlRequestJob::UrlNotFound); return; }

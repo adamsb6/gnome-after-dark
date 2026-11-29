@@ -5,10 +5,12 @@
 #include <QVariantList>
 #include <QTimer>
 #include <QStringList>
+#include "modulesearch.h"
 
 class Backend : public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantList modules READ modules CONSTANT)
+    Q_PROPERTY(ModuleSearch *moduleSearch READ moduleSearch CONSTANT)
     Q_PROPERTY(QVariantList fields READ fields NOTIFY changed)
     Q_PROPERTY(QString selected READ selected WRITE select NOTIFY changed)
     Q_PROPERTY(QString moduleName READ moduleName NOTIFY changed)
@@ -29,9 +31,12 @@ class Backend : public QObject {
     Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY changed)
     Q_PROPERTY(double volume READ volume WRITE setVolume NOTIFY changed)
     Q_PROPERTY(QString audioStatus READ audioStatus NOTIFY changed)
+    Q_PROPERTY(QString interactionKey READ interactionKey NOTIFY changed)
+    Q_PROPERTY(bool interactiveSupported READ interactiveSupported NOTIFY changed)
 public:
     Backend(const QString &root, const QString &configPath = {}, QObject *parent = nullptr, const QStringList &integrationCommand = {});
     QVariantList modules() const;
+    ModuleSearch *moduleSearch() { return &m_moduleSearch; }
     QVariantList fields() const;
     QString selected() const;
     QString moduleName() const;
@@ -53,6 +58,11 @@ public:
     bool muted() const;
     double volume() const;
     QString audioStatus() const;
+    QString interactionKey() const;
+    bool interactiveSupported() const { return !module().value("interaction").toString().isEmpty(); }
+    QString soundDirectory() const;
+    void setInteractionHost(bool value) { m_interactionHost = value; }
+    Q_INVOKABLE bool captureInteractionKey(int key);
     void setMuted(bool value);
     void setVolume(double value);
     bool usesDesktop() const { return module().value("usesDesktop").toBool(); }
@@ -82,6 +92,7 @@ signals:
     void previewStarting();
     void previewFinished();
 private:
+    ModuleSearch m_moduleSearch;
     QJsonObject module() const;
     QJsonObject defaults() const;
     void runIntegration(const QString &action, int seconds = -1);
@@ -89,6 +100,7 @@ private:
     QList<QJsonObject> m_catalog;
     QJsonObject m_saved, m_draft;
     bool m_audioOwner = false;
+    bool m_interactionHost = false;
     bool m_loadFailed = false;
     bool m_integrationBusy = false;
     QString m_notice;

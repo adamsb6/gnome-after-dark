@@ -37,5 +37,18 @@
   "Music": "Musik",
   "Song type": "Sangtype",
   "Sounds": "Lyde",
-  "minutes of inactivity · 0 disables the screensaver": "minutters inaktivitet · 0 slår pauseskærmen fra"
+  "minutes of inactivity · 0 disables the screensaver": "minutters inaktivitet · 0 slår pauseskærmen fra",
+  "Interactive key": "Interaktionstast",
+  "minutes · 0 disables": "minutter · 0 slår fra",
+  "Choose an interaction key": "Vælg en interaktionstast",
+  "Choose a key such as F10. Caps Lock can stay remapped to Control.": "Vælg en tast som F10. Caps Lock kan fortsat være omdefineret til Control.",
+  "Press a single key to enter interactive mode on supported screensavers. Press it again to return; Esc always exits.": "Tryk på en enkelt tast for at aktivere interaktion i understøttede pauseskærme. Tryk igen for at vende tilbage; Esc afslutter altid.",
+  "Choose a single key such as F10. Esc and modifier keys are reserved.": "Vælg en enkelt tast som F10. Esc og modifikationstaster er reserverede.",
+  "Press %1 to interact · Esc exits": "Tryk %1 for at interagere · Esc afslutter",
+  "Interactive mode · %1 returns to screensaver · Esc exits": "Interaktion · %1 vender tilbage til pauseskærmen · Esc afslutter",
+  "Audio: WAV folder": "Lyd: WAV-mappe",
+  "Audio: folder not found": "Lyd: mappe ikke fundet",
+  "WAV folder (optional)": "WAV-mappe (valgfri)",
+  "Star Trek library": "Star Trek-lydbibliotek",
+  "Idle activation locks immediately. Activity reveals the password prompt.": "Aktivering ved inaktivitet låser straks. Aktivitet viser adgangskodefeltet."
 }

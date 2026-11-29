@@ -6,6 +6,8 @@ node "$ROOT/tools/test-savers.js"
 node "$ROOT/tests/audio.mjs"
 node "$ROOT/tests/desktop.mjs"
 node "$ROOT/tests/screen.mjs"
+node "$ROOT/tests/interaction.mjs"
+node "$ROOT/tests/startrek.mjs"
 python3 -m unittest discover -s "$ROOT/tests" -p 'test_*.py'
 mkdir -p "$ROOT/build/tests"
 cd "$ROOT/build/tests"
