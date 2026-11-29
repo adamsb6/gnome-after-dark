@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-28",
+  "method": "Full original-program recordings, timestamped frame inspection, pixel registration of recovered sprite masks and original code/data recovery. Successful rendering alone does not certify fidelity.",
+  "referenceEnvironment": "Padawanmage71 2015 recordings show After Dark 4.03 hosting the Star Trek set on Windows.",
+  "assetEnvironment": "Supplied 1992 two-floppy Windows Star Trek release; original palette/resource variants retained.",
+  "sourceModuleSha256": {
+    "star-trek-brain-cells": "010ed3eab534fc10b05190e163fd4aad88acd5aa3c9bdfb3b288958e851501d8",
+    "star-trek-communications": "18519debd33ec0b32df6b27561391ab121ef83b2ef97f5b40df8d07b7dc29e85",
+    "star-trek-final-exam": "723dacbf2e579958073fcbf060381cd000d44f3b4a771fbee1b4f13615484c6d",
+    "star-trek-final-frontier": "0f73ec0fedfd072212593624be594071b6816a459dee6e2bd580f7aa292c7663",
+    "star-trek-horta": "f30e779b6eec06c14dbadfcb73e7d0dbc9b220ab6280de5fa6de54af111abbeb",
+    "star-trek-ion-storm": "88ec826a8d8026bd055b823accb5e01878af1dfbb439afd88f2f073c444a13e2",
+    "star-trek-mission": "12cdbcc9f6142095be64f4859a1c4d6eb969464e4540be49e2609c17b6622e04",
+    "star-trek-ship-panels": "570d7284142c5d147223e5f3934955af11d061c2259e6d74686620c9df7261b5",
+    "star-trek-planetary-atlas": "c7eb5372325821472521a21cf5ac9b7e08d22d9078a95ad4896b58cc9fab70b3",
+    "star-trek-scottys-files": "782536566d3a8e8a93342a12d413321c1a95d476c1c321769f86105524f9ae6b",
+    "star-trek-sickbay": "9ce03ecd5ed003b89e9aec70636e45ac3ec2913edf3c72d5094f5d824697b454",
+    "star-trek-sounder": "7f2276059c160b7c122c8afba9f46b700b71191b7535107656b81fc785fbf94b",
+    "star-trek-space": "2b46e905f5876b410209ec03d2e51487deaeb2eaa6bfec9b462e45189daa2ea0",
+    "star-trek-spock": "080ac3c72daeba2f9e85c38cdf2134e8b1e486688f2df3157ef8dc82cdce469f",
+    "star-trek-tholian-web": "68ec713409db4250092cce22e08d9afb2f4d71fc36044f5c1f33a8df116fa0f2",
+    "star-trek-tribbles": "583983304a73078b40af638d74ead2fecaa762ad169c2da8574f0ee75639d6fe"
+  },
+  "modules": [
+    {
+      "module": "brain-cells",
+      "video": "https://www.youtube.com/watch?v=gxMwpp-KtgU",
+      "timestamps_seconds": [
+        8,
+        10,
+        20,
+        45,
+        60,
+        120
+      ],
+      "observed": [
+        "Initially empty, first cell enters from an edge around 8–10s; more arrive progressively. Cells continue tumbling and moving after 24s.",
+        "Desktop backdrop is visible until settings change; clear-screen-first later produces black."
+      ],
+      "implementation_and_uncertainty": [
+        "Original-code-backed white palette-style flash and bottomward detachment during clearing; progressive arrivals. Exact normal attachment and path interpolation remain approximate.",
+        "Recovered 1992 palette is retained; the later recording has visibly different colors."
+      ],
+      "code_audit": {
+        "input": "BRAINCEL.AD original 1992 Windows NE executable",
+        "findings": [
+          "Clear Every starts a purge at segment 3:15c6-16b4; segment 4:4916 sets the global purge flag.",
+          "Segment 3:17b1-18ab produces a triangular 20-step ramp of original palette channels toward 65535 (white), with maximum weight 10/11 and 50ms steps. This repeats until all cells detach.",
+          "When the purge flag is set, segment 4:45da-464e chooses a near-bottom destination with horizontal jitter of about +/-10 pixels. Segment 4:1fc7 selects detach animation state 4; 4:1e66 completes that animation.",
+          "The supplied later AD4.03 video shows no clear full-screen palette flash around 60,120 or180 seconds. Signalstats sampled at5fps found no bright flash; footage changes settings at about119s. The code confirms the original1992 effect independently."
+        ],
+        "implementation": "Clear Every now animates a white palette-style flash while cells detach and travel toward the bottom. Cells remain visible during detachment, then disappear; new arrivals resume after the clear cycle. Straight paths approximate the original target-based movement, without adding gravity.",
+        "remaining_uncertainty": "Exact cell attachment/path interpolation and simultaneous-detachment scheduling are not yet ported. Existing normal travel/tumble behavior remains approximate."
+      }
+    },
+    {
+      "module": "communications",
+      "video": "https://www.youtube.com/watch?v=42TnMDVqmk8",
+      "timestamps_seconds": [
+        10,
+        20,
+        45,
+        90,
+        180,
+        240,
+        300
+      ],
+      "observed": [
+        "Subspace style shows Starfleet delta upper left, CODE: RED / URGENT red heading, orange bitmap message, tiny official footer at bottom.",
+        "Hortavetica messages drawn by visible Horta with redshirt nearby; beam messages are pale, freestanding without masthead. Message positions vary."
+      ],
+      "implementation_and_uncertainty": [
+        "Original extracted bitmap fonts and actors retained; masthead, footer, cursor placement, distinct effects reconstructed.",
+        "Style cycling, message delay and exact transmission animation are approximate."
+      ]
+    },
+    {
+      "module": "final-exam",
+      "video": "https://www.youtube.com/watch?v=59OD8mXe2Gg",
+      "timestamps_seconds": [
+        0,
+        10,
+        30,
+        60,
+        300,
+        600
+      ],
+      "observed": [
+        "Full gray hardware console, black teal-bordered inner display, one large black rotary control and four colored lamps at left, two columns of smaller lamps at right.",
+        "Question at top, four numbered answers spaced vertically, small Caps Lock prompt inside bottom of screen. No starfield or academy title."
+      ],
+      "implementation_and_uncertainty": [
+        "Console vector geometry replaces invented starfield/title; original quiz data and existing interactive/review logic retained.",
+        "Fine lamp highlights/console texture and precise reveal timing approximate. Uses recovered shared technical bitmap font. Text-only remains configurable."
+      ]
+    },
+    {
+      "module": "final-frontier",
+      "video": "https://www.youtube.com/watch?v=K7UlTm63HVI",
+      "timestamps_seconds": [
+        2,
+        20,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        240,
+        300
+      ],
+      "observed": [
+        "Static scattered starfield; Enterprise performs very slow horizontal flypasts, entering at about 20s and exiting about 65s.",
+        "Title appears toward bottom, drifts left between 90 and120s. No actor credits observed anywhere in recording."
+      ],
+      "implementation_and_uncertainty": [
+        "Slow flypasts and bottom title follow recording; original red partial and blue crescent textures, sizes and positions recovered from code. Spin Planets gates rotation only.",
+        "Scene selection/timing and compressed CIRC projection remain reconstructed; original random five-mode state machine is not yet ported."
+      ],
+      "code_audit": {
+        "input": "FRONTIER.AD, original 1992 Windows NE executable",
+        "findings": [
+          "Segment 11:00c6 loads AINF 2010 frame 0 (red, 512x50). PartialGlobe.PrepareWorld at 6:1149 derives radius 128 and a 256x50 output.",
+          "Segment 11:0555-057a: OffsetXRect argument order anchors the red cap at y=screenHeight-50, x=(random() % (screenWidth-128))/2.",
+          "Segment 5 mode 3 uses AINF 2010 frame 1 (blue, 512x128), with a 256x256 CrescentGlobe. Its y=200 offset is at 5:0320; the scene expires after 15000ms at 5:0579.",
+          "GetControlValue(1) gates SpinGlobe only: red at 11:088b-08e4 (+1 degree), blue at 5:06ee-071b (+1 or -1 degree according to the front-view flip). Both initializers call SpinGlobeTo(random()%360) and DrawGlobe regardless of the setting.",
+          "Main chooser at 9:147d selects five modes randomly while avoiding an immediate repeat. Browser scene sequencing and pacing remain approximate.",
+          "Original projection uses compressed CIRC resources 1000, 1001 and 1002. Analytic projection preserves the supplied texture pixels, but the original CIRC tables and pixel projection have not been ported."
+        ],
+        "implementation": "Restored red partial and blue crescent phases using original textures and source dimensions. Spin Planets gates rotation and responds live. Existing flypast/title timeline extended to 270 seconds; the original random state machine remains unported.",
+        "validation": "Both Node suites pass; production snapshots at 640x480 and 640x360 render the red cap and blue crescent successfully."
+      }
+    },
+    {
+      "module": "horta",
+      "video": "https://www.youtube.com/watch?v=buRo9bOsU-k",
+      "timestamps_seconds": [
+        2,
+        6,
+        10,
+        20,
+        30,
+        45,
+        90,
+        180,
+        300
+      ],
+      "observed": [
+        "Black background with isolated gray-green textured rock platforms. Horta dig horizontal/gently curving green tubes with dark round open ends.",
+        "Redshirts traverse platform/tube levels. Multiple persistent tube levels accumulate over time. Not a full brown cave with random diagonal holes."
+      ],
+      "implementation_and_uncertainty": [
+        "Reconstructed persistent horizontal tubes/platforms using original local textures and tube-mouth bitmap; actors move on levels; bounded trace storage.",
+        "Precise tunnel-generation, collisions, egg interactions and rock-mask mechanics remain approximations. Original 1992 art palette differs from later AD4.03 video."
+      ]
+    },
+    {
+      "module": "ion-storm",
+      "video": "https://www.youtube.com/watch?v=xFigDjgFm3k",
+      "timestamps_seconds": [
+        10,
+        20,
+        30,
+        45,
+        90,
+        120,
+        180
+      ],
+      "observed": [
+        "Fine colored chaotic trajectories accumulate into a cloud; no repeated sine-wave ellipsoid outline. Palette changes demonstrated through original control panel."
+      ],
+      "implementation_and_uncertainty": [
+        "Signed Q16 z=z²+c orbit iteration, starting z=c, escape threshold four, original row/column scan, bounded point FIFO and six color-speed increments ported from IONSTORM.AD segment3.",
+        "Palette anchor generation, frame pacing and user-facing label-to-slider quantization remain approximations."
+      ]
+    },
+    {
+      "module": "mission",
+      "video": "https://www.youtube.com/watch?v=6_Ip8HtYowA",
+      "timestamps_seconds": [
+        2,
+        6,
+        10,
+        20,
+        35,
+        45,
+        55,
+        70,
+        90,
+        120,
+        140,
+        160,
+        420,
+        1200
+      ],
+      "observed": [
+        "Camera cuts between seated Kirk against sparse gray/black bridge strips, gray beveled main viewscreen with blue inner outline and red console rails, and Scotty in Jefferies tube.",
+        "Nomad emerges at35s; Enterprise traverses viewscreen70–90s; Scotty repairs at120s; alien appears in viewscreen140s.",
+        "Kirk and Scotty are not simultaneously pasted around a generic bridge console."
+      ],
+      "implementation_and_uncertainty": [
+        "Separate camera scenes, original character component sprites and viewscreen visitors reconstructed.",
+        "Scene sequence and dialogue synchronization remain approximate; exact camera/cue state machine has not been recovered. Palette varies by edition."
+      ]
+    },
+    {
+      "module": "planetary-atlas",
+      "video": "https://www.youtube.com/watch?v=6Q0Q3NvUA9Y",
+      "timestamps_seconds": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        30,
+        60,
+        90,
+        120,
+        300,
+        600
+      ],
+      "observed": [
+        "A wide orange/teal/purple title band with heavy technical lettering sits at the top.",
+        "Planet and explanatory text occupy opposing halves; left/right orientation alternates across pages.",
+        "New planet is revealed over a green latitude/longitude sphere (1s,20s,600s).",
+        "Description is typed progressively (1s vs3s); small text uses the original technical font.",
+        "Planet sizes vary: PolluxIV90s/PyrisVII300s larger than Medusa3s; no invented framed dashboard."
+      ],
+      "implemented": [
+        "Added alternating title bands and opposite text/planet layout.",
+        "Added typed text and wireframe-to-texture sweep.",
+        "Uses original extracted renderSize rather than a fixed large sphere radius.",
+        "Recovered all69 original combined procedural maps with original PLNT runtime seeds, integer FFT, perturbation, downsampling and two-stage color combinations.",
+        "Original globe row/equator lookup tables drive direct palette-index projection with linear source rows; removed invented Lambert shading. Remaining four records use the three original opaque image maps."
+      ],
+      "inferred": [
+        "Exact title-band colour selection, layout margins and sweep timings reconstructed from representative frames."
+      ],
+      "unknowns": [
+        "Original page randomization, exact reveal/rotation timing, the source bottom-row/border behavior and inconsistent static Earth frame bounds remain unverified."
+      ]
+    },
+    {
+      "module": "scottys-files",
+      "video": "https://www.youtube.com/watch?v=pyul9mBysFY",
+      "timestamps_seconds": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        20,
+        30,
+        40,
+        45,
+        50,
+        60,
+        70,
+        75,
+        80,
+        90,
+        100,
+        105,
+        110,
+        120,
+        130,
+        135,
+        140,
+        150,
+        160,
+        165,
+        170,
+        180,
+        190,
+        195,
+        200,
+        210,
+        220,
+        225,
+        230,
+        240,
+        250,
+        255,
+        260,
+        270,
+        280,
+        290,
+        300,
+        600
+      ],
+      "observed": [
+        "Plain black background; heavy amber heading, white technical drawings, dark magenta labels and leader lines.",
+        "First page: MainBridge cross section looking to port.",
+        "Constitution page shows top view upperleft, particulars upperright, side lowerleft, front lowerright (20–45s).",
+        "Tricorder60s; Klingon forward/aft75s; EarReceiver105s; MedicalScanner135s; Communicator150s; MainBridge deckplan165s; UniversalTranslator195s; VulcanLyrette210s; MainBridge forward225s; Klingon top255s; Transporter270s; HandPhaser280s.",
+        "Each view contains multiple precisely offset bitmap pieces. Group-wide centered overlays combine unrelated views and are incorrect.",
+        "Lyrette visible view is2875/2876/2877; thin2878..2880 are different views. Klingon top is2946/2947/2948;2949..2951 are a different view. Communicator visible side/front uses2860..2862 and2869..2871."
+      ],
+      "implemented": [
+        "Removed invented global header and generic right text column.",
+        "Uses original bitmap fonts, white sprites and magenta callouts.",
+        "Rebuilt fourteen reference page families with separate component placements.",
+        "Pixel matched original sprites to exact video frames; includes per-piece scale/centre, avoiding floating interiors.",
+        "HandPhaser front/side drawn as an explicitly attributed vector trace of280s frame, since source disks have no2910..2924 bitmap payload. No downloaded video images bundled.",
+        "Measured source heading positions and22px original technical bold font; active page diagram scale follows640x360 stage baseline."
+      ],
+      "inferred": [
+        "Small callout coordinates/leader destinations and text draw timing reconstructed by observation, not original code.",
+        "Page dwell/randomization reconstructed; page sequence follows observed first cycle.",
+        "Phaser outlines are a vector reconstruction, not recovered original drawing instructions."
+      ],
+      "unknowns": [
+        "Not every original alternate view is reproduced: additional Klingon/lyrette/communicator/translators assets exist outside the watched page cycle.",
+        "Exact dynamic drawing/erase compositing and original typography space advance remain partially inferred."
+      ]
+    },
+    {
+      "module": "ship-panels",
+      "video": "https://www.youtube.com/watch?v=oOGGvGjYxKw",
+      "timestamps_seconds": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        160,
+        300,
+        600
+      ],
+      "observed": [
+        "Standalone modestly sized hardware instruments on black, changing screen position at redraw. No shared blue/orange title frame.",
+        "Red intercom at0s; circular rotating moire scanner20s; three-window food dispenser40s; two blue LCD chronometer60s; planet/monitor assembly80s; copper circuit panel100s; horizontal segmented coolant gauges120s."
+      ],
+      "implementation_and_uncertainty": [
+        "All eight instrument dispatches and native dimensions recovered from code; M-5 and Food use the correct original bitmaps.",
+        "Shuttle layout remains unverified; fine gauge behavior and procedural instrument drawing remain reconstructed."
+      ],
+      "code_audit": {
+        "input": "PANELS.AD, segment 10:0be5-0f16",
+        "dispatch": "Display control 0 selects Random; fixed value minus 1 dispatches Chronometer to segment 2, Coolant to 4, Engineering to 6, Food to 7, Intercom to 8, M-5 to 13, Shuttle to 11 and Spock to 12.",
+        "literal_dimensions": {
+          "Chronometer": [
+            470,
+            180
+          ],
+          "Coolant Temp.": [
+            300,
+            300
+          ],
+          "Eng. Panel": [
+            470,
+            310
+          ],
+          "Food Disp.": [
+            485,
+            200
+          ],
+          "Intercom": [
+            350,
+            260
+          ],
+          "M-5 Computer": [
+            490,
+            185
+          ],
+          "Shuttle Panel": [
+            300,
+            300
+          ],
+          "Spock's Screen": [
+            455,
+            290
+          ]
+        },
+        "mapping": "The wide sphere/monitor assembly is M-5 Computer (490x185), not Shuttle. Engineering is the copper board (470x310). All instrument dimensions now match the literal placement constants.",
+        "artwork": "PANELS 13:2024 loads group 3600 frame 0 for the M-5 sphere; 7:0945 loads group 3600 frame 1 for Food dispenser props. These now use their corresponding original bitmaps 3600 and 3601.",
+        "remaining_uncertainty": "Shuttle is 300x300 but not visible in sampled recording scenes. Its current copper-style reconstruction needs further original code/runtime evidence. Fine geometry and full animation state machines remain approximate."
+      }
+    },
+    {
+      "module": "sickbay",
+      "video": "https://www.youtube.com/watch?v=8vcfTZ9c49s",
+      "timestamps_seconds": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        20,
+        30,
+        60,
+        90,
+        120,
+        300,
+        600
+      ],
+      "observed": [
+        "Six calibrated vertical red/yellow/green scales fill the lower two thirds.",
+        "Two red respiration/pulse lamps and recorder buttons sit in the centre gap.",
+        "At top, DIAGNOSIS/SYMPTOMS/CURE/NOTE lines type in over several seconds.",
+        "ElasianTearEffect at1–20s, AlkaloidPoisoning30s, VeganChoriomeningitis60s, VulcanPonFarr90s, SakuroDisease120s, CelebiumRadiation300s, RadiationPoisoning600s.",
+        "No invented blue/orange frame, four ECG traces or human-normal status footer."
+      ],
+      "implemented": [
+        "Uses original scale artwork1011..1016, labels1000..1019, pointer1005 and pulse/respiration lamps.",
+        "Uses extracted diagnosticCases exact text rather than fabricated medical text.",
+        "Removed fake panel and ECGs."
+      ],
+      "inferred": [
+        "Gauge pointer motion and blink timing are approximated animation, not medically meaningful measurement.",
+        "Thirty-second case progression is reconstructed."
+      ],
+      "unknowns": [
+        "Original SKSD selectors/gauges/patterns are decoded but their units and case-to-profile mapping remain unverified; they are intentionally not mislabeled as real units."
+      ]
+    },
+    {
+      "module": "sounder",
+      "video": "https://www.youtube.com/watch?v=EpecPW6UHo4",
+      "timestamps_seconds": [
+        0,
+        10,
+        30,
+        90
+      ],
+      "observed": [
+        "All inspected frames are completely black; this is an audio-only module with optional screen blanking."
+      ],
+      "implemented": [
+        "Kept existing audio-only renderer and clip/delay/custom-folder sequencing. No invented visual dashboard."
+      ],
+      "inferred": [],
+      "unknowns": [
+        "Visual frames cannot establish precise source clip ordering or timing. Existing audio sequencing regression checks cover full clip completion and delay."
+      ]
+    },
+    {
+      "module": "space",
+      "video": "https://www.youtube.com/watch?v=jp50ztVWO18",
+      "timestamps_seconds": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        20,
+        30,
+        60,
+        90,
+        120,
+        300,
+        500
+      ],
+      "observed": [
+        "Dense stationary backdrop contains tiny stars and larger cross-shaped stars. Identical nebula positions persist across1–300s.",
+        "Nebulae are dark magenta at1–300s and blue at500s after backdrop redraw.",
+        "Ships, station, Nomad buoy, shuttle, comet, Tholian craft and rotating coloured cube move across the scene in both directions.",
+        "Small Enterprise views rotate; large shared ships retain their original bitmap appearance."
+      ],
+      "implemented": [
+        "Stationary background uses recovered star sprites40..45 and assembled nebula fragments50..59.",
+        "Includes all shared ship families instead of a seven-item subset and moves them in both horizontal directions.",
+        "Rotates cube through original3008..3010 views.",
+        "Caches composited sky; expensive colouring/540 star placements happen only on setup/redraw/stage change."
+      ],
+      "inferred": [
+        "Nebula fragment assembly and tinting are approximate; original procedural cloud algorithm not recovered.",
+        "Ship selection, paths, velocity and orientation scheduling inferred."
+      ],
+      "unknowns": [
+        "Exact original ship-per-setting semantics and perspective turn animation are not fully reconstructed."
+      ]
+    },
+    {
+      "module": "spock",
+      "video": "https://www.youtube.com/watch?v=YeDCfweGVgA",
+      "timestamps_seconds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        90,
+        120,
+        300,
+        600
+      ],
+      "observed": [
+        "Spock beams in with stipple at2s, stands at4s.",
+        "Lyrette drops6s; playing8–18s; discarded20s; looks around24s; walks offleft26–28s; blank30–34s.",
+        "Walks in36–38s, scans incoming Horta40–52s, bends down/mindmelds54–58s.",
+        "Nomad visible90s.",
+        "Large dark irregular coloured patches accumulate in later frames120/300/600s.",
+        "Reference uniform is teal; extracted default bitmap palette appears more saturated blue."
+      ],
+      "implemented": [
+        "Assembles standing head/shirt/arms/legs; uses standing legs3280 rather than walking/bending whole-body sprites.",
+        "Adds walking and distinct lyrette/Horta/Nomad/flower/phaser encounters; no invented tricorder-prop substitution for lyrette.",
+        "Stippled beam effect replaces laser cage.",
+        "Keeps irregular dark coloured patches, not five tiny black ellipses.",
+        "Correct idle arms3247/3248 point down;3245/3246 are raised hands and are not used as idle arms."
+      ],
+      "inferred": [
+        "Sprite joins are visually reconstructed; exact original relative joins need further code or pixel matching.",
+        "Encounter scheduling and later flower/phaser order/timing reconstructed, not bytecode recovery.",
+        "Existing sound cue scheduling retained as a plausible sequence."
+      ],
+      "unknowns": [
+        "Full original gag state machine and palette remapping remain unverified.",
+        "No pixel-perfect claim for arm motion, walking gait, Horta animation or voice-to-gag association."
+      ]
+    },
+    {
+      "module": "tholian-web",
+      "video": "https://www.youtube.com/watch?v=KbOfHoGfLFQ",
+      "timestamps_seconds": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        20,
+        30,
+        60,
+        90,
+        120,
+        300,
+        500,
+        540,
+        560,
+        570,
+        580
+      ],
+      "observed": [
+        "Perspective Enterprise1811 floats near upper middle, not side-profile1810.",
+        "Two Tholian2405 craft approach, then separate, spinning a pink horizontal thread between them (3–10s).",
+        "Parallel horizontal threads extend across the entire screen (20–90s).",
+        "Later angled passes add crosshatching (120/300/500s).",
+        "Dense web at540/560s clears between560s and570s; new weave starts580s."
+      ],
+      "implemented": [
+        "Actual Tholian ship artwork2405 replaces tiny star4000 as the ship.",
+        "Uses screen-spanning pink horizontal-to-diagonal passes, with thread endpoints following craft.",
+        "Long multi-minute build/reset replaces invented elliptical chords and50s reset."
+      ],
+      "inferred": [
+        "Speed mapping, exact pass paths, line spacing, Enterprise drift and570s reset approximated."
+      ],
+      "unknowns": [
+        "Exact original velocity/path generator and erase timing are still unknown."
+      ]
+    },
+    {
+      "module": "tribbles",
+      "video": "https://www.youtube.com/watch?v=5HTwWCrVgrs",
+      "timestamps_seconds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        295
+      ],
+      "observed": [
+        "Full-size tribbles fall in vertical groups and accumulate in uneven overlapping piles.",
+        "Grey, red, orange and small white source sprites all appear.",
+        "Population repeatedly clears/restarts in the recording; fast per-second changes mean exact emulation timing cannot be inferred safely.",
+        "No Klingon visit was visible in inspected sparse frames, so location/duration cannot be verified here."
+      ],
+      "implemented": [
+        "Full-size spawning removes invented growth zoom.",
+        "Local collision piles replace a population-based horizontal staircase floor.",
+        "Original Klingon1210 includes its own blue viewscreen; removed the invented tall grey frame."
+      ],
+      "inferred": [
+        "Reproduction intervals, collision physics and Klingon visits retain reconstructed policy."
+      ],
+      "unknowns": [
+        "Full clearing/scaring state machine and original speed dependence are unverified.",
+        "Klingon placement/duration remain unconfirmed by this recording."
+      ]
+    }
+  ]
+}

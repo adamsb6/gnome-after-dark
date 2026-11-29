@@ -133,7 +133,7 @@ int main(int argc, char **argv) {
     if (graphical) QtWebEngineQuick::initialize();
     QGuiApplication app(argc, argv);
     app.setApplicationName("omarchy-after-dark");
-    app.setApplicationVersion("0.4.0");
+    app.setApplicationVersion("0.4.1");
     const bool run = command == "run" || renderLock, preview = args.contains("--preview");
     app.setDesktopFileName(run && !preview ? "org.omarchy.screensaver" : "omarchy-after-dark");
     QQuickStyle::setStyle("Material");

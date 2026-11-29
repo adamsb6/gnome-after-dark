@@ -558,3 +558,17 @@ comment at the top of the script. Two things to know:
   the last capture set. Pass all of them when it matters.
 - Some modules run unthrottled under Wine (Toast2), so a capture shows the look
   and not the speed.
+
+## Omarchy fork: Star Trek reference work
+
+The Star Trek additions use `adstartrek.py` for resource/record/font extraction,
+and `adstartrek_texture.py` for bounded recovery of the original Atlas texture
+math (Unicorn 2.1.4 is an extraction-time dependency). These 1992 modules do not
+contain the later CompoundSequence/OF film scores. Do not infer their staging
+from a sprite inventory alone.
+
+`trek_snapshot.py` renders a production scene with a fixed random seed, clock and
+30 fps simulation step, using Chromium headlessly. It is for visual comparison;
+a successful snapshot does not certify original behavior. Recordings, timestamps,
+source-version distinctions and remaining gaps are documented in
+[Star Trek references](../docs/star-trek-references.md).

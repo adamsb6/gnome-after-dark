@@ -3,36 +3,40 @@
 Version 0.4 adds all **16 modules** from the user's two 1992 Windows Star Trek
 Edition floppies. Search for **Star Trek** in the native panel or tray picker.
 They participate in the normal preview, idle, shuffle, lock and privacy controls.
-The original Windows programs are never executed. Artwork, bitmap fonts, text,
-questions, planet records, palettes and sounds are recovered resources; animation
-and scene layout are new JavaScript reconstructions.
+Playback does not load Windows programs. Artwork, bitmap fonts, text, questions,
+planet records, palettes and sounds are recovered resources. Version 0.4.1 checks
+the staging against [recordings of all sixteen originals](star-trek-references.md)
+and recovers additional drawing behavior from the original code. Browser animation
+and scene layout remain JavaScript translations.
 
 | Module | Recovered material and current behavior |
 | --- | --- |
-| Brain Cells | Original creature animation; cells fly and stick, with population and periodic clearing controls. |
-| Communications | Original preset messages and six bitmap font atlases; Subspace, Klingon, Horta and beam effects, plus editable custom text. |
-| Final Exam | 224 original questions with four answers each, timed review and answer reveal, plus interactive scoring. |
-| Final Frontier | Original Enterprise and title artwork; reconstructed flybys, third-season blue credits and optional planet. |
-| Horta | Original Horta, redshirts and eggs; reconstructed tunnels, movement and fertility. |
-| Ion Storm | Original color palettes; reconstructed trails, speed, dot size and interactive palette changes. |
-| The Mission | Original Kirk, Scotty, vessels and alien/gag images; reconstructed bridge and viewscreen sequence. |
-| Ship Panels | All eight display selections and original display fragments; reconstructed gauges, clock and panel layouts. |
-| Planetary Atlas | 73 original planet records, 69 supplied descriptions and original texture parameters/palettes. Planet shading and texture generation are reconstructed. |
-| Scotty's Files | Original monochrome schematic layers and technical text; reconstructed composite pages with a drawing reveal. |
-| Sickbay | Original diagnostic labels and quotes; reconstructed vital traces and gentle display movement. |
+| Brain Cells | Progressive edge arrivals and continuous motion using original creatures; population and clearing controls. |
+| Communications | Original messages and six bitmap fonts; distinct transmission mastheads, footer, Horta/redshirt drawing and beam effects. |
+| Final Exam | Original 224 questions and interactive scoring inside the recorded gray console, replacing the invented starfield/title. |
+| Final Frontier | Original Enterprise, bottom title and planet artwork; slow straight flybys. |
+| Horta | Original actors and textures on persistent horizontal green tubes/platforms, replacing the invented brown cavern. |
+| Ion Storm | Original signed fixed-point complex-orbit math, scan order, bounded point history and color-speed steps; palette generation remains approximate. |
+| The Mission | Separate Kirk, main viewscreen and Jefferies-tube camera scenes using original components. |
+| Ship Panels | Standalone instruments on black, matching the recording's clock, coolant gauges, intercom, scanner and other displays. |
+| Planetary Atlas | All 73 records, 69 original descriptions, original procedural texture maps and three original photographic maps; alternating title bands and typed text. |
+| Scotty's Files | White original schematics with amber headings, magenta annotations and separate views; original technical bitmap fonts. |
+| Sickbay | Six original vertical scales, pulse/respiration lamps and 22 recovered diagnostic records, replacing the invented ECG panel. |
 | Sounder | Original JIM.WAV, the shared Star Trek sound library, or WAV files from a user-selected local folder; order, shuffle, random and delay controls. |
-| Space | Original ships, stars and nebulae; reconstructed motion, ship/nebula counts and redraw interval. |
-| Spock | Original head/body/prop artwork, lyrette and Horta; reconstructed beaming, readings, music, mind-meld and phaser-hole sequence. |
-| Tholian Web | Original Enterprise/Tholian ship artwork; reconstructed growing web. |
-| Tribbles | Original Tribbles and Klingon; reconstructed falling, reproduction and startled bouncing. |
+| Space | Stationary original star sprites and composed colored nebulae; original ships cross the sky. |
+| Spock | Composed head, torso, arms and legs, walking and original props; lyrette, scanning, Horta and phaser encounters. |
+| Tholian Web | Two Tholian ships weave full-width pink parallel threads, followed by diagonal passes around the original perspective Enterprise. |
+| Tribbles | Original full-size tribbles fall into collision piles; the original Klingon window startles them. |
 
-These are playable translations, not binary emulation or verified frame-for-frame
-replicas. Scene composition, procedural planet textures, action selection and
-audio cue timing differ from the Windows originals. Ship Panels uses reconstructed
-instrument faces. Scotty's Files reuses the original schematic fragments but does
-not reproduce the original drawing instruction stream. The Mission implements a
-shorter sequence than the original's full collection of gags. Those limits are
-kept explicit rather than presenting extracted assets as proof of exact behavior.
+These translations are reference-checked, not verified frame-for-frame replicas.
+Fine composition, physics, camera/gag selection and audio cue timing still contain
+reconstructions. Ship Panels' Shuttle layout remains unverified. Scotty's Files
+does not reproduce the original drawing instruction stream. The supplied binaries
+contain no bitmaps for its 2910 hand-phaser group, so that page uses a documented
+vector trace of the original recording. The Mission and Spock do not yet reproduce
+every original sequence. Atlas uses the original projection tables, with a remaining
+source border/last-row ambiguity. See the
+[per-module evidence and remaining gaps](star-trek-references.md).
 
 ## Interaction and audio
 
@@ -60,6 +64,7 @@ Paramount/Berkeley Systems notices separately from the code license; see NOTICE.
 ## Reproduce the import
 
 Extraction needs Python/Pillow, bsdtar, ffmpeg and libmspack development files.
+Original Atlas texture recovery additionally needs Unicorn 2.1.4 at import time.
 MIDI conversion additionally uses TiMidity++ and FluidR3 GM. These are development
 dependencies; the installed screensaver needs none of them.
 
@@ -68,6 +73,7 @@ cc tools/kwaj-expand.c -lmspack -o /tmp/kwaj-expand
 python tools/admedia.py /path/to/disk1.img /path/to/disk2.img \
   --kwaj /tmp/kwaj-expand -o /tmp/star-trek-expanded
 python tools/adstartrek.py /tmp/star-trek-expanded
+python tools/adstartrek_texture.py /tmp/star-trek-expanded
 python tools/admedia.py --twisted /path/to/TTW320CD.ISO -o /tmp/twisted-expanded
 python tools/adadditionalaudio.py --startrek /tmp/star-trek-expanded \
   --twisted /tmp/twisted-expanded --soundfont /path/to/FluidR3_GM.sf2
@@ -80,6 +86,16 @@ selects the General MIDI arrangement, and refuses unsafe paths/conflicts.
 Original images/installers are read-only and are not committed. Resource hashes,
 descriptions and extracted controls are recorded in star-trek-inventory.json;
 additional-audio-inventory.json records the Twisted/Star Trek audio sources.
+
+`adstartrek_texture.py` hash-checks the supplied 1992 binaries before running the
+original spectrum, integer FFT, normalization, perturbation and final color-map
+combination routines in private 16-bit emulated memory. It also recovers the original
+integer sine table, PRNG and globe projection tables.
+Unresolved calls and interrupts fail, and every stage has instruction/time limits.
+No Windows API or host function is exposed. The generated JSON maps are packaged;
+the installed application requires neither Unicorn nor the original binaries.
+The font exporter removes the two registration rows beneath the original glyphs,
+retaining their exact offsets and ascent/descent metrics.
 
 Checks include all 16 render paths through two-minute cycles, PNG dimensions,
 original control defaults, animation math, valid requested audio cue IDs, all 224

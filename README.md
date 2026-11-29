@@ -8,8 +8,10 @@ playback and an Omarchy shell widget. Forked from
 based on [Bryan Braun's CSS recreations](https://github.com/bryanbraun/after-dark-css).
 
 Includes 99 upstream decoded/reconstructed modules, 16 Star Trek Edition translations
-and 12 CSS variants, with 349 module controls. See [Star Trek coverage and fidelity
-notes](docs/star-trek.md). Per-module choices persist across sessions.
+and 12 CSS variants, with 349 module controls. The Star Trek ports have been checked
+against recordings of all sixteen original modules; see the [reference audit and
+remaining fidelity gaps](docs/star-trek-references.md) and [coverage notes](docs/star-trek.md).
+Per-module choices persist across sessions.
 The settings window provides search, a live preview, fullscreen preview, defaults,
 Apply/Revert, shuffle on each start, and all-monitor or focused-monitor playback.
 

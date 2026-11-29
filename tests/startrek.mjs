@@ -12,8 +12,8 @@ function context() {
   return new Proxy({
     measureText: text => ({width: String(text).length * 8}),
     createRadialGradient: () => ({addColorStop() {}}),
-    createImageData: (w, h) => ({data: new Uint8ClampedArray(w * h * 4)}),
-    getImageData: (_x, _y, w, h) => ({data: new Uint8ClampedArray(w * h * 4)}),
+    createImageData: (w, h) => ({width: w, height: h, data: new Uint8ClampedArray(w * h * 4)}),
+    getImageData: (_x, _y, w, h) => ({width: w, height: h, data: new Uint8ClampedArray(w * h * 4)}),
     drawImage: (image, ...args) => {
       assert.ok(image, 'A missing sprite reached the canvas');
       for (const arg of args) assert.ok(Number.isFinite(arg));
@@ -123,6 +123,37 @@ for (const module of catalog) {
 }
 assert.equal(uniqueClips.size, 72); assert.equal(requested.size, 11);
 for (const module of catalog) assert.equal(requested.has(module.id), !!manifests[module.id]);
+
+// Original Ion Storm's segment 3:106a starts z at c, stops at squared
+// magnitude four and truncates Q16 operands before multiplying. These traces
+// distinguish it from z=0 Mandelbrot iteration or an unrelated attractor.
+const ion = fixtures.get('ion-storm').sim;
+assert.deepEqual(Array.from(ion.ionOrbit(0, 0, 3)), [0, 0, 0, 0, 0, 0]);
+assert.deepEqual(Array.from(ion.ionOrbit(-65536, 0, 3)), [0, 0, -65536, 0, 0, 0]);
+assert.deepEqual(Array.from(ion.ionOrbit(65536, 0, 8)), [131072, 0]);
+assert.deepEqual(Array.from(ion.ionOrbit(131072, 0, 8)), []);
+assert.deepEqual(Array.from(ion.ionOrbit(32768, 0, 2)), [49152, 0, 69632, 0]);
+assert.ok(ion.ionState.indices.some(index => index > 0), 'Orbit points must reach the indexed display');
+
+// Original globe source rows advance by one. Integer lookup coordinates must
+// survive projection without a normalize/multiply round trip losing a row.
+const atlas = fixtures.get('planetary-atlas').sim;
+const createElement = document.createElement;
+try {
+  for (const size of [108, 168, 180]) {
+    let rendered;
+    const ctx = context(); ctx.putImageData = image => { rendered = image; };
+    document.createElement = () => ({width: 0, height: 0, getContext: () => ctx});
+    const indices = Array.from({length: size * size * 2}, (_, i) => 2 + Math.floor(i / (size * 2)) % 12);
+    atlas.makePlanet({renderSize: size, texture: [0, 0, 0, 0, 0, 0, 5002],
+      textureMap: {combined: {w: size * 2, h: size, indices}}});
+    for (let row = 1; row < size - 1; row++) {
+      const expected = atlas.data.palettes['5002'][1 + row % 12];
+      const at = (row * size + size / 2) * 4;
+      assert.deepEqual(Array.from(rendered.data.slice(at, at + 4)), [...expected, 255], `Original row ${row} of ${size} was resampled`);
+    }
+  }
+} finally { document.createElement = createElement; }
 
 // Single-choice/None controls must survive their string-to-number conversion.
 for (const [slug, overrides, check] of [

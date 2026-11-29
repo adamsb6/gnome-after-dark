@@ -72,6 +72,130 @@ def bitmap_data(resources):
     return result
 
 
+def sickbay_data(resources, classes):
+    """Decode the two original Sickbay record formats without assigning units.
+
+    SKDI contains four Pascal strings. SKSD contains selectors, six rows of
+    five 16-bit values, a mode byte, a Pascal tag and six rows of five bytes.
+    Profile/disease associations and the physical meaning of the values require
+    code or runtime evidence; the resource IDs are deliberately kept separate.
+    """
+    cases, profiles = {}, {}
+    def pascal(data, pos):
+        if pos >= len(data) or pos + 1 + data[pos] > len(data):
+            raise ValueError('Truncated Sickbay Pascal string')
+        end = pos + 1 + data[pos]
+        return data[pos + 1:end].decode('cp1252'), end
+    for resource in resources:
+        kind, data, rid = classes.get(resource.type), resource.data, str(resource.id)
+        if kind == 'SKDI':
+            record, pos = {}, 0
+            for field in ('name', 'symptoms', 'treatment', 'notes'):
+                record[field], pos = pascal(data, pos)
+            if any(data[pos:]): raise ValueError('Unexpected trailing SKDI data')
+            cases[rid] = record
+        elif kind == 'SKSD':
+            if len(data) < 72: raise ValueError('Truncated Sickbay profile')
+            tag, pos = pascal(data, 71)
+            if len(data) < pos + 30: raise ValueError('Truncated Sickbay pattern')
+            values = struct.unpack_from('<30H', data, 10)
+            profiles[rid] = dict(selectors=list(data[:10]),
+                gauges=[list(values[i:i + 5]) for i in range(0, 30, 5)],
+                mode=data[70], tag=tag,
+                pattern=[list(data[pos + i:pos + i + 5]) for i in range(0, 30, 5)])
+            if any(data[pos + 30:]): raise ValueError('Unexpected trailing SKSD data')
+    return dict(diagnosticCases=cases, medicalProfiles=profiles)
+
+
+def animation_groups(resources, classes, bitmaps):
+    """Keep the AINF header and each original RECT, including empty frames.
+
+    Header word six is a flags field, not a palette resource ID. RECTs are
+    literal source bounds (left, top, right, bottom); they are not character
+    attachment offsets, and need not equal the decoded bitmap's padded size.
+    """
+    groups = {}
+    for resource in resources:
+        if classes.get(resource.type) != 'AINF': continue
+        data = resource.data
+        if len(data) < 14: raise ValueError('Truncated AINF header')
+        version, x, y, w, h, count, flags = struct.unpack_from('<7H', data)
+        if count >= 500 or 14 + count * 8 > len(data): raise ValueError('Invalid AINF frame count')
+        rects = {str(resource.id + i): list(struct.unpack_from('<4h', data, 14 + i * 8)) for i in range(count)}
+        groups[str(resource.id)] = dict(version=version, origin=[x, y], w=w, h=h,
+            flags=flags, frameCount=count, frameRects=rects,
+            frames=[str(resource.id + i) for i in range(count) if str(resource.id + i) in bitmaps])
+    return groups
+
+
+def export_fonts(resources, images, out, manifest, ids):
+    """Decode original STFT glyph positions and their monochrome atlas."""
+    manifest['fonts'] = {}
+    for resource in resources:
+        if resource.type != 32515 or resource.id not in images or resource.id not in ids: continue
+        image = images[resource.id][0][1]
+        ascent, descent = struct.unpack_from('<2H', resource.data)
+        if ascent + descent != image.height - 2: raise ValueError('Unexpected bitmap font registration footer')
+        offsets = list(struct.unpack_from('<94H', resource.data, 8))
+        if offsets != sorted(offsets) or offsets[-1] >= image.width: raise ValueError('Invalid bitmap font offsets')
+        key = 'font' + str(resource.id)
+        # The last two source rows are registration marks at every glyph
+        # start, not visible glyph strokes. STFT supplies ascent + descent.
+        glyphs = image.crop((0, 0, image.width, ascent + descent))
+        rgba = Image.new('RGBA', glyphs.size, 'white')
+        rgba.putalpha(glyphs.convert('L').point(lambda value: 255-value))
+        rgba.save(out / (key + '.png'))
+        manifest['bitmaps'][key] = dict(file=key+'.png', w=rgba.width, h=rgba.height, monochrome=False)
+        # The original atlas has no space glyph. The renderer's space advance
+        # is still an explicit approximation until the font code is traced.
+        manifest['fonts'][str(resource.id)] = dict(bitmap=key, offsets=offsets, first=33,
+            ascent=ascent, descent=descent, sourceHeight=image.height, registrationRows=2,
+            space=max(3,round(rgba.height*.35)))
+
+
+def planet_metadata(resources, classes):
+    """PLNT is five words, copied into the module object at offset 0x1f0.
+
+    PLANETS segment 3 uses +0x1f4 as both dimensions of the globe's RECT,
+    +0x1f8 to choose procedural/image paths, and +0x1f2 to load either TXTR
+    or XImage group 2000. It replaces the TXTR seed with the first word.
+    """
+    result = {}
+    for resource in resources:
+        if classes.get(resource.type) != 'PLNT': continue
+        if len(resource.data) < 10: raise ValueError('Truncated PLNT record')
+        record, texture, size, reserved, procedural = struct.unpack_from('<5H', resource.data)
+        result[resource.id] = dict(recordId=record, textureId=texture,
+            renderSize=size, procedural=bool(procedural), textureSeed=record,
+            staticBitmap=None if procedural else str(2000 + texture))
+    return result
+
+
+def export_metadata(source):
+    """Refresh decoded record metadata without touching artwork or UI defaults."""
+    _, font_resources = extract(source / 'ST_RESDB.DLL')
+    font_images = bitmap_data(font_resources)
+    for original, (slug, _) in MODULES.items():
+        _, resources = extract(source / (original + '.AD'))
+        classes = resource_classes(resources)
+        path = ROOT / 'all/art/startrek' / slug / 'index.json'
+        manifest = json.loads(path.read_text())
+        manifest['groups'] = animation_groups(resources, classes, manifest['bitmaps'])
+        export_fonts(font_resources, font_images, path.parent, manifest,
+            range(100, 106) if original == 'COMMS' else range(100, 103))
+        if original == 'SICKBAY': manifest.update(sickbay_data(resources, classes))
+        if original == 'PLANETS':
+            records = planet_metadata(resources, classes)
+            for planet in manifest['planets']: planet.update(records[planet['id']])
+            # Geographic maps are opaque rectangles, not keyed sprites.
+            _, shared_resources = extract(source / 'ST_SVGA.DLL')
+            maps = bitmap_data(shared_resources)
+            for rid in (2000, 2001, 2002):
+                max(maps[rid], key=lambda item: item[2])[1].convert('RGBA').save(path.parent / (str(rid) + '.png'))
+        path.write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print('16 Star Trek manifests refreshed with AINF bounds and Sickbay records')
+
+
 def export(source):
     destination = ROOT / 'all/art/startrek'; destination.mkdir(parents=True, exist_ok=True)
     _, shared_resources = extract(source / 'ST_SVGA.DLL')
@@ -90,7 +214,9 @@ def export(source):
             rgba = image.convert('RGBA')
             own_masks = [item[1] for item in variants if item[2] == 1 and item[1].size == image.size] if depth > 1 else []
             mask = own_masks[0] if own_masks else masks.get(rid, [(None, None, None)])[0][1] if rid in shared and rid not in local else None
-            if mask and mask.size == rgba.size:
+            if original == 'PLANETS' and rid in (2000, 2001, 2002):
+                pass  # Opaque geographic map, not a keyed sprite.
+            elif mask and mask.size == rgba.size:
                 rgba.putalpha(mask.convert('L').point(lambda value: 255 - value))
             elif depth > 1:
                 # Classic artwork has a flat transparent palette index around its border.
@@ -104,31 +230,17 @@ def export(source):
         for resource in resources:
             kind, data, rid = classes.get(resource.type), resource.data, str(resource.id)
             if resource.type == 2000: manifest['texts'][rid] = data.split(b'\0')[0].decode('cp1252', 'replace')
-            elif kind == 'AINF' and len(data) >= 14:
-                version, _, _, w, h, count, palette = struct.unpack_from('<7H', data)
-                if count < 500:
-                    manifest['groups'][rid] = {'w': w, 'h': h, 'palette': palette,
-                        'frames': [str(resource.id + i) for i in range(count) if str(resource.id + i) in manifest['bitmaps']]}
             elif kind == 'STRINGLIST':
                 count = struct.unpack_from('<H', data)[0]
                 if 0 < count < 1000: manifest['strings'][rid] = [item.decode('cp1252', 'replace') for item in data[2:].split(b'\0')[:count]]
             elif kind == 'PAL' and len(data) >= 4:
                 count = struct.unpack_from('<H',data,2)[0]
                 if 0 < count <= 256 and 4+count*4 <= len(data): manifest['palettes'][rid] = [list(data[4+i*4:7+i*4]) for i in range(count)]
-        if original == 'COMMS':
-            manifest['fonts'] = {}
-            for resource in font_resources:
-                if resource.type != 32515 or resource.id not in font_images: continue
-                image = font_images[resource.id][0][1]
-                offsets = list(struct.unpack_from('<94H', resource.data, 8))
-                if offsets != sorted(offsets) or offsets[-1] >= image.width: raise ValueError('Invalid bitmap font offsets')
-                key = 'font' + str(resource.id)
-                rgba = Image.new('RGBA', image.size, 'white')
-                rgba.putalpha(image.convert('L').point(lambda value: 255-value))
-                rgba.save(out / (key + '.png'))
-                manifest['bitmaps'][key] = dict(file=key+'.png', w=image.width, h=image.height, monochrome=False)
-                manifest['fonts'][str(resource.id)] = dict(bitmap=key, offsets=offsets, first=33, space=max(3,round(image.height*.35)))
+        manifest['groups'] = animation_groups(resources, classes, manifest['bitmaps'])
+        export_fonts(font_resources, font_images, out, manifest,
+            range(100, 106) if original == 'COMMS' else range(100, 103))
         if original == 'PLANETS':
+            records = planet_metadata(resources, classes)
             texts = {r.id: r.data.split(b'\0')[0].decode('cp1252', 'replace') for r in resources if classes.get(r.type) == 'TEXT'}
             textures = {r.id: list(struct.unpack_from('<' + 'H' * 20, r.data)) for r in resources if classes.get(r.type) == 'TXTR'}
             for resource in resources:
@@ -136,7 +248,9 @@ def export(source):
                 palette, text, angle = struct.unpack_from('<3H', resource.data)
                 attributes = manifest['strings'].get(str(resource.id), [])
                 manifest['planets'].append({'id': resource.id, 'name': attributes[0] if attributes else '', 'attributes': attributes,
-                    'description': texts.get(text, ''), 'angle': angle, 'palette': palette, 'texture': textures.get(resource.id, [])})
+                    'description': texts.get(text, ''), 'angle': angle, 'palette': palette, 'texture': textures.get(resource.id, []),
+                    **records[resource.id]})
+        if original == 'SICKBAY': manifest.update(sickbay_data(resources, classes))
         (out / 'index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')) + '\n')
         fields = controls(resources)
         def choice(name, label, values, default, editable=False): fields.append(dict(name=name,label=label,type='choice',values=values,default=default,editable=editable))
@@ -163,4 +277,6 @@ def export(source):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('source',type=Path)
-    export(parser.parse_args().source)
+    parser.add_argument('--metadata-only', action='store_true', help='Refresh decoded record metadata without artwork, pages or catalog changes')
+    args = parser.parse_args()
+    (export_metadata if args.metadata_only else export)(args.source)
