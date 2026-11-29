@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Qt and test dependencies
-        run: pacman -Syu --noconfirm --needed qt6-base qt6-declarative qt6-webengine qt6-wayland nodejs python
+        run: pacman -Syu --noconfirm --needed qt6-base qt6-declarative qt6-webengine qt6-wayland nodejs python python-pillow
       - name: Build
         run: ./bin/build
       - name: Test settings, assets, integration and animations

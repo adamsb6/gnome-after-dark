@@ -30,8 +30,8 @@ jobs:
           # Only the bits the browser needs — not tools/ or local AD40 leftovers.
           cp -a index.html build.js build.json .nojekyll _site/ 2>/dev/null || true
           cp -a all img fonts _site/
-          # Drop anything accidentally huge
-          find _site -type f -size +5M -print -delete || true
+          # The original Atlas maps are legitimate JSON assets larger than 5MiB.
+          # Preserve them; bin/test checks their dimensions and content hashes.
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
         with:
