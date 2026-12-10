@@ -129,16 +129,18 @@ def lock_callback():
     assert not app.players
     results.append({'lockSignalDismissal': True})
     settings = dict(app.store.data, muted=False, volume=0.)
-    app.launch(settings, 'toasters')
+    app.launch(settings, 'star-trek-final-frontier')
     later(4, audio_check)
 
 
 def audio_check():
     assert app.players
-    evaluate(app.players[0].web, 'AfterDarkAudio.status()', audio_result)
+    evaluate(app.players[0].web, '({status:AfterDarkAudio.status(), cues:AfterDarkAudio.catalog().map(c=>c.id), narration:AfterDarkAudio.isPlaying(1005)})', audio_result)
 
 
-def audio_result(result):
+def audio_result(playback):
+    assert playback['cues'] == ['1005'] and playback['narration'], playback
+    result = playback['status']
     assert result['enabled'] and not result['muted'] and result['decoded'] > 0 and result['cacheBytes'] > 0 and result['active'] > 0 and not result['error'], result
     results.append({'audioDecode': result})
     app.players[0].web.evaluate_javascript("window.blocked=null;fetch('https://example.invalid/blocked').then(()=>window.blocked=false).catch(()=>window.blocked=true)", -1, None, None, None, None)
