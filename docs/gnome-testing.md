@@ -25,26 +25,34 @@ The current [Mutter 51.2 IdleMonitor interface](https://github.com/GNOME/mutter/
 
 CI separately checks Ubuntu 24.04's GTK/WebKit stack with Xvfb and explicit test D-Bus services. Run `tests/gnome/idle_smoke.py` on GNOME for actual desktop integration testing; it intentionally refuses to assert activation when another application is inhibiting idle.
 
-## Show on lock: pending live validation
+## Show on lock
 
-The new default-on option and migration preserve saved selections/options and
-explicit false values. Unit tests cover the Shell extension's lock-only startup,
-non-interactive frame actors, native lock-state preservation, single display wake,
-multiple monitors, disabling the option, late callbacks and renderer failures.
-A staged installation includes the extension and absolute renderer/config paths.
+Tested locally in a private GNOME Shell 50.4 instance, with two virtual monitors
+(1280×720 and 1024×768), separate settings/data directories and its own session
+bus. The selected animation was visibly rendered behind the real lock clock and
+native password prompt. Screenshots were inspected. The real session's logind
+LockedHint was not modified by this isolated test.
 
-Live renderer and lock integration are **not yet verified**. The current task
-sandbox refuses the private D-Bus socket (`Operation not permitted`), prevents
-updating the user's installed application/extension and restricts network access.
-The prior runtime evidence above applies to the idle player, not this extension.
+- The default-on migration preserves saved preferences and explicit false values.
+- The private Mutter/WebKit renderer produces changing PNG frames and stops on
+  SIGTERM. It never presents a window on the live user's display.
+- Actual Shell tests cover two-monitor locked playback, an accessible password
+  prompt while remaining locked, switching the option off, primary-monitor-only
+  mode, renderer failure fallback and actor/process/file cleanup after the native
+  unlock transition. The test simulates completed authentication only in its
+  disposable Shell; it does not enter or validate a real password.
+- Unit tests additionally cover late callbacks and a single display wake, avoiding
+  repeated wake-ups that would defeat GNOME's power policy.
+- Staged installation/uninstallation includes the extension and absolute config/
+  renderer paths, and retains saved preferences.
 
-Next validation steps with desktop access:
+Run `python3 tests/gnome/lock_renderer_smoke.py` for the private renderer and
+`python3 tests/gnome/lock_shell_smoke.py` for the isolated Shell tests. The latter
+requires a password-enabled local account and the full Shell runtime; its temporary
+Eval-enabled driver is never installed in the user's actual session.
 
-1. Run `python3 tests/gnome/lock_renderer_smoke.py` (isolated compositor, no live lock).
-2. Install with `./bin/install`; ensure the extension is loaded (first installation
-   may need logout/login).
-3. Verify manual and automatic locks show the selected animation; test unlock,
-   wrong-password rejection, switching users, suspend/resume, display blanking,
-   monitor changes and turning **Show on lock** off. Confirm disable/crash fallback.
-4. Repeat on supported Shell versions before treating the metadata compatibility
-   list as runtime-tested.
+The extension uses `St.ImageContent` with the appropriate Cogl context on recent
+Shell versions. The live tests caught both the removed `Clutter.Image` API and a
+St.Widget background obscuring its image content. Metadata lists versions 45–51
+as compatibility targets; runtime testing is on 50.4. Suspend/resume, real password
+verification and physical monitor hotplug have not been tested for the extension.

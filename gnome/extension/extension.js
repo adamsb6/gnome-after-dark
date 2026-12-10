@@ -1,4 +1,3 @@
-import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
@@ -74,10 +73,10 @@ export default class AfterDarkLock extends Extension {
             const primary = Main.layoutManager.primaryMonitor;
             if (!primary || !monitors.length)
                 return;
-            this._directory = GLib.mkdtemp(`${GLib.get_user_runtime_dir()}/after-dark-XXXXXX`);
+            this._directory = GLib.dir_make_tmp('gnome-after-dark-XXXXXX');
             GLib.file_set_contents(`${this._directory}/lease`, 'alive');
             this._actors = monitors.map(monitor => {
-                const actor = new St.Widget({reactive: false, style: 'background-color: black;',
+                const actor = new St.Widget({reactive: false, style: 'background-color: transparent;',
                     x: monitor.x, y: monitor.y, width: monitor.width, height: monitor.height,
                     visible: false});
                 actor.connect('destroy', () => {
@@ -128,8 +127,11 @@ export default class AfterDarkLock extends Extension {
                 const pixbuf = loader.get_pixbuf();
                 if (pixbuf.width > 1280 || pixbuf.height > 1280)
                     throw new Error('Invalid frame dimensions');
-                const image = new Clutter.Image();
-                image.set_data(pixbuf.get_pixels(), pixbuf.has_alpha
+                const image = new St.ImageContent({preferred_width: pixbuf.width,
+                    preferred_height: pixbuf.height});
+                const context = image.set_bytes.length === 6
+                    ? [global.stage.context.get_backend().get_cogl_context()] : [];
+                image.set_bytes(...context, pixbuf.read_pixel_bytes(), pixbuf.has_alpha
                     ? Cogl.PixelFormat.RGBA_8888 : Cogl.PixelFormat.RGB_888,
                 pixbuf.width, pixbuf.height, pixbuf.rowstride);
                 for (const actor of this._actors) {

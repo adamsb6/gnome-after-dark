@@ -18,7 +18,7 @@ const primary = {x: 0, y: 0, width: 1920, height: 1080};
 const Main = {screenShield: shield, sessionMode: {isGreeter: false},
     layoutManager: {...signals, primaryMonitor: primary, monitors: [primary, {...primary, x: 1920}]}};
 const GLib = {get_monotonic_time: () => now, get_user_runtime_dir: () => '/tmp',
-    mkdtemp: () => '/tmp/after-dark-test', file_set_contents() {}, source_remove() {}, timeout_add: () => 1,
+    dir_make_tmp: () => '/tmp/after-dark-test', file_set_contents() {}, source_remove() {}, timeout_add: () => 1,
     file_get_contents: () => [true, new TextEncoder().encode(JSON.stringify({renderer: '/app/renderer.py', config: '/config'}))]};
 const Gio = {SubprocessFlags: {}, IOErrorEnum: {NOT_FOUND: 1},
     File: {new_for_path: path => ({query_exists: () => true, delete() {},
@@ -35,10 +35,10 @@ const Gio = {SubprocessFlags: {}, IOErrorEnum: {NOT_FOUND: 1},
     }}};
 const sandbox = {console, TextDecoder, Main, GLib, Gio,
     Extension: class {constructor() {this.path = '/extension';}},
-    St: {Widget: class {constructor(options) {Object.assign(this, options);} connect() {} destroy() {this.dead = true;}
+    St: {ImageContent: class {set_bytes() {}}, Widget: class {constructor(options) {Object.assign(this, options);} connect() {} destroy() {this.dead = true;}
         set_content(content) {this.content = content;} show() {this.visible = true;}}},
     GdkPixbuf: {PixbufLoader: {new_with_type: () => ({write() {}, close() {},
-        get_pixbuf: () => ({width: 960, height: 540, rowstride: 3840, has_alpha: true, get_pixels: () => []})})}},
+        get_pixbuf: () => ({width: 960, height: 540, rowstride: 3840, has_alpha: true, read_pixel_bytes: () => []})})}},
     Clutter: {Image: class {set_data() {}}}, Cogl: {PixelFormat: {}}};
 vm.runInNewContext(source, sandbox);
 const extension = new sandbox.AfterDarkLock();
