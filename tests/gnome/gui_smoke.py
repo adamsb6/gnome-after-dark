@@ -139,7 +139,7 @@ def audio_check():
 
 
 def audio_result(result):
-    assert result['enabled'] and not result['muted'] and result['decoded'] > 0 and not result['error'], result
+    assert result['enabled'] and not result['muted'] and result['decoded'] > 0 and result['cacheBytes'] > 0 and result['active'] > 0 and not result['error'], result
     results.append({'audioDecode': result})
     app.players[0].web.evaluate_javascript("window.blocked=null;fetch('https://example.invalid/blocked').then(()=>window.blocked=false).catch(()=>window.blocked=true)", -1, None, None, None, None)
     later(1, offline_check)

@@ -8,12 +8,20 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install GNOME runtime and test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 nodejs xvfb openbox dbus-x11 desktop-file-utils
+          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 nodejs xvfb openbox dbus-x11 desktop-file-utils pulseaudio
+      - name: Prepare disposable GUI test environment
+        run: |
+          # Ubuntu's runner policy otherwise prevents WebKit's bubblewrap sandbox.
+          # Keep WebKit sandboxing enabled; permit its user namespace in this CI VM.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=after_dark_test
       - name: Validate catalog, settings, content policy and animations
         run: ./bin/build && ./bin/test
       - name: Test installer and desktop entry
@@ -24,6 +32,7 @@ jobs:
           ./bin/install --prefix "$RUNNER_TEMP/after-dark" --config-home "$RUNNER_TEMP/config" --uninstall
       - name: Test native settings and fullscreen behavior
         env:
+          GTK_A11Y: none
           GDK_BACKEND: x11
           GSK_RENDERER: cairo
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -32,6 +41,7 @@ jobs:
         run: xvfb-run -a dbus-run-session -- sh -c 'openbox >/tmp/openbox.log 2>&1 & ./bin/test-gui'
       - name: Render every module in WebKit
         env:
+          GTK_A11Y: none
           GDK_BACKEND: x11
           GSK_RENDERER: cairo
           LIBGL_ALWAYS_SOFTWARE: '1'

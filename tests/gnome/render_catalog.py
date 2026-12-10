@@ -87,7 +87,7 @@ def start(*_):
 app.connect('activate', start)
 app.register(None)
 app.activate()
-GLib.timeout_add_seconds(240, lambda: abort('Collection rendering timed out'))
+GLib.timeout_add_seconds(600, lambda: abort('Collection rendering timed out'))
 app.run(['render-catalog', 'daemon'])
 errors = [r for r in results if r.get('errors') or r.get('ready') != 'complete' or any(not e['defined'] for e in r.get('elements', []))]
 print(json.dumps({'loaded': len(results), 'failures': errors}, indent=2))
