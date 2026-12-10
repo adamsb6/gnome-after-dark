@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+mkdir -p "$ROOT/build/gui-tests"
+cd "$ROOT/build/gui-tests"
+qmake6 "$ROOT/tests/gui_tests.pro"
+make -j"${BUILD_JOBS:-4}"
+QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME=generic QT_QUICK_BACKEND=software \
+  QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu AFTER_DARK_TEST_ROOT="$ROOT" ./gui_tests
+python3 "$ROOT/tests/player_smoke.py"
+python3 "$ROOT/tests/locked_renderer_smoke.py"

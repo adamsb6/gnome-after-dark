@@ -1,8 +1,6 @@
 #!/bin/sh
 set -eu
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+python3 -m py_compile "$ROOT/gnome/core.py" "$ROOT/gnome/app.py"
 node "$ROOT/desktop/catalog.mjs" --check
-mkdir -p "$ROOT/build"
-cd "$ROOT/build"
-qmake6 "$ROOT/omarchy-after-dark.pro"
-make -j"${BUILD_JOBS:-4}"
+printf '%s\n' 'GNOME After Dark is ready; no native compilation is needed.'

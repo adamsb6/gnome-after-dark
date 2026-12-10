@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+node "$ROOT/desktop/catalog.mjs" --check
+node "$ROOT/tools/test-savers.js"
+node "$ROOT/tests/audio.mjs"
+node "$ROOT/tests/desktop.mjs"
+node "$ROOT/tests/screen.mjs"
+node "$ROOT/tests/interaction.mjs"
+node "$ROOT/tests/startrek.mjs"
+node "$ROOT/tests/startrek-first-reference.mjs"
+node "$ROOT/tests/startrek-last-reference.mjs"
+python3 -m unittest discover -s "$ROOT/tests" -p 'test_*.py'
+mkdir -p "$ROOT/build/tests"
+cd "$ROOT/build/tests"
+qmake6 "$ROOT/tests/backend_tests.pro"
+make -j"${BUILD_JOBS:-4}"
+QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME=generic AFTER_DARK_TEST_ROOT="$ROOT" ./backend_tests

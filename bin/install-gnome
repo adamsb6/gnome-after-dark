@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Install or remove the GNOME application without root or distro-specific builds."""
+import argparse
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+APP_ID = 'io.github.adamsb6.GnomeAfterDark'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prefix', type=Path, default=Path.home() / '.local')
+    parser.add_argument('--config-home', type=Path, default=Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config')))
+    parser.add_argument('--autostart', action='store_true', help='Start the service at GNOME login')
+    parser.add_argument('--enable', action='store_true', help='Enable idle playback and autostart')
+    parser.add_argument('--uninstall', action='store_true', help='Remove application, retaining saved settings')
+    args = parser.parse_args()
+    prefix, config = args.prefix.expanduser().resolve(), args.config_home.expanduser().resolve()
+    destination = prefix / 'share/gnome-after-dark'
+    launcher = prefix / 'bin/gnome-after-dark'
+    entry = prefix / f'share/applications/{APP_ID}.desktop'
+    autostart = config / f'autostart/{APP_ID}.desktop'
+    icon = prefix / f'share/icons/hicolor/256x256/apps/{APP_ID}.png'
+    if args.uninstall:
+        for path in (launcher, entry, autostart, icon):
+            path.unlink(missing_ok=True)
+        if destination.exists():
+            shutil.rmtree(destination)
+        print('Removed GNOME After Dark. Saved settings were retained. Use gnome-after-dark quit before uninstalling to stop a running service.')
+        return
+    # Verify bindings before changing the installation.
+    subprocess.run([sys.executable, '-c', "import gi; gi.require_version('Gtk','4.0'); gi.require_version('Adw','1'); gi.require_version('WebKit','6.0')"], check=True)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.gnome-after-dark-', dir=destination.parent) as directory:
+        stage = Path(directory) / 'app'
+        stage.mkdir()
+        for folder in ('all', 'img', 'fonts', 'gnome'):
+            shutil.copytree(ROOT / folder, stage / folder, ignore=shutil.ignore_patterns('__pycache__'))
+        (stage / 'desktop').mkdir()
+        for name in ('catalog.json', 'audio.js'):
+            shutil.copy2(ROOT / 'desktop' / name, stage / 'desktop' / name)
+        for name in ('LICENSE', 'NOTICE', 'README.md'):
+            shutil.copy2(ROOT / name, stage / name)
+        # Replacing only this app's installation is safe; user settings are elsewhere.
+        old = Path(directory) / 'previous'
+        if destination.exists():
+            destination.rename(old)
+        try:
+            stage.rename(destination)
+        except OSError:
+            if old.exists():
+                old.rename(destination)
+            raise
+    for path in (launcher, entry, icon):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    launcher.write_text('#!/bin/sh\nexec /usr/bin/env python3 ' + shlex.quote(str(destination / 'gnome/app.py')) + ' "$@"\n')
+    launcher.chmod(0o755)
+    # GLib handles desktop-file string escaping separately from Exec argument quoting.
+    from gi.repository import GLib
+    def desktop(path, command, login=False):
+        quoted = '"' + str(launcher).replace('\\', '\\\\').replace('"', '\\"').replace('`', '\\`').replace('$', '\\$').replace('%', '%%') + '"'
+        keyfile = GLib.KeyFile()
+        values = {'Type': 'Application', 'Name': 'After Dark', 'Comment': 'Classic screensavers for GNOME',
+                  'Exec': quoted + ' ' + command, 'Icon': APP_ID, 'Terminal': 'false',
+                  'Categories': 'Settings;DesktopSettings;', 'StartupNotify': 'true'}
+        if login:
+            values.update({'OnlyShowIn': 'GNOME;', 'X-GNOME-Autostart-enabled': 'true', 'NoDisplay': 'true'})
+        for key, value in values.items():
+            keyfile.set_string('Desktop Entry', key, value)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(keyfile.to_data()[0])
+    desktop(entry, 'open')
+    shutil.copy2(ROOT / 'img/favicon.png', icon)
+    if args.autostart or args.enable:
+        desktop(autostart, 'daemon', True)
+    if args.enable:
+        sys.path.insert(0, str(ROOT / 'gnome'))
+        from core import Settings
+        settings = Settings(config / 'gnome-after-dark/settings.json')
+        data = dict(settings.data, enabled=True)
+        settings.save(data)
+    print(f'Installed {launcher}')
+    print(f'Open: {shlex.quote(str(launcher))} open')
+    if args.autostart or args.enable:
+        print(f'Start now: {shlex.quote(str(launcher))} daemon')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

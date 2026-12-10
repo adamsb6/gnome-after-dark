@@ -1,36 +1,44 @@
-name: desktop
+name: GNOME application
 on:
   push:
   pull_request:
 permissions:
   contents: read
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
-    container: archlinux:base-devel
+  test:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install Qt and test dependencies
-        run: pacman -Syu --noconfirm --needed qt6-base qt6-declarative qt6-webengine qt6-wayland nodejs python python-pillow
-      - name: Build
-        run: ./bin/build
-      - name: Test settings, assets, integration and animations
-        run: ./bin/test
-      - name: Test native browser pixels across fractional scale changes
-        env:
-          QTWEBENGINE_DISABLE_SANDBOX: "1"
-        run: python tests/resolution_smoke.py
-      - name: Test native search and touchpad gestures
-        env:
-          QT_QPA_PLATFORM: offscreen
-          QT_QPA_PLATFORMTHEME: generic
-          QT_QUICK_BACKEND: software
-          QTWEBENGINE_CHROMIUM_FLAGS: --disable-gpu --disable-dev-shm-usage
-          QTWEBENGINE_DISABLE_SANDBOX: "1"
-          AFTER_DARK_TEST_ROOT: ${{ github.workspace }}
+      - name: Install GNOME runtime and test dependencies
         run: |
-          mkdir -p build/gui-tests
-          cd build/gui-tests
-          qmake6 ../../tests/gui_tests.pro
-          make -j2
-          ./gui_tests searchTypingLatency touchpadUsesNativePixelAndMomentumScrolling
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 nodejs xvfb openbox dbus-x11 desktop-file-utils
+      - name: Validate catalog, settings, content policy and animations
+        run: ./bin/build && ./bin/test
+      - name: Test installer and desktop entry
+        run: |
+          ./bin/install --prefix "$RUNNER_TEMP/after-dark" --config-home "$RUNNER_TEMP/config" --enable
+          desktop-file-validate "$RUNNER_TEMP/after-dark/share/applications/io.github.adamsb6.GnomeAfterDark.desktop"
+          XDG_CONFIG_HOME="$RUNNER_TEMP/config" "$RUNNER_TEMP/after-dark/bin/gnome-after-dark" settings --json
+          ./bin/install --prefix "$RUNNER_TEMP/after-dark" --config-home "$RUNNER_TEMP/config" --uninstall
+      - name: Test native settings and fullscreen behavior
+        env:
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GNOME_AFTER_DARK_FAKE_DESKTOP: '1'
+          AFTER_DARK_TEST_OUTPUT: /tmp/gnome-after-dark-smoke
+        run: xvfb-run -a dbus-run-session -- sh -c 'openbox >/tmp/openbox.log 2>&1 & ./bin/test-gui'
+      - name: Render every module in WebKit
+        env:
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a dbus-run-session -- python3 tests/gnome/render_catalog.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gnome-rendering-results
+          path: |
+            /tmp/gnome-after-dark-smoke
+            /tmp/gnome-after-dark-catalog
