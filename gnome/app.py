@@ -193,8 +193,10 @@ class Preferences(Adw.ApplicationWindow):
         content.append(self.options_box)
         general = Adw.PreferencesGroup(title='Playback')
         self.switches = {}
-        for key, title in [('allMonitors', 'All monitors'), ('shuffle', 'Choose a random saver each time'), ('muted', 'Mute sound')]:
+        for key, title in [('showOnLock', 'Show on lock'), ('allMonitors', 'All monitors'), ('shuffle', 'Choose a random saver each time'), ('muted', 'Mute sound')]:
             row = Adw.SwitchRow(title=title, active=self.draft[key])
+            if key == 'showOnLock':
+                row.set_subtitle('Animate the lock-screen background. Requires the bundled Shell extension; unlock controls remain available.')
             row.connect('notify::active', self.toggle, key)
             general.add(row)
             self.switches[key] = row
@@ -222,7 +224,7 @@ class Preferences(Adw.ApplicationWindow):
         self.status_timer = GLib.timeout_add_seconds(5, self.refresh_status)
         self.refresh_status()
         content.append(idle)
-        content.append(Gtk.Label(label='Desktop-effect savers use a demo desktop. The screensaver closes when GNOME locks.', wrap=True, xalign=0, css_classes=['dim-label']))
+        content.append(Gtk.Label(label='Desktop-effect savers use a demo desktop. Show on lock requires the bundled GNOME Shell extension; GNOME still handles unlocking.', wrap=True, xalign=0, css_classes=['dim-label']))
         content_scroll.set_child(content)
         paned.set_end_child(content_scroll)
         paned.set_position(300)

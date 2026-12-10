@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
-python3 -m py_compile "$ROOT/gnome/core.py" "$ROOT/gnome/app.py"
+python3 -m py_compile "$ROOT/gnome/core.py" "$ROOT/gnome/app.py" "$ROOT/gnome/lock_renderer.py"
+node --input-type=module --check < "$ROOT/gnome/extension/extension.js"
 node "$ROOT/desktop/catalog.mjs" --check
 printf '%s\n' 'GNOME After Dark is ready; no native compilation is needed.'

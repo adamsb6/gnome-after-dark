@@ -14,7 +14,7 @@ jobs:
       - name: Install GNOME runtime and test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 nodejs xvfb openbox dbus-x11 desktop-file-utils pulseaudio
+          sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 nodejs xvfb openbox dbus-x11 desktop-file-utils pulseaudio mutter
       - name: Prepare disposable GUI test environment
         run: |
           # Ubuntu's runner policy otherwise prevents WebKit's bubblewrap sandbox.
@@ -39,6 +39,8 @@ jobs:
           GNOME_AFTER_DARK_FAKE_DESKTOP: '1'
           AFTER_DARK_TEST_OUTPUT: /tmp/gnome-after-dark-smoke
         run: xvfb-run -a dbus-run-session -- sh -c 'openbox >/tmp/openbox.log 2>&1 & ./bin/test-gui'
+      - name: Test private lock renderer
+        run: python3 tests/gnome/lock_renderer_smoke.py
       - name: Render every module in WebKit
         env:
           GTK_A11Y: none

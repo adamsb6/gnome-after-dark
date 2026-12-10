@@ -37,6 +37,17 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
         self.assertEqual(list(self.path.parent.glob('.settings-*')), [])
 
+    def test_existing_settings_default_to_show_on_lock(self):
+        old = copy.deepcopy(DEFAULTS)
+        old.pop('showOnLock')
+        old.update(selected='star-trek-final-frontier', muted=False, volume=.25)
+        self.path.write_text(json.dumps(old))
+        store = Settings(self.path)
+        self.assertTrue(store.data['showOnLock'])
+        self.assertEqual({k: v for k, v in store.data.items() if k != 'showOnLock'}, old)
+        store.save(dict(store.data, showOnLock=False))
+        self.assertFalse(Settings(self.path).data['showOnLock'])
+
     def test_conflict_and_corruption_do_not_overwrite(self):
         first, second = Settings(self.path), Settings(self.path)
         first.save(first.data)
@@ -48,7 +59,7 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(self.path.read_text(), '{broken')
 
     def test_bad_settings(self):
-        for key, value in [('version', 2), ('version', True), ('enabled', 1), ('idleSeconds', 0),
+        for key, value in [('version', 2), ('version', True), ('enabled', 1), ('showOnLock', 'yes'), ('idleSeconds', 0),
                            ('idleSeconds', True), ('volume', float('nan')), ('volume', 2),
                            ('selected', '../escape'), ('modules', {'bogus': {}})]:
             data = copy.deepcopy(DEFAULTS)

@@ -24,3 +24,27 @@ GNOME 45+ is the target, with GTK 4.12+, libadwaita 1.4+ and WebKitGTK 6.0. The 
 The current [Mutter 51.2 IdleMonitor interface](https://github.com/GNOME/mutter/blob/51.2/data/dbus-interfaces/org.gnome.Mutter.IdleMonitor.xml) retains `GetIdletime`, `AddUserActiveWatch`, `RemoveWatch` and `WatchFired` with the signatures used here. This is an API compatibility check, not a runtime test of GNOME 51. Runtime evidence above is specifically from 50.4.
 
 CI separately checks Ubuntu 24.04's GTK/WebKit stack with Xvfb and explicit test D-Bus services. Run `tests/gnome/idle_smoke.py` on GNOME for actual desktop integration testing; it intentionally refuses to assert activation when another application is inhibiting idle.
+
+## Show on lock: pending live validation
+
+The new default-on option and migration preserve saved selections/options and
+explicit false values. Unit tests cover the Shell extension's lock-only startup,
+non-interactive frame actors, native lock-state preservation, single display wake,
+multiple monitors, disabling the option, late callbacks and renderer failures.
+A staged installation includes the extension and absolute renderer/config paths.
+
+Live renderer and lock integration are **not yet verified**. The current task
+sandbox refuses the private D-Bus socket (`Operation not permitted`), prevents
+updating the user's installed application/extension and restricts network access.
+The prior runtime evidence above applies to the idle player, not this extension.
+
+Next validation steps with desktop access:
+
+1. Run `python3 tests/gnome/lock_renderer_smoke.py` (isolated compositor, no live lock).
+2. Install with `./bin/install`; ensure the extension is loaded (first installation
+   may need logout/login).
+3. Verify manual and automatic locks show the selected animation; test unlock,
+   wrong-password rejection, switching users, suspend/resume, display blanking,
+   monitor changes and turning **Show on lock** off. Confirm disable/crash fallback.
+4. Repeat on supported Shell versions before treating the metadata compatibility
+   list as runtime-tested.

@@ -3,6 +3,7 @@ set -eu
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 python3 -m unittest discover -s "$ROOT/tests/gnome" -v
 node "$ROOT/desktop/catalog.mjs" --check
+node "$ROOT/tests/gnome/lock_extension.mjs"
 node "$ROOT/tools/test-savers.js"
 for test in audio desktop screen interaction startrek startrek-first-reference startrek-last-reference; do
     node "$ROOT/tests/$test.mjs"

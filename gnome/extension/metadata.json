@@ -1,0 +1,9 @@
+{
+  "uuid": "gnome-after-dark@adamsb6.github.io",
+  "name": "GNOME After Dark — Lock Screen",
+  "description": "Show the selected After Dark animation behind GNOME's secure unlock controls.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "session-modes": ["user", "unlock-dialog"],
+  "url": "https://github.com/adamsb6/gnome-after-dark",
+  "version": 1
+}

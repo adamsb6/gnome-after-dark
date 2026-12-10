@@ -8,18 +8,18 @@ Adapted from [omarchy-after-dark](https://github.com/adamsb6/omarchy-after-dark)
 
 ## Install
 
-Requires Python 3.10+, PyGObject, GTK 4.12+, libadwaita 1.4+ and WebKitGTK 6.0 (2.42+). No compilation, Qt, Hyprland, browser extension or GNOME Shell extension is required.
+Requires Python 3.10+, PyGObject, GTK 4.12+, libadwaita 1.4+ and WebKitGTK 6.0 (2.42+). Idle playback needs no Shell extension. Showing animations on lock additionally uses the bundled GNOME Shell extension, Mutter’s headless compositor and `dbus-run-session`. No compilation is required.
 
 Fedora:
 
 ```sh
-sudo dnf install python3-gobject gtk4 libadwaita webkitgtk6.0
+sudo dnf install python3-gobject gtk4 libadwaita webkitgtk6.0 mutter dbus-daemon
 ```
 
 Ubuntu 24.04+ / Debian with current GNOME:
 
 ```sh
-sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0
+sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 mutter dbus-daemon
 ```
 
 Arch:
@@ -49,7 +49,13 @@ Set **Start after** shorter than GNOME Settings → Power → **Blank Screen**. 
 
 The service checks Mutter's idle counter every two seconds and respects GNOME SessionManager idle inhibitors (video playback, presentations, Caffeine, etc.). The settings window reports when another application is keeping the session awake. Keyboard input, pointer movement, clicks, scrolling or touch dismiss all player windows. Mutter's global user-active watch also dismisses playback when input goes to another window. Monitor changes, locking, suspend and a renderer crash stop playback. GNOME shortcuts remain available.
 
-**This is an unlocked screensaver, not a lock-screen replacement.** GNOME's secure lock screen takes over at its normal deadline; the animations do not continue over authentication. This deliberate boundary avoids patching GNOME Shell internals and preserves the native lock behavior.
+**Show on lock is enabled by default**, including when upgrading existing settings. It is independent of **Start when idle**. Turn it off in After Dark’s settings to restore GNOME’s normal lock background and immediate blanking.
+
+The installer also installs/enables `gnome-after-dark@adamsb6.github.io`. On its first installation, log out and back in if GNOME has not discovered it yet. Globally disabled Shell extensions must be enabled for this feature to work.
+
+While locked, a separate renderer runs the selected animation in a private headless compositor. The extension displays only its image frames behind GNOME’s clock/password controls. It never displays application windows or captures your real desktop. Lock playback is silent, capped at 10 frames/second and 960 pixels on the longest edge, and scales to the selected monitors. GNOME keeps its authentication and modal input handling. A successful first frame wakes the lock display once; subsequent display-power and suspend behavior remains controlled by GNOME. There may be a short blank interval while the private renderer starts.
+
+Disabling the option, unlocking, disabling the extension or a stalled renderer removes the animation and restores the normal background. The private renderer has a consumer lease so it also exits if Shell crashes. If the renderer cannot start, the ordinary GNOME lock screen remains in place.
 
 All-monitor playback creates one fullscreen window per connected GDK monitor. With that option off, preview uses the preferences window's monitor; a command-line/idle launch without a preferences window uses the first monitor GNOME reports. Shuffle selects one decoded saver for the whole launch. Only the first output plays audio. Live previews are always silent.
 
@@ -81,7 +87,7 @@ gnome-after-dark quit
 
 ## Compatibility and development
 
-Designed for GNOME 45 and newer using GTK/WebKit and GNOME D-Bus interfaces rather than version-specific Shell extension code. Tested locally on **Fedora 44, GNOME Shell 50.4, GTK 4.22.4, libadwaita 1.9.3 and WebKitGTK 2.52.5, on Wayland**. Other GNOME releases are compatibility targets, not claims of local testing. Diagnostics reports the interfaces available on your session.
+Idle playback targets GNOME 45 and newer using GTK/WebKit and GNOME D-Bus interfaces. The optional lock-display extension uses Shell’s private lock-background and wake-up interfaces, so it needs verification on each Shell release. Metadata lists GNOME 45–51 compatibility targets; this is not a claim that lock playback has been tested on all of them. Tested locally on **Fedora 44, GNOME Shell 50.4, GTK 4.22.4, libadwaita 1.9.3 and WebKitGTK 2.52.5, on Wayland**. Other GNOME releases are compatibility targets, not claims of local testing. Diagnostics reports the interfaces available on your session.
 
 ```sh
 ./bin/build                 # syntax and catalog validation; requires Node.js

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_ID = 'io.github.adamsb6.GnomeAfterDark'
 DEFAULTS = {'version': 1, 'selected': 'toasters', 'enabled': False,
             'idleSeconds': 120, 'allMonitors': True, 'shuffle': False,
-            'muted': True, 'volume': 0.7, 'modules': {}}
+            'showOnLock': True, 'muted': True, 'volume': 0.7, 'modules': {}}
 
 
 def catalog(root=ROOT):
@@ -24,7 +24,7 @@ def validate(value, modules):
         raise ValueError('Unsupported settings version.')
     if not isinstance(value['selected'], str) or value['selected'] not in modules:
         raise ValueError('Unknown selected screensaver.')
-    for key in ('enabled', 'allMonitors', 'shuffle', 'muted'):
+    for key in ('enabled', 'allMonitors', 'shuffle', 'muted', 'showOnLock'):
         if type(value[key]) is not bool:
             raise ValueError(f'{key} must be a boolean.')
     if type(value['idleSeconds']) is not int or not 10 <= value['idleSeconds'] <= 86400:
@@ -61,7 +61,11 @@ class Settings:
         if self.path.stat().st_size > 1024 * 1024:
             raise ValueError('Settings file is too large.')
         raw = self.path.read_text()
-        result = validate(json.loads(raw), self.modules)
+        value = json.loads(raw)
+        # Migrate existing version-1 files without changing any saved preferences.
+        if isinstance(value, dict) and 'showOnLock' not in value:
+            value = dict(value, showOnLock=True)
+        result = validate(value, self.modules)
         self.saved = raw
         return result
 
