@@ -9871,35 +9871,29 @@
         "moduleId": "star-trek-brain-cells",
         "playback": "effects",
         "cues": {
-          "1400": {
-            "src": "audio/startrek/shared/1400.ogg",
-            "duration": 1.0715,
-            "sha256": "01b5f9c55a7efe7cd905f84e1190cd6b975da337d367b11b89f900931855fca9",
-            "name": "1400"
+          "1800": {
+            "src": "audio/startrek/shared/1800.ogg",
+            "duration": 0.5723,
+            "sha256": "8857727189114bce1d23d2a114ed685aac51e2ab798065b40e8db1a77072772b",
+            "name": "1800"
           },
-          "1401": {
-            "src": "audio/startrek/shared/1401.ogg",
-            "duration": 1.5415,
-            "sha256": "1ed0ac1907387cd16ebf252011bf66e60e1bf020dc527d1ddf0db67ed23d0c8e",
-            "name": "1401"
+          "1801": {
+            "src": "audio/startrek/shared/1801.ogg",
+            "duration": 0.4428,
+            "sha256": "938795264ae6cf2ca664dc5eaac2c886852cc408f9813899c11e5faa7fc6f1c8",
+            "name": "1801"
           },
-          "1402": {
-            "src": "audio/startrek/shared/1402.ogg",
-            "duration": 1.3944,
-            "sha256": "008bfcc01daffdd3ff804eb6a0dcaae1546f93bf3c4cee7d7dd51151617122ea",
-            "name": "1402"
+          "1803": {
+            "src": "audio/startrek/shared/1803.ogg",
+            "duration": 0.1782,
+            "sha256": "1162bc671b6c917107de41ce19fd1e5e2011e307f2a6812d268b30c8f65cf9ce",
+            "name": "1803"
           },
-          "1403": {
-            "src": "audio/startrek/shared/1403.ogg",
-            "duration": 1.6412,
-            "sha256": "c47f32564842283dd6a82c6190719d2a25e5164442a9d433de3063c5acd3b7af",
-            "name": "1403"
-          },
-          "1404": {
-            "src": "audio/startrek/shared/1404.ogg",
-            "duration": 1.9397,
-            "sha256": "89e85ab4a2c7cd15924c4de658eacdb6df6395a930cf71f176515a2f4d1e8f3e",
-            "name": "1404"
+          "1902": {
+            "src": "audio/startrek/shared/1902.ogg",
+            "duration": 0.8882,
+            "sha256": "8c9b6629ab823a254eb75acfadda03273dd0880aa693a9f90bfcca396c003928",
+            "name": "1902"
           }
         }
       }
@@ -9972,11 +9966,35 @@
         "moduleId": "star-trek-communications",
         "playback": "effects",
         "cues": {
+          "1100": {
+            "src": "audio/startrek/shared/1100.ogg",
+            "duration": 0.1723,
+            "sha256": "fd1b270ec8d3a2d9a4fdab6e0a1d836e163fcade2523fbd80fc124eb7d1d4017",
+            "name": "1100"
+          },
+          "1101": {
+            "src": "audio/startrek/shared/1101.ogg",
+            "duration": 0.2828,
+            "sha256": "460e80c44c17f8ba10d93892b0611505392c7212b60b95c765ea14d566186a59",
+            "name": "1101"
+          },
           "1700": {
             "src": "audio/startrek/shared/1700.ogg",
             "duration": 0.6273,
             "sha256": "30800c716263189b2c8d191981e3576f34b3b4e679de013ce00c2611b4f0081f",
             "name": "1700"
+          },
+          "1900": {
+            "src": "audio/startrek/shared/1900.ogg",
+            "duration": 3.4331,
+            "sha256": "932a3b22ad3936eabb08ac7931ff7aecfb0cc4ae9367d76c1cbd29f86ebc9d5f",
+            "name": "1900"
+          },
+          "1910": {
+            "src": "audio/startrek/shared/1910.ogg",
+            "duration": 1.3526,
+            "sha256": "e5b9ccd1f31cfd9c83a251a2a8ed82fc58b194f50b300deaf51ea4a4353ececa",
+            "name": "1910"
           }
         }
       }
@@ -10055,59 +10073,77 @@
         "moduleId": "star-trek-final-exam",
         "playback": "effects",
         "cues": {
-          "1300": {
-            "src": "audio/startrek/shared/1300.ogg",
-            "duration": 0.4225,
-            "sha256": "00053035ff9115ea4ce4a084d31453b2209e5a1d375d8b5c948cb0f583da27f3",
-            "name": "1300"
+          "1000": {
+            "src": "audio/startrek/shared/1000.ogg",
+            "duration": 3.007,
+            "sha256": "158b766ca87e769e38dc7076e1b60be7109387c7b8c99741d7004f6d2289a5f8",
+            "name": "1000"
           },
-          "1301": {
-            "src": "audio/startrek/shared/1301.ogg",
-            "duration": 0.6505,
-            "sha256": "46d2542b903203edf60a2cae2213039b6dd0d4b79740d290621267701af11fdb",
-            "name": "1301"
+          "1001": {
+            "src": "audio/startrek/shared/1001.ogg",
+            "duration": 3.959,
+            "sha256": "ac0d075ca49dcce98d7912f1dec245dc2deb6884f00221e7af7112a0880d8990",
+            "name": "1001"
           },
-          "1302": {
-            "src": "audio/startrek/shared/1302.ogg",
-            "duration": 0.5138,
-            "sha256": "2fddbf23faf32c4f01cd62961310ab12975f8b7917608c9be8ce8ca27de96318",
-            "name": "1302"
+          "1002": {
+            "src": "audio/startrek/shared/1002.ogg",
+            "duration": 3.5759,
+            "sha256": "bb503e69f2852e0b5081b1a5bfd902d15821543273851479b12b161755fdcc33",
+            "name": "1002"
           },
-          "1303": {
-            "src": "audio/startrek/shared/1303.ogg",
-            "duration": 1.0568,
-            "sha256": "826d2e549624bf19f3e2ccc2ae17db93029b34364e8a30da7720e59258d8ba7c",
-            "name": "1303"
+          "1003": {
+            "src": "audio/startrek/shared/1003.ogg",
+            "duration": 1.5209,
+            "sha256": "2a7bfcc86f2f446b688a6fef257f6ffb55026e655dde202bff0369ec43162959",
+            "name": "1003"
           },
-          "1304": {
-            "src": "audio/startrek/shared/1304.ogg",
-            "duration": 1.0875,
-            "sha256": "deb9eccf81db7429fb28ef54ddab7d269ac061572f6fccae975a489c3ea7680d",
-            "name": "1304"
+          "1105": {
+            "src": "audio/startrek/shared/1105.ogg",
+            "duration": 0.2382,
+            "sha256": "729e34025f96d9fabc084676f4f3ec389574f6cdcc9f13d617af60f59bb92b55",
+            "name": "1105"
           },
-          "1305": {
-            "src": "audio/startrek/shared/1305.ogg",
-            "duration": 1.5995,
-            "sha256": "57a7c52d3e18b9ce3f3868c9c806efbb2942b54a1967783f6b556977a7bdf236",
-            "name": "1305"
+          "1106": {
+            "src": "audio/startrek/shared/1106.ogg",
+            "duration": 0.5821,
+            "sha256": "236cb8b4dc6ca356ad630623a857d59c398ba28f2c0e2bd4327b38ea35002de5",
+            "name": "1106"
           },
-          "1306": {
-            "src": "audio/startrek/shared/1306.ogg",
-            "duration": 1.1614,
-            "sha256": "6661d36916d161691b3e0be85ea5883b92d7fca7af521d18132320e12c08c2a5",
-            "name": "1306"
-          },
-          "1307": {
-            "src": "audio/startrek/shared/1307.ogg",
-            "duration": 0.4417,
-            "sha256": "620f90c2a101c5158a12ff2f529a2f9d8c22a1736b52d44d2d22c12226d4b835",
-            "name": "1307"
+          "1202": {
+            "src": "audio/startrek/shared/1202.ogg",
+            "duration": 0.179,
+            "sha256": "a253694f52427b0c2e94becbd820b6d8990b56d502e9ddcb7d324d4b838e0db3",
+            "name": "1202"
           },
           "1308": {
             "src": "audio/startrek/shared/1308.ogg",
             "duration": 1.1156,
             "sha256": "5dabf70a9f4dd8c617068860efcec1bd7e1216d561c7ea5f3ff1a7b43bac9afe",
             "name": "1308"
+          },
+          "1501": {
+            "src": "audio/startrek/shared/1501.ogg",
+            "duration": 1.7899,
+            "sha256": "3d0447b0de116b0bcc343ee103613f21bb0cc3f69f7f4e9adda6bfba71e35df9",
+            "name": "1501"
+          },
+          "1504": {
+            "src": "audio/startrek/shared/1504.ogg",
+            "duration": 1.6042,
+            "sha256": "2eca387f4318725fc019072a42c8ae7e821c859459f84ba7f5ae01be9c5d4c42",
+            "name": "1504"
+          },
+          "1505": {
+            "src": "audio/startrek/shared/1505.ogg",
+            "duration": 1.3555,
+            "sha256": "597127ba142e60a32d84c9e72153dde955ec0885349bcfe58d341a6e3684d944",
+            "name": "1505"
+          },
+          "1507": {
+            "src": "audio/startrek/shared/1507.ogg",
+            "duration": 1.4171,
+            "sha256": "f957341cde81033149b83f08e2e6035a9daf449c1e2662eabd9c3e13220a3e3e",
+            "name": "1507"
           }
         }
       }
@@ -10151,29 +10187,11 @@
         "moduleId": "star-trek-final-frontier",
         "playback": "effects",
         "cues": {
-          "1800": {
-            "src": "audio/startrek/shared/1800.ogg",
-            "duration": 0.5723,
-            "sha256": "8857727189114bce1d23d2a114ed685aac51e2ab798065b40e8db1a77072772b",
-            "name": "1800"
-          },
-          "1801": {
-            "src": "audio/startrek/shared/1801.ogg",
-            "duration": 0.4428,
-            "sha256": "938795264ae6cf2ca664dc5eaac2c886852cc408f9813899c11e5faa7fc6f1c8",
-            "name": "1801"
-          },
-          "1802": {
-            "src": "audio/startrek/shared/1802.ogg",
-            "duration": 0.6734,
-            "sha256": "78b90782f1ffb8cf3b9aef650c35b100582d87fd45e225064b6a1376ca5fcc98",
-            "name": "1802"
-          },
-          "1803": {
-            "src": "audio/startrek/shared/1803.ogg",
-            "duration": 0.1782,
-            "sha256": "1162bc671b6c917107de41ce19fd1e5e2011e307f2a6812d268b30c8f65cf9ce",
-            "name": "1803"
+          "1005": {
+            "src": "audio/startrek/shared/1005.ogg",
+            "duration": 14.4627,
+            "sha256": "4ea861eee301c1df2d8385a102c806ed0b7fc3205f4b4a3317e3cad3d1dc54d1",
+            "name": "1005"
           }
         }
       }
@@ -10257,29 +10275,11 @@
         "moduleId": "star-trek-horta",
         "playback": "effects",
         "cues": {
-          "1600": {
-            "src": "audio/startrek/shared/1600.ogg",
-            "duration": 0.656,
-            "sha256": "d9d29a2a5a3a564c73c29d8d75523f5b67c8a31f9a7a077df5e1c1ee65e23711",
-            "name": "1600"
-          },
-          "1601": {
-            "src": "audio/startrek/shared/1601.ogg",
-            "duration": 0.5774,
-            "sha256": "efc31ce916ff529be1a10e3e6e4b2c64f177568dd5c45a7ce1966d001de8d3c5",
-            "name": "1601"
-          },
-          "1602": {
-            "src": "audio/startrek/shared/1602.ogg",
-            "duration": 0.1631,
-            "sha256": "1ea37f12184d0440869da98953ee9bf521ca444b63a783ae8af8f99255f0304f",
-            "name": "1602"
-          },
-          "1603": {
-            "src": "audio/startrek/shared/1603.ogg",
-            "duration": 0.5968,
-            "sha256": "581ae2281170196ef9149b39b0f4bafb81b0e8bab50c7f243aa1792d9f5a158b",
-            "name": "1603"
+          "1700": {
+            "src": "audio/startrek/shared/1700.ogg",
+            "duration": 0.6273,
+            "sha256": "30800c716263189b2c8d191981e3576f34b3b4e679de013ce00c2611b4f0081f",
+            "name": "1700"
           }
         }
       }
@@ -10376,11 +10376,191 @@
         "moduleId": "star-trek-mission",
         "playback": "effects",
         "cues": {
-          "1900": {
-            "src": "audio/startrek/shared/1900.ogg",
-            "duration": 3.4331,
-            "sha256": "932a3b22ad3936eabb08ac7931ff7aecfb0cc4ae9367d76c1cbd29f86ebc9d5f",
-            "name": "1900"
+          "1000": {
+            "src": "audio/startrek/shared/1000.ogg",
+            "duration": 3.007,
+            "sha256": "158b766ca87e769e38dc7076e1b60be7109387c7b8c99741d7004f6d2289a5f8",
+            "name": "1000"
+          },
+          "1001": {
+            "src": "audio/startrek/shared/1001.ogg",
+            "duration": 3.959,
+            "sha256": "ac0d075ca49dcce98d7912f1dec245dc2deb6884f00221e7af7112a0880d8990",
+            "name": "1001"
+          },
+          "1002": {
+            "src": "audio/startrek/shared/1002.ogg",
+            "duration": 3.5759,
+            "sha256": "bb503e69f2852e0b5081b1a5bfd902d15821543273851479b12b161755fdcc33",
+            "name": "1002"
+          },
+          "1003": {
+            "src": "audio/startrek/shared/1003.ogg",
+            "duration": 1.5209,
+            "sha256": "2a7bfcc86f2f446b688a6fef257f6ffb55026e655dde202bff0369ec43162959",
+            "name": "1003"
+          },
+          "1006": {
+            "src": "audio/startrek/shared/1006.ogg",
+            "duration": 6.1765,
+            "sha256": "87a436f1419e68bc0dd7c220dbf6c4ae750d61a5f0778e02fad44460659670ca",
+            "name": "1006"
+          },
+          "1007": {
+            "src": "audio/startrek/shared/1007.ogg",
+            "duration": 2.8611,
+            "sha256": "2d20d1231a95ecd1f3c21d233e077df68e750e5b38f71983766c0f2b4884f96f",
+            "name": "1007"
+          },
+          "1102": {
+            "src": "audio/startrek/shared/1102.ogg",
+            "duration": 0.4582,
+            "sha256": "c0106ed39130ad6cf0f4f069ecc3a3aa58480019061cc8d28b8c3e722824034b",
+            "name": "1102"
+          },
+          "1103": {
+            "src": "audio/startrek/shared/1103.ogg",
+            "duration": 0.2346,
+            "sha256": "02694f61dd1d34242a84512b047b24b452793acd77498e09e41b6ccf12c14b08",
+            "name": "1103"
+          },
+          "1104": {
+            "src": "audio/startrek/shared/1104.ogg",
+            "duration": 0.402,
+            "sha256": "a035c6b406a21a1b8f7e03d829ba72b49fec8f6cf61f4d2c103692f2bf60e4dd",
+            "name": "1104"
+          },
+          "1105": {
+            "src": "audio/startrek/shared/1105.ogg",
+            "duration": 0.2382,
+            "sha256": "729e34025f96d9fabc084676f4f3ec389574f6cdcc9f13d617af60f59bb92b55",
+            "name": "1105"
+          },
+          "1106": {
+            "src": "audio/startrek/shared/1106.ogg",
+            "duration": 0.5821,
+            "sha256": "236cb8b4dc6ca356ad630623a857d59c398ba28f2c0e2bd4327b38ea35002de5",
+            "name": "1106"
+          },
+          "1107": {
+            "src": "audio/startrek/shared/1107.ogg",
+            "duration": 0.3291,
+            "sha256": "60304a18c0e7e6dcfb48888835a52d0e8f68424e6b561dc659cc35c932557c04",
+            "name": "1107"
+          },
+          "1108": {
+            "src": "audio/startrek/shared/1108.ogg",
+            "duration": 0.5021,
+            "sha256": "3e191ccf31397e53a777f01c7447a6739f983de1a801f7408561e430a00f9593",
+            "name": "1108"
+          },
+          "1110": {
+            "src": "audio/startrek/shared/1110.ogg",
+            "duration": 0.39,
+            "sha256": "55886df58181fea589a0d637f5b1286b56f796e18e8b0d4139348b96c36a3f12",
+            "name": "1110"
+          },
+          "1300": {
+            "src": "audio/startrek/shared/1300.ogg",
+            "duration": 0.4225,
+            "sha256": "00053035ff9115ea4ce4a084d31453b2209e5a1d375d8b5c948cb0f583da27f3",
+            "name": "1300"
+          },
+          "1301": {
+            "src": "audio/startrek/shared/1301.ogg",
+            "duration": 0.6505,
+            "sha256": "46d2542b903203edf60a2cae2213039b6dd0d4b79740d290621267701af11fdb",
+            "name": "1301"
+          },
+          "1302": {
+            "src": "audio/startrek/shared/1302.ogg",
+            "duration": 0.5138,
+            "sha256": "2fddbf23faf32c4f01cd62961310ab12975f8b7917608c9be8ce8ca27de96318",
+            "name": "1302"
+          },
+          "1303": {
+            "src": "audio/startrek/shared/1303.ogg",
+            "duration": 1.0568,
+            "sha256": "826d2e549624bf19f3e2ccc2ae17db93029b34364e8a30da7720e59258d8ba7c",
+            "name": "1303"
+          },
+          "1304": {
+            "src": "audio/startrek/shared/1304.ogg",
+            "duration": 1.0875,
+            "sha256": "deb9eccf81db7429fb28ef54ddab7d269ac061572f6fccae975a489c3ea7680d",
+            "name": "1304"
+          },
+          "1305": {
+            "src": "audio/startrek/shared/1305.ogg",
+            "duration": 1.5995,
+            "sha256": "57a7c52d3e18b9ce3f3868c9c806efbb2942b54a1967783f6b556977a7bdf236",
+            "name": "1305"
+          },
+          "1306": {
+            "src": "audio/startrek/shared/1306.ogg",
+            "duration": 1.1614,
+            "sha256": "6661d36916d161691b3e0be85ea5883b92d7fca7af521d18132320e12c08c2a5",
+            "name": "1306"
+          },
+          "1307": {
+            "src": "audio/startrek/shared/1307.ogg",
+            "duration": 0.4417,
+            "sha256": "620f90c2a101c5158a12ff2f529a2f9d8c22a1736b52d44d2d22c12226d4b835",
+            "name": "1307"
+          },
+          "1400": {
+            "src": "audio/startrek/shared/1400.ogg",
+            "duration": 1.0715,
+            "sha256": "01b5f9c55a7efe7cd905f84e1190cd6b975da337d367b11b89f900931855fca9",
+            "name": "1400"
+          },
+          "1401": {
+            "src": "audio/startrek/shared/1401.ogg",
+            "duration": 1.5415,
+            "sha256": "1ed0ac1907387cd16ebf252011bf66e60e1bf020dc527d1ddf0db67ed23d0c8e",
+            "name": "1401"
+          },
+          "1402": {
+            "src": "audio/startrek/shared/1402.ogg",
+            "duration": 1.3944,
+            "sha256": "008bfcc01daffdd3ff804eb6a0dcaae1546f93bf3c4cee7d7dd51151617122ea",
+            "name": "1402"
+          },
+          "1403": {
+            "src": "audio/startrek/shared/1403.ogg",
+            "duration": 1.6412,
+            "sha256": "c47f32564842283dd6a82c6190719d2a25e5164442a9d433de3063c5acd3b7af",
+            "name": "1403"
+          },
+          "1404": {
+            "src": "audio/startrek/shared/1404.ogg",
+            "duration": 1.9397,
+            "sha256": "89e85ab4a2c7cd15924c4de658eacdb6df6395a930cf71f176515a2f4d1e8f3e",
+            "name": "1404"
+          },
+          "1500": {
+            "src": "audio/startrek/shared/1500.ogg",
+            "duration": 0.9076,
+            "sha256": "d02e761520cb63a384185c3f3ada8396160abbc9df01f2e548dfe5635550c43d",
+            "name": "1500"
+          },
+          "1501": {
+            "src": "audio/startrek/shared/1501.ogg",
+            "duration": 1.7899,
+            "sha256": "3d0447b0de116b0bcc343ee103613f21bb0cc3f69f7f4e9adda6bfba71e35df9",
+            "name": "1501"
+          },
+          "1600": {
+            "src": "audio/startrek/shared/1600.ogg",
+            "duration": 0.656,
+            "sha256": "d9d29a2a5a3a564c73c29d8d75523f5b67c8a31f9a7a077df5e1c1ee65e23711",
+            "name": "1600"
+          },
+          "1601": {
+            "src": "audio/startrek/shared/1601.ogg",
+            "duration": 0.5774,
+            "sha256": "efc31ce916ff529be1a10e3e6e4b2c64f177568dd5c45a7ce1966d001de8d3c5",
+            "name": "1601"
           },
           "1901": {
             "src": "audio/startrek/shared/1901.ogg",
@@ -10388,53 +10568,17 @@
             "sha256": "6fb7fe5c33cdf94adc21d5ae00a8503f2c5463de66556b1f0b076a91a908b10d",
             "name": "1901"
           },
-          "1902": {
-            "src": "audio/startrek/shared/1902.ogg",
-            "duration": 0.8882,
-            "sha256": "8c9b6629ab823a254eb75acfadda03273dd0880aa693a9f90bfcca396c003928",
-            "name": "1902"
-          },
-          "1904": {
-            "src": "audio/startrek/shared/1904.ogg",
-            "duration": 0.5128,
-            "sha256": "4fa29409b3af5503ca357fdf11adbe72652598f7e715ef47fdd83ef96c663a19",
-            "name": "1904"
-          },
-          "1905": {
-            "src": "audio/startrek/shared/1905.ogg",
-            "duration": 0.657,
-            "sha256": "194c9d07ce22572ccb96c15f8a429246ee1b47123f5b73fa0e49536272262fd0",
-            "name": "1905"
-          },
           "1906": {
             "src": "audio/startrek/shared/1906.ogg",
             "duration": 0.8437,
             "sha256": "f0014e57312d26dd6a6a848ec06b39424be4a95619912fd1cc101f9da4f0a0ad",
             "name": "1906"
           },
-          "1907": {
-            "src": "audio/startrek/shared/1907.ogg",
-            "duration": 1.2829,
-            "sha256": "8a8389394b84ca1053200d353194e9e0c8889ff28fbc70b34d66cd186c013f9c",
-            "name": "1907"
-          },
-          "1908": {
-            "src": "audio/startrek/shared/1908.ogg",
-            "duration": 0.2801,
-            "sha256": "c6b79dcbfbc419f5b61940efe45d69d92882db8bad69ab81cdd53be6f35af516",
-            "name": "1908"
-          },
           "1909": {
             "src": "audio/startrek/shared/1909.ogg",
             "duration": 0.8588,
             "sha256": "17c891130f9c1c2f2d2103bff5f4d78f189401f3e10ec74a1ee93d89a7c91ab7",
             "name": "1909"
-          },
-          "1910": {
-            "src": "audio/startrek/shared/1910.ogg",
-            "duration": 1.3526,
-            "sha256": "e5b9ccd1f31cfd9c83a251a2a8ed82fc58b194f50b300deaf51ea4a4353ececa",
-            "name": "1910"
           },
           "1911": {
             "src": "audio/startrek/shared/1911.ogg",
@@ -10523,6 +10667,12 @@
         "moduleId": "star-trek-ship-panels",
         "playback": "effects",
         "cues": {
+          "1002": {
+            "src": "audio/startrek/shared/1002.ogg",
+            "duration": 3.5759,
+            "sha256": "bb503e69f2852e0b5081b1a5bfd902d15821543273851479b12b161755fdcc33",
+            "name": "1002"
+          },
           "1100": {
             "src": "audio/startrek/shared/1100.ogg",
             "duration": 0.1723,
@@ -10588,6 +10738,84 @@
             "duration": 0.39,
             "sha256": "55886df58181fea589a0d637f5b1286b56f796e18e8b0d4139348b96c36a3f12",
             "name": "1110"
+          },
+          "1300": {
+            "src": "audio/startrek/shared/1300.ogg",
+            "duration": 0.4225,
+            "sha256": "00053035ff9115ea4ce4a084d31453b2209e5a1d375d8b5c948cb0f583da27f3",
+            "name": "1300"
+          },
+          "1301": {
+            "src": "audio/startrek/shared/1301.ogg",
+            "duration": 0.6505,
+            "sha256": "46d2542b903203edf60a2cae2213039b6dd0d4b79740d290621267701af11fdb",
+            "name": "1301"
+          },
+          "1302": {
+            "src": "audio/startrek/shared/1302.ogg",
+            "duration": 0.5138,
+            "sha256": "2fddbf23faf32c4f01cd62961310ab12975f8b7917608c9be8ce8ca27de96318",
+            "name": "1302"
+          },
+          "1303": {
+            "src": "audio/startrek/shared/1303.ogg",
+            "duration": 1.0568,
+            "sha256": "826d2e549624bf19f3e2ccc2ae17db93029b34364e8a30da7720e59258d8ba7c",
+            "name": "1303"
+          },
+          "1304": {
+            "src": "audio/startrek/shared/1304.ogg",
+            "duration": 1.0875,
+            "sha256": "deb9eccf81db7429fb28ef54ddab7d269ac061572f6fccae975a489c3ea7680d",
+            "name": "1304"
+          },
+          "1305": {
+            "src": "audio/startrek/shared/1305.ogg",
+            "duration": 1.5995,
+            "sha256": "57a7c52d3e18b9ce3f3868c9c806efbb2942b54a1967783f6b556977a7bdf236",
+            "name": "1305"
+          },
+          "1306": {
+            "src": "audio/startrek/shared/1306.ogg",
+            "duration": 1.1614,
+            "sha256": "6661d36916d161691b3e0be85ea5883b92d7fca7af521d18132320e12c08c2a5",
+            "name": "1306"
+          },
+          "1307": {
+            "src": "audio/startrek/shared/1307.ogg",
+            "duration": 0.4417,
+            "sha256": "620f90c2a101c5158a12ff2f529a2f9d8c22a1736b52d44d2d22c12226d4b835",
+            "name": "1307"
+          },
+          "1308": {
+            "src": "audio/startrek/shared/1308.ogg",
+            "duration": 1.1156,
+            "sha256": "5dabf70a9f4dd8c617068860efcec1bd7e1216d561c7ea5f3ff1a7b43bac9afe",
+            "name": "1308"
+          },
+          "1905": {
+            "src": "audio/startrek/shared/1905.ogg",
+            "duration": 0.657,
+            "sha256": "194c9d07ce22572ccb96c15f8a429246ee1b47123f5b73fa0e49536272262fd0",
+            "name": "1905"
+          },
+          "1906": {
+            "src": "audio/startrek/shared/1906.ogg",
+            "duration": 0.8437,
+            "sha256": "f0014e57312d26dd6a6a848ec06b39424be4a95619912fd1cc101f9da4f0a0ad",
+            "name": "1906"
+          },
+          "1910": {
+            "src": "audio/startrek/shared/1910.ogg",
+            "duration": 1.3526,
+            "sha256": "e5b9ccd1f31cfd9c83a251a2a8ed82fc58b194f50b300deaf51ea4a4353ececa",
+            "name": "1910"
+          },
+          "1913": {
+            "src": "audio/startrek/shared/1913.ogg",
+            "duration": 0.6037,
+            "sha256": "290842dffc3f4d2964164bb9329ba5d1e7076b7920f7820a0d63b95a1c26d09c",
+            "name": "1913"
           }
         }
       }
@@ -10713,53 +10941,53 @@
         "moduleId": "star-trek-sickbay",
         "playback": "effects",
         "cues": {
-          "1000": {
-            "src": "audio/startrek/shared/1000.ogg",
-            "duration": 3.007,
-            "sha256": "158b766ca87e769e38dc7076e1b60be7109387c7b8c99741d7004f6d2289a5f8",
-            "name": "1000"
+          "1200": {
+            "src": "audio/startrek/shared/1200.ogg",
+            "duration": 1.2584,
+            "sha256": "981f2483e6025433c7ebc3546eb90db4cb8aa414c944aa48cfe29333ac357c04",
+            "name": "1200"
           },
-          "1001": {
-            "src": "audio/startrek/shared/1001.ogg",
-            "duration": 3.959,
-            "sha256": "ac0d075ca49dcce98d7912f1dec245dc2deb6884f00221e7af7112a0880d8990",
-            "name": "1001"
+          "1201": {
+            "src": "audio/startrek/shared/1201.ogg",
+            "duration": 0.9607,
+            "sha256": "21c3bbc70a537da84eec37f6a804e5028303d71d4cf7ae3a9424c71c2c9dbb47",
+            "name": "1201"
           },
-          "1002": {
-            "src": "audio/startrek/shared/1002.ogg",
-            "duration": 3.5759,
-            "sha256": "bb503e69f2852e0b5081b1a5bfd902d15821543273851479b12b161755fdcc33",
-            "name": "1002"
+          "1202": {
+            "src": "audio/startrek/shared/1202.ogg",
+            "duration": 0.179,
+            "sha256": "a253694f52427b0c2e94becbd820b6d8990b56d502e9ddcb7d324d4b838e0db3",
+            "name": "1202"
           },
-          "1003": {
-            "src": "audio/startrek/shared/1003.ogg",
-            "duration": 1.5209,
-            "sha256": "2a7bfcc86f2f446b688a6fef257f6ffb55026e655dde202bff0369ec43162959",
-            "name": "1003"
+          "1203": {
+            "src": "audio/startrek/shared/1203.ogg",
+            "duration": 1.4397,
+            "sha256": "f413b6bad97255a8985d1aaaeadf4109ebc74f8d78e1a737cd837a3e3c9ec0d0",
+            "name": "1203"
           },
-          "1004": {
-            "src": "audio/startrek/shared/1004.ogg",
-            "duration": 1.4396,
-            "sha256": "d22573ec59eb14aa265a6182c57007c8602a33119a7c40e7acf5dfd6b4d80948",
-            "name": "1004"
+          "1204": {
+            "src": "audio/startrek/shared/1204.ogg",
+            "duration": 1.39,
+            "sha256": "6fdc148127a3404d5b1beb64d55b539756f8ac14a743330c5be3daf600ed85a3",
+            "name": "1204"
           },
-          "1005": {
-            "src": "audio/startrek/shared/1005.ogg",
-            "duration": 14.4627,
-            "sha256": "4ea861eee301c1df2d8385a102c806ed0b7fc3205f4b4a3317e3cad3d1dc54d1",
-            "name": "1005"
+          "1205": {
+            "src": "audio/startrek/shared/1205.ogg",
+            "duration": 0.3735,
+            "sha256": "e0262ba6b9f8643c439a496a3b00342159ee347d5158bd2bf2da93a526570ff2",
+            "name": "1205"
           },
-          "1006": {
-            "src": "audio/startrek/shared/1006.ogg",
-            "duration": 6.1765,
-            "sha256": "87a436f1419e68bc0dd7c220dbf6c4ae750d61a5f0778e02fad44460659670ca",
-            "name": "1006"
+          "1206": {
+            "src": "audio/startrek/shared/1206.ogg",
+            "duration": 0.8835,
+            "sha256": "ad5d190c6c480346ec4bd255c2de38003a9036dceb8a68eac33f973c382d54ef",
+            "name": "1206"
           },
-          "1007": {
-            "src": "audio/startrek/shared/1007.ogg",
-            "duration": 2.8611,
-            "sha256": "2d20d1231a95ecd1f3c21d233e077df68e750e5b38f71983766c0f2b4884f96f",
-            "name": "1007"
+          "1904": {
+            "src": "audio/startrek/shared/1904.ogg",
+            "duration": 0.5128,
+            "sha256": "4fa29409b3af5503ca357fdf11adbe72652598f7e715ef47fdd83ef96c663a19",
+            "name": "1904"
           }
         }
       }
@@ -11404,6 +11632,30 @@
         "moduleId": "star-trek-spock",
         "playback": "effects",
         "cues": {
+          "1001": {
+            "src": "audio/startrek/shared/1001.ogg",
+            "duration": 3.959,
+            "sha256": "ac0d075ca49dcce98d7912f1dec245dc2deb6884f00221e7af7112a0880d8990",
+            "name": "1001"
+          },
+          "1004": {
+            "src": "audio/startrek/shared/1004.ogg",
+            "duration": 1.4396,
+            "sha256": "d22573ec59eb14aa265a6182c57007c8602a33119a7c40e7acf5dfd6b4d80948",
+            "name": "1004"
+          },
+          "1006": {
+            "src": "audio/startrek/shared/1006.ogg",
+            "duration": 6.1765,
+            "sha256": "87a436f1419e68bc0dd7c220dbf6c4ae750d61a5f0778e02fad44460659670ca",
+            "name": "1006"
+          },
+          "1200": {
+            "src": "audio/startrek/shared/1200.ogg",
+            "duration": 1.2584,
+            "sha256": "981f2483e6025433c7ebc3546eb90db4cb8aa414c944aa48cfe29333ac357c04",
+            "name": "1200"
+          },
           "1500": {
             "src": "audio/startrek/shared/1500.ogg",
             "duration": 0.9076,
@@ -11457,6 +11709,42 @@
             "duration": 0.9429,
             "sha256": "0116799cd57245f5ff0c3f2fa9eb6364c8bdb4ade35ce65dfde9e7bd8ba12cb2",
             "name": "1508"
+          },
+          "1900": {
+            "src": "audio/startrek/shared/1900.ogg",
+            "duration": 3.4331,
+            "sha256": "932a3b22ad3936eabb08ac7931ff7aecfb0cc4ae9367d76c1cbd29f86ebc9d5f",
+            "name": "1900"
+          },
+          "1902": {
+            "src": "audio/startrek/shared/1902.ogg",
+            "duration": 0.8882,
+            "sha256": "8c9b6629ab823a254eb75acfadda03273dd0880aa693a9f90bfcca396c003928",
+            "name": "1902"
+          },
+          "1907": {
+            "src": "audio/startrek/shared/1907.ogg",
+            "duration": 1.2829,
+            "sha256": "8a8389394b84ca1053200d353194e9e0c8889ff28fbc70b34d66cd186c013f9c",
+            "name": "1907"
+          },
+          "1908": {
+            "src": "audio/startrek/shared/1908.ogg",
+            "duration": 0.2801,
+            "sha256": "c6b79dcbfbc419f5b61940efe45d69d92882db8bad69ab81cdd53be6f35af516",
+            "name": "1908"
+          },
+          "1909": {
+            "src": "audio/startrek/shared/1909.ogg",
+            "duration": 0.8588,
+            "sha256": "17c891130f9c1c2f2d2103bff5f4d78f189401f3e10ec74a1ee93d89a7c91ab7",
+            "name": "1909"
+          },
+          "1912": {
+            "src": "audio/startrek/shared/1912.ogg",
+            "duration": 1.1722,
+            "sha256": "67cb04a7bc8cd6ca93a395f0642aa26add6ca8744a7a0eba34137fe128ecb225",
+            "name": "1912"
           }
         }
       }
@@ -11559,47 +11847,35 @@
         "moduleId": "star-trek-tribbles",
         "playback": "effects",
         "cues": {
-          "1200": {
-            "src": "audio/startrek/shared/1200.ogg",
-            "duration": 1.2584,
-            "sha256": "981f2483e6025433c7ebc3546eb90db4cb8aa414c944aa48cfe29333ac357c04",
-            "name": "1200"
+          "1600": {
+            "src": "audio/startrek/shared/1600.ogg",
+            "duration": 0.656,
+            "sha256": "d9d29a2a5a3a564c73c29d8d75523f5b67c8a31f9a7a077df5e1c1ee65e23711",
+            "name": "1600"
           },
-          "1201": {
-            "src": "audio/startrek/shared/1201.ogg",
-            "duration": 0.9607,
-            "sha256": "21c3bbc70a537da84eec37f6a804e5028303d71d4cf7ae3a9424c71c2c9dbb47",
-            "name": "1201"
+          "1601": {
+            "src": "audio/startrek/shared/1601.ogg",
+            "duration": 0.5774,
+            "sha256": "efc31ce916ff529be1a10e3e6e4b2c64f177568dd5c45a7ce1966d001de8d3c5",
+            "name": "1601"
           },
-          "1202": {
-            "src": "audio/startrek/shared/1202.ogg",
-            "duration": 0.179,
-            "sha256": "a253694f52427b0c2e94becbd820b6d8990b56d502e9ddcb7d324d4b838e0db3",
-            "name": "1202"
+          "1602": {
+            "src": "audio/startrek/shared/1602.ogg",
+            "duration": 0.1631,
+            "sha256": "1ea37f12184d0440869da98953ee9bf521ca444b63a783ae8af8f99255f0304f",
+            "name": "1602"
           },
-          "1203": {
-            "src": "audio/startrek/shared/1203.ogg",
-            "duration": 1.4397,
-            "sha256": "f413b6bad97255a8985d1aaaeadf4109ebc74f8d78e1a737cd837a3e3c9ec0d0",
-            "name": "1203"
+          "1603": {
+            "src": "audio/startrek/shared/1603.ogg",
+            "duration": 0.5968,
+            "sha256": "581ae2281170196ef9149b39b0f4bafb81b0e8bab50c7f243aa1792d9f5a158b",
+            "name": "1603"
           },
-          "1204": {
-            "src": "audio/startrek/shared/1204.ogg",
-            "duration": 1.39,
-            "sha256": "6fdc148127a3404d5b1beb64d55b539756f8ac14a743330c5be3daf600ed85a3",
-            "name": "1204"
-          },
-          "1205": {
-            "src": "audio/startrek/shared/1205.ogg",
-            "duration": 0.3735,
-            "sha256": "e0262ba6b9f8643c439a496a3b00342159ee347d5158bd2bf2da93a526570ff2",
-            "name": "1205"
-          },
-          "1206": {
-            "src": "audio/startrek/shared/1206.ogg",
-            "duration": 0.8835,
-            "sha256": "ad5d190c6c480346ec4bd255c2de38003a9036dceb8a68eac33f973c382d54ef",
-            "name": "1206"
+          "1905": {
+            "src": "audio/startrek/shared/1905.ogg",
+            "duration": 0.657,
+            "sha256": "194c9d07ce22572ccb96c15f8a429246ee1b47123f5b73fa0e49536272262fd0",
+            "name": "1905"
           }
         }
       }

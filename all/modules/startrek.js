@@ -140,7 +140,7 @@
         } else if(this.interactive && /^[1-4]$/.test(event.key) && !this.outcome) {
           this.answer=Number(event.key)-1;const correct=this.answers[this.answer]===this.q[1];
           this.outcome=correct?'CORRECT':'WRONG';if(correct)this.score++;
-          this.resultTime=0;this.cue(correct?1300:1301);event.preventDefault();
+          this.resultTime=0;this.cue(correct?1000:1501);event.preventDefault();
         }
       } else if(event.key==='CapsLock') {
         if(this.mode==='planetary-atlas'){this.index++;this.stateTime=0;}
@@ -171,7 +171,7 @@
       if(!this.brainPurge && this.people.length<max && this.t>=this.brainArrival){
         const right=Math.random()<.5;
         this.people.push({x:right?this.w+35:-35,y:rand(35,this.h-35),a:rand(0,17),vx:(right?-1:1)*rand(12,24),vy:rand(-7,7)});
-        this.brainArrival=this.t+rand(4,8);this.cue(1400,{cooldown:3});
+        this.brainArrival=this.t+rand(4,8);this.cue(1800,{cooldown:3});
       }
       for(const cell of this.people){cell.a+=dt*4;
         if(this.brainPurge){
@@ -205,7 +205,7 @@
         const id=1200+Math.floor(rand(0,5)),meta=this.data.bitmaps[id];
         const x=rand(meta.w/2,this.w-meta.w/2),y=-meta.h/2;
         this.people.push({id,x,y,vx:rand(-7,7),vy:35,resting:false,halfW:meta.w/2,halfH:meta.h/2});
-        this.next=this.t+interval;this.cue(1200,{cooldown:2});
+        this.next=this.t+interval;this.cue(1600,{cooldown:2});
       }
       for(const tribble of this.people){
         if(!tribble.resting){
@@ -224,7 +224,7 @@
       }
       const klingon=['Never','Rarely','Seldom','Often','Very Often'].indexOf(this.setting('klingon','Seldom'));
       if(klingon>0 && this.stateTime>65/klingon){
-        this.stateTime=0;this.klingonUntil=this.t+4;this.cue(1205);
+        this.stateTime=0;this.klingonUntil=this.t+4;this.cue(1602);
         for(const tribble of this.people){tribble.resting=false;tribble.vy=-rand(90,180);tribble.vx=rand(-45,45);}
       }
       // The Klingon is already a complete viewscreen resource, including its
@@ -261,7 +261,7 @@
       const redshirts=clamp(Number(this.setting('red-shirts','5'))||0,0,10);
       for(let i=0;i<redshirts;i++){const path=this.hortaPaths[(i*2)%6],x=path.left+(i*79+this.t*18)%Math.max(1,path.right-path.left);this.draw(g,1615+Math.floor(this.t*6+i)%4,x,pathY(path,x)-17);}
       const fertility=['Never','Rarely','Seldom','Average','Often','Frequent','Explosive'].indexOf(this.setting('fertility','Average'));
-      if(fertility>0 && this.t>this.next){const horta=pick(this.people),path=this.hortaPaths[horta.path];this.marks.push({x:horta.x,y:pathY(path,horta.x)});this.next=this.t+30/fertility;this.cue(1600,{cooldown:4});}
+      if(fertility>0 && this.t>this.next){const horta=pick(this.people),path=this.hortaPaths[horta.path];this.marks.push({x:horta.x,y:pathY(path,horta.x)});this.next=this.t+30/fertility;this.cue(1700,{cooldown:4});}
       if(this.marks.length>45)this.marks.shift();for(const egg of this.marks)this.group(g,1660,0,egg.x,egg.y);
     }
     ionOrbit(real,imaginary,limit) {
@@ -425,7 +425,7 @@
         if(crescent)this.draw(g,1803,state.x+176,y+22,{scale:1});
         else this.draw(g,1810,-242+local*20,y-42,{scale:1});
       } else this.firstFrontierState=null;
-      if(this.t>this.next){this.cue(1800);this.next=this.t+270;}
+      if(this.t>this.next){this.cue(1005);this.next=this.t+270;}
     }
     firstFrontierGlobe(id,angle,crescent) {
       const image=this.images[String(id)];if(!image)return null;
@@ -734,7 +734,7 @@
           }
         }
       }
-      if(this.flag('mccoy-s-quotes',true) && this.t>this.speech){this.cue(1000+this.soundIndex++%8);this.speech=this.t+rand(12,24);}
+      if(this.flag('mccoy-s-quotes',true) && this.t>this.speech){this.cue(1201+this.soundIndex++%6);this.speech=this.t+rand(12,24);}
     }
     scottys_files(g,dt) {
       const pages=this.lastScottyPages(),order=[0,1,2,3,4,5,12,7,8,6,9,10,11,13],period=5+this.duration('pause',15);

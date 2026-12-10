@@ -23,3 +23,16 @@ class AudioImportTests(unittest.TestCase):
         root = Path('/disc')
         self.assertEqual(source_for({'id': 'rainforest', 'edition': 'RAIN.AD 4.0'}, root), root / 'AD40/RAIN.AD')
         self.assertEqual(source_for({'id': 'hardrain', 'edition': 'RAIN.AD 3.x'}, root), root / 'CLASSIC/RAIN.AD')
+
+    def test_star_trek_import_preserves_verified_shared_cue_assignments(self):
+        import json
+        from adadditionalaudio import ST_SOUND
+        modules = json.loads((Path(__file__).resolve().parents[1] / 'desktop/audio-manifests.json').read_text())['modules']
+        self.assertEqual(ST_SOUND['final-frontier'], [1005])
+        self.assertEqual(ST_SOUND['horta'], [1700])
+        self.assertIn(1800, ST_SOUND['brain-cells'])
+        self.assertNotIn(1800, ST_SOUND['final-frontier'])
+        shared = modules['star-trek-sounder']['cues']
+        for name, ids in ST_SOUND.items():
+            self.assertEqual(modules['star-trek-' + name]['cues'],
+                             {str(key): shared[str(key)] for key in ids})

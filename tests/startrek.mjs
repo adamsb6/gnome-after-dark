@@ -124,6 +124,22 @@ for (const module of catalog) {
 assert.equal(uniqueClips.size, 72); assert.equal(requested.size, 11);
 for (const module of catalog) assert.equal(requested.has(module.id), !!manifests[module.id]);
 
+// Resource identities verified against the original Windows module calls.
+// Existence-only checks miss cross-wired sounds because every ID is valid.
+const expectedSounds = {
+  'final-frontier': ['1005'], 'brain-cells': ['1800'],
+  tribbles: ['1600', '1602'], horta: ['1700'],
+  'final-exam': ['1000', '1501'], sickbay: ['1201', '1202', '1203', '1204', '1205', '1206']
+};
+for (const [slug, allowed] of Object.entries(expectedSounds)) {
+  const events = fixtures.get(slug).events;
+  assert.ok(events.length, `${slug} must exercise its sound events`);
+  for (const {id} of events) assert.ok(allowed.includes(id), `${slug} played another module's sound: ${id}`);
+}
+assert.deepEqual(Object.keys(manifests['star-trek-final-frontier'].cues), ['1005']);
+assert.equal(manifests['star-trek-final-frontier'].cues['1005'].sha256,
+  '4ea861eee301c1df2d8385a102c806ed0b7fc3205f4b4a3317e3cad3d1dc54d1');
+
 // Original Ion Storm's segment 3:106a starts z at c, stops at squared
 // magnitude four and truncates Q16 operands before multiplying. These traces
 // distinguish it from z=0 Mandelbrot iteration or an unrelated attractor.
