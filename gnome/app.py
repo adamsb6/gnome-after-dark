@@ -196,7 +196,7 @@ class Preferences(Adw.ApplicationWindow):
         for key, title in [('showOnLock', 'Show on lock'), ('allMonitors', 'All monitors'), ('shuffle', 'Choose a random saver each time'), ('muted', 'Mute sound')]:
             row = Adw.SwitchRow(title=title, active=self.draft[key])
             if key == 'showOnLock':
-                row.set_subtitle('Animate the lock-screen background. Requires the bundled Shell extension; unlock controls remain available.')
+                row.set_subtitle('Animate while locked. Press a key or click to reveal GNOME’s unlock controls.')
             row.connect('notify::active', self.toggle, key)
             general.add(row)
             self.switches[key] = row
@@ -208,17 +208,10 @@ class Preferences(Adw.ApplicationWindow):
         volume_row.add_suffix(self.volume)
         general.add(volume_row)
         content.append(general)
-        idle = Adw.PreferencesGroup(title='Automatic screensaver', description='GNOME’s lock and blank-screen timers remain in control. Set this delay shorter than Blank Screen in GNOME Settings → Power.')
+        idle = Adw.PreferencesGroup(title='Automatic screensaver', description='Uses GNOME’s automatic screen-lock timeout. The session locks before the animation appears. Change the timeout in GNOME Settings → Privacy &amp; Security → Screen Lock.')
         self.enabled = Adw.SwitchRow(title='Start when idle', active=self.draft['enabled'])
         self.enabled.connect('notify::active', self.toggle, 'enabled')
         idle.add(self.enabled)
-        delay = Adw.ActionRow(title='Start after (seconds)')
-        self.delay = Gtk.SpinButton.new_with_range(10, 86400, 10)
-        self.delay.set_valign(Gtk.Align.CENTER)
-        self.delay.set_value(self.draft['idleSeconds'])
-        self.delay.connect('value-changed', self.delay_changed)
-        delay.add_suffix(self.delay)
-        idle.add(delay)
         self.runtime_row = Adw.ActionRow(title='Session status')
         idle.add(self.runtime_row)
         self.status_timer = GLib.timeout_add_seconds(5, self.refresh_status)
@@ -245,11 +238,10 @@ class Preferences(Adw.ApplicationWindow):
             elif value[0]:
                 self.runtime_row.set_subtitle('Paused by another application’s stay-awake request, such as Caffeine or video playback.')
             else:
-                blank = Gio.Settings.new('org.gnome.desktop.session').get_uint('idle-delay')
-                if blank and self.draft['idleSeconds'] >= blank:
-                    self.runtime_row.set_subtitle('GNOME will blank first. Choose a shorter screensaver delay or adjust Blank Screen in GNOME Settings.')
-                else:
-                    self.runtime_row.set_subtitle('Ready. GNOME’s lock and blank-screen timers remain in control.')
+                timeout = lock_timeout()
+                self.runtime_row.set_subtitle(
+                    f'Locks after {timeout} seconds of inactivity, matching GNOME.' if timeout else
+                    'GNOME automatic screen locking is disabled. No automatic screensaver will appear.')
         self.owner.call(SESSION, 'IsInhibited', GLib.Variant('(u)', (8,)), checked)
         return True
 
@@ -265,11 +257,6 @@ class Preferences(Adw.ApplicationWindow):
     def volume_changed(self, scale):
         if not self.loading:
             self.draft['volume'] = round(scale.get_value(), 2)
-            self.update_dirty()
-
-    def delay_changed(self, spin):
-        if not self.loading:
-            self.draft['idleSeconds'] = spin.get_value_as_int()
             self.update_dirty()
 
     def selected(self, _listbox, row):
@@ -348,7 +335,6 @@ class Preferences(Adw.ApplicationWindow):
         for key, row in self.switches.items():
             row.set_active(self.draft[key])
         self.enabled.set_active(self.draft['enabled'])
-        self.delay.set_value(self.draft['idleSeconds'])
         self.volume.set_value(self.draft['volume'])
         self.loading = False
         self.listbox.select_row(self.rows[self.draft['selected']])
@@ -427,6 +413,16 @@ class Player(Gtk.ApplicationWindow):
         print(f'Unable to load screensaver {uri}: {error.message}', file=sys.stderr)
         self.owner.stop()
         return True
+
+
+def lock_timeout():
+    """GNOME owns the only automatic timer; legacy idleSeconds is ignored."""
+    session = Gio.Settings.new('org.gnome.desktop.session')
+    screensaver = Gio.Settings.new('org.gnome.desktop.screensaver')
+    delay = session.get_uint('idle-delay')
+    if not delay or not screensaver.get_boolean('lock-enabled'):
+        return 0
+    return delay + screensaver.get_uint('lock-delay')
 
 
 class Application(Adw.Application):
@@ -609,7 +605,8 @@ class Application(Adw.Application):
             self.busy = False
             return
         idle_ms = value[0]
-        if idle_ms < self.store.data['idleSeconds'] * 1000:
+        timeout = lock_timeout()
+        if not timeout or idle_ms < timeout * 1000:
             self.idle_latched = False
             self.busy = False
             return
@@ -625,7 +622,9 @@ class Application(Adw.Application):
             return
         if not value[0]:
             self.idle_latched = True
-            self.launch(self.store.data)
+            # Never use an unlocked Player for automatic activation. The Shell
+            # extension waits for locked=true before showing any animation.
+            self.call(LOCK, 'Lock', None, lambda _value, error: self.report(error) if error else None)
 
     def do_shutdown(self):
         self.stop()

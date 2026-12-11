@@ -20,6 +20,7 @@ def arguments():
     parser.add_argument('--config', type=Path)
     parser.add_argument('--width', type=int, default=960)
     parser.add_argument('--height', type=int, default=540)
+    parser.add_argument('--scale', type=float, default=1)
     parser.add_argument('--worker', action='store_true')
     return parser.parse_args()
 
@@ -37,7 +38,7 @@ def supervise(args):
                    f'--virtual-monitor={args.width}x{args.height}',
                    '--wayland-display=after-dark-lock', '--', sys.executable,
                    str(Path(__file__).resolve()), '--worker', '--output', str(args.output),
-                   '--width', str(args.width), '--height', str(args.height)]
+                   '--width', str(args.width), '--height', str(args.height), '--scale', str(args.scale)]
         if args.config:
             command += ['--config', str(args.config)]
         child = subprocess.Popen(command, env=env, start_new_session=True,
@@ -70,6 +71,7 @@ def worker(args):
     if settings.data['shuffle']:
         module = random.choice(list(settings.modules))
     view = browser.view(settings.modules[module], dict(settings.data, muted=True), audio=False)
+    view.set_zoom_level(args.scale)
     window = Gtk.Window(default_width=args.width, default_height=args.height, decorated=False)
     window.set_child(view)
     window.present()
@@ -114,6 +116,8 @@ def worker(args):
 if __name__ == '__main__':
     options = arguments()
     options.output = options.output.resolve()
-    if not 160 <= options.width <= 1280 or not 90 <= options.height <= 1280:
+    if not 1 <= options.scale <= 4:
+        sys.exit('Invalid monitor scale')
+    if not 160 <= options.width <= 16384 or not 90 <= options.height <= 16384 or options.width * options.height > 33554432:
         sys.exit('Invalid frame dimensions')
     sys.exit(worker(options) if options.worker else supervise(options))

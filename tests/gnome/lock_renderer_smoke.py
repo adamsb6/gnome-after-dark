@@ -28,7 +28,8 @@ with tempfile.TemporaryDirectory(prefix='after-dark-lock-smoke-') as directory:
     with log.open('w') as stream:
         process = subprocess.Popen([sys.executable, str(ROOT / 'gnome/lock_renderer.py'),
                                     '--output', str(output), '--config', str(config),
-                                    '--width', '640', '--height', '360'],
+                                    '--width', '3440', '--height', '1440',
+                                    '--scale', os.environ.get('AFTER_DARK_TEST_SCALE', '1')],
                                    stdout=stream, stderr=stream)
         try:
             frames = set()
@@ -41,7 +42,7 @@ with tempfile.TemporaryDirectory(prefix='after-dark-lock-smoke-') as directory:
                 if frame.exists():
                     image = frame.read_bytes()
                     assert image[:8] == b'\x89PNG\r\n\x1a\n'
-                    assert struct.unpack('>II', image[16:24]) == (640, 360)
+                    assert struct.unpack('>II', image[16:24]) == (3440, 1440)
                     frames.add(hashlib.sha256(image).digest())
                     if len(frames) >= 3:
                         break

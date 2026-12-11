@@ -11,7 +11,7 @@ Local environment: Fedora 44 Workstation, GNOME Shell 50.4 / Mutter 50, Wayland,
 - Real WebKit loaded all 127 modules without uncaught JavaScript or resource errors. The 115 decoded modules all created canvas elements; the 12 CSS variants use DOM/CSS animation. Representative frame snapshots were inspected.
 - Native GUI smoke test: search finds 16 Star Trek modules; per-module controls, Apply and Revert work; fullscreen covers the live monitor; motion and the lock notification handler dismiss playback.
 - A separate headless Mutter compositor with 1280×720 and 1024×768 virtual monitors passed the same fullscreen/dismissal test with two player windows. The lock/session-manager services in this isolated compositor used test fixtures.
-- Live GNOME integration test: a real SessionManager inhibitor prevented playback; after its release the real Mutter idle counter launched fullscreen playback; actual virtual-pointer input fired the real user-active watch and dismissed playback. Caffeine was temporarily toggled off for this test and restored afterward.
+- Live GNOME integration test: a real SessionManager inhibitor prevented playback; the original unlocked implementation also tested the real user-active watch. The updated idle test captures native lock requests and verifies that automatic activation never creates unlocked player windows. Caffeine was temporarily toggled off for this test and restored afterward.
 - WebKit audio autoplay was verified with a real decoded soundtrack and active audio voice at zero test volume; the HTTP(S) content filter rejected an external fetch.
 - The installer was exercised with a prefix containing spaces; its desktop entry validates with `desktop-file-validate`.
 
@@ -19,7 +19,7 @@ Lock-signal handling was tested without locking the user's live session. These c
 
 ## Compatibility boundary
 
-GNOME 45+ is the target, with GTK 4.12+, libadwaita 1.4+ and WebKitGTK 6.0. The port does not load code into GNOME Shell and has no Shell-version whitelist.
+GNOME 45+ is the target, with GTK 4.12+, libadwaita 1.4+ and WebKitGTK 6.0. Manual playback uses public GTK/WebKit APIs; locked playback uses the bundled Shell extension with explicit version targets.
 
 The current [Mutter 51.2 IdleMonitor interface](https://github.com/GNOME/mutter/blob/51.2/data/dbus-interfaces/org.gnome.Mutter.IdleMonitor.xml) retains `GetIdletime`, `AddUserActiveWatch`, `RemoveWatch` and `WatchFired` with the signatures used here. This is an API compatibility check, not a runtime test of GNOME 51. Runtime evidence above is specifically from 50.4.
 
@@ -29,12 +29,13 @@ CI separately checks Ubuntu 24.04's GTK/WebKit stack with Xvfb and explicit test
 
 Tested locally in a private GNOME Shell 50.4 instance, with two virtual monitors
 (1280×720 and 1024×768), separate settings/data directories and its own session
-bus. The selected animation was visibly rendered behind the real lock clock and
-native password prompt. Screenshots were inspected. The real session's logind
+bus. The selected animation renders at each monitor’s native resolution, with the clock
+and notifications hidden until input. A virtual keyboard key restores the native
+password prompt and stops playback without unlocking. Screenshots were inspected. The real session's logind
 LockedHint was not modified by this isolated test.
 
 - The default-on migration preserves saved preferences and explicit false values.
-- The private Mutter/WebKit renderer produces changing PNG frames and stops on
+- The private Mutter/WebKit renderer produces changing 3440×1440 PNG frames and stops on
   SIGTERM. It never presents a window on the live user's display.
 - Actual Shell tests cover two-monitor locked playback, an accessible password
   prompt while remaining locked, switching the option off, primary-monitor-only

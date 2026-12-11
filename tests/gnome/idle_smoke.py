@@ -5,10 +5,23 @@ import sys
 import tempfile
 import traceback
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'gnome'))
-from app import Application, IDLE, SESSION, GLib, Gio
+import app as app_module
+from app import Application, IDLE, LOCK, SESSION, GLib, Gio
 
 temp = tempfile.TemporaryDirectory()
 app = Application(str(Path(temp.name) / 'settings.json'))
+# Use real idle/inhibitor services, but capture Lock instead of locking the user.
+# Production reads the native timeout; use ten seconds only in this process.
+app_module.lock_timeout = lambda: 10
+lock_requests = []
+original_call = app.call
+def checked_call(target, method, parameters, callback):
+    if target == LOCK and method == 'Lock':
+        lock_requests.append(True)
+        callback((), None)
+    else:
+        original_call(target, method, parameters, callback)
+app.call = checked_call
 results = []
 errors = []
 cookie = None
@@ -57,7 +70,7 @@ def start(*_):
 def inhibited():
     global cookie
     assert sync(SESSION, 'IsInhibited', GLib.Variant('(u)', (8,)))[0]
-    assert not app.players, 'Saver appeared despite an idle inhibitor'
+    assert not app.players and not lock_requests, 'Activation despite an idle inhibitor'
     results.append('SessionManager idle inhibitor prevented playback')
     sync(SESSION, 'Uninhibit', GLib.Variant('(u)', (cookie,)))
     cookie = None
@@ -73,16 +86,9 @@ def released():
 
 
 def activated():
-    assert app.players, 'Mutter idle time did not activate playback (user activity can interrupt this test)'
-    assert all(w.is_fullscreen() for w in app.players)
-    results.append('Real Mutter idle counter activated fullscreen playback')
-    user_activity()
-    later(1, dismissed)
-
-
-def dismissed():
-    assert not app.players, 'User-active notification did not dismiss playback'
-    results.append('Real Mutter user-active watch dismissed playback')
+    assert lock_requests, 'Mutter idle time did not request locking (user activity can interrupt this test)'
+    assert not app.players, 'Automatic activation must never create unlocked player windows'
+    results.append('Real Mutter idle counter requested native locking without showing an unlocked saver')
     cleanup()
 
 

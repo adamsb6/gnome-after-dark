@@ -37,7 +37,7 @@ cd gnome-after-dark
 ~/.local/bin/gnome-after-dark daemon
 ```
 
-The last command starts the service in the current login (run it in a background terminal with `&` if preferred). The installer adds GNOME login autostart with `--enable`; future logins start it automatically. Open **After Dark** in the application launcher to choose a saver and preview it. Settings changes require **Apply**. Defaults: Flying Toasters, muted, all monitors, idle after two minutes.
+The last command starts the service in the current login (run it in a background terminal with `&` if preferred). The installer adds GNOME login autostart with `--enable`; future logins start it automatically. Open **After Dark** in the application launcher to choose a saver and preview it. Settings changes require **Apply**. Defaults: Flying Toasters, muted, all monitors, automatic activation follows GNOME’s screen-lock timeout.
 
 For manual playback only, run `./bin/install` without `--enable`. `--autostart` installs login startup without changing the saved idle preference. The installation is per-user under `~/.local`, and never requires root. Update with `git pull`, stop the running application with `gnome-after-dark quit`, reinstall, then restart the daemon.
 
@@ -45,19 +45,19 @@ Run directly from a checkout with `./bin/gnome-after-dark open` or `./bin/gnome-
 
 ## GNOME idle and locking behavior
 
-Set **Start after** shorter than GNOME Settings → Power → **Blank Screen**. For example, show After Dark after two minutes and let GNOME blank/lock after five minutes. The application does not change or inhibit GNOME's blanking, automatic lock, suspend or authentication.
+GNOME owns the only automatic timeout: **Blank Screen** plus **Automatic Screen Lock Delay**, under Settings → Privacy & Security → Screen Lock. After Dark reads those settings directly, including changes made while it is running. Automatic activation requests GNOME locking; the animation appears only after Shell confirms the session is locked. If automatic locking or blanking is disabled, no automatic unlocked saver is shown. The legacy `idleSeconds` field is retained for settings compatibility but no longer controls activation. Manual previews remain unlocked.
 
-The service checks Mutter's idle counter every two seconds and respects GNOME SessionManager idle inhibitors (video playback, presentations, Caffeine, etc.). The settings window reports when another application is keeping the session awake. Keyboard input, pointer movement, clicks, scrolling or touch dismiss all player windows. Mutter's global user-active watch also dismisses playback when input goes to another window. Monitor changes, locking, suspend and a renderer crash stop playback. GNOME shortcuts remain available.
+The service checks Mutter's idle counter every two seconds and respects GNOME SessionManager idle inhibitors (video playback, presentations, Caffeine, etc.). The settings window reports when another application is keeping the session awake. During manual previews, keyboard input, pointer movement, clicks, scrolling or touch dismiss all player windows. Mutter's global user-active watch also dismisses playback when input goes to another window. Monitor changes, locking, suspend and a renderer crash stop playback. GNOME shortcuts remain available.
 
 **Show on lock is enabled by default**, including when upgrading existing settings. It is independent of **Start when idle**. Turn it off in After Dark’s settings to restore GNOME’s normal lock background and immediate blanking.
 
 The installer also installs/enables `gnome-after-dark@adamsb6.github.io`. On its first installation, log out and back in if GNOME has not discovered it yet. Globally disabled Shell extensions must be enabled for this feature to work.
 
-While locked, a separate renderer runs the selected animation in a private headless compositor. The extension displays only its image frames behind GNOME’s clock/password controls. It never displays application windows or captures your real desktop. Lock playback is silent, capped at 10 frames/second and 960 pixels on the longest edge, and scales to the selected monitors. GNOME keeps its authentication and modal input handling. A successful first frame wakes the lock display once; subsequent display-power and suspend behavior remains controlled by GNOME. There may be a short blank interval while the private renderer starts.
+While locked, a separate renderer runs the selected animation in a private headless compositor. The extension displays only its image frames and hides the clock, notifications and password controls until a key press, click, scroll or touch. That first input stops playback and reaches GNOME’s normal unlock handler; the session stays locked until authentication succeeds. It never displays application windows or captures your real desktop. Lock playback is silent and capped at 10 frames/second. Each selected monitor gets its own renderer at native pixel dimensions and aspect ratio, including monitor scaling. Rendering uses software graphics; large or multiple displays may increase CPU use. Frames are limited to 32 megapixels per monitor; unsupported sizes fall back to the normal lock screen. GNOME keeps its authentication and modal input handling. A successful first frame wakes the lock display once; subsequent display-power and suspend behavior remains controlled by GNOME. There may be a short blank interval while the private renderer starts.
 
 Disabling the option, unlocking, disabling the extension or a stalled renderer removes the animation and restores the normal background. The private renderer has a consumer lease so it also exits if Shell crashes. If the renderer cannot start, the ordinary GNOME lock screen remains in place.
 
-All-monitor playback creates one fullscreen window per connected GDK monitor. With that option off, preview uses the preferences window's monitor; a command-line/idle launch without a preferences window uses the first monitor GNOME reports. Shuffle selects one decoded saver for the whole launch. Only the first output plays audio. Live previews are always silent.
+Manual all-monitor playback creates one fullscreen window per connected GDK monitor. With that option off, preview uses the preferences window's monitor; a command-line launch without a preferences window uses the first monitor GNOME reports. Shuffle selects one decoded saver for the whole launch. Only the first output plays audio. Live previews are always silent.
 
 Desktop-effect savers use the upstream demo desktop. Real desktop screenshots, Omarchy lock overlays, custom sound-folder imports and the upstream interactive game mode are not part of this port. Each key dismisses fullscreen playback. Original module fidelity limitations still apply; see the preserved upstream documentation in `docs/`.
 
@@ -97,7 +97,7 @@ python3 tests/gnome/render_catalog.py  # render the entire collection
 python3 tests/gnome/idle_smoke.py      # real GNOME idle/inhibitor/activity test
 ```
 
-GUI tests open temporary windows and use isolated settings. The idle test takes about 30 seconds; avoid input while it runs. It briefly moves a virtual pointer one pixel and back through Mutter to test actual activity notification, and releases its test inhibitor on completion. No test changes GNOME's saved settings. Test screenshots/results are written under `/tmp/gnome-after-dark-*` by default.
+GUI tests open temporary windows and use isolated settings. The idle test takes about 30 seconds; avoid input while it runs. It captures lock requests rather than locking your actual session. It briefly moves a virtual pointer one pixel and back through Mutter to test actual activity notification, and releases its test inhibitor on completion. No test changes GNOME's saved settings. Test screenshots/results are written under `/tmp/gnome-after-dark-*` by default.
 
 The CI workflow tests the native runtime on Ubuntu 24.04, using a D-Bus fixture for GNOME services in its Xvfb GUI job. The live idle test is separate and requires an actual GNOME session. See [the adaptation plan](gnome/PLAN.md) and [test evidence](docs/gnome-testing.md).
 

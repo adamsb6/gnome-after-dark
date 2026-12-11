@@ -24,7 +24,7 @@ UUID = 'gnome-after-dark@adamsb6.github.io'
 version = re.search(r'\d+', subprocess.check_output(['gnome-shell', '--version'], text=True))[0]
 output = Path(os.environ.get('AFTER_DARK_TEST_OUTPUT', '/tmp/gnome-after-dark-lock-shell'))
 output.mkdir(parents=True, exist_ok=True)
-with tempfile.TemporaryDirectory(prefix='after-dark-shell-smoke-') as temporary:
+with tempfile.TemporaryDirectory(prefix='after-dark-shell-smoke-', ignore_cleanup_errors=True) as temporary:
     base = Path(temporary)
     runtime = base / 'runtime'
     runtime.mkdir(mode=0o700)
@@ -84,7 +84,8 @@ export default class Driver extends Extension {
         state_script = f'''(()=>{{const e=Main.extensionManager.lookup({json.dumps(UUID)}).stateObj;
 return {{locked:Main.screenShield.locked,active:Main.screenShield.active,
 actors:e._actors.length, visible:e._actors.map(a=>a.visible),woken:e._woken,
-frame:e._etag,directory:e._directory,lightbox:Main.screenShield._shortLightbox.visible,
+frame:e._streams?.map(s=>s._etag).join(),directory:e._streams?.[0]?._directory,
+panel:Main.layoutManager.panelBox.opacity,controls:e._controls?.opacity, dimensions:e._streams?.map(s=>[s._width,s._height]),lightbox:Main.screenShield._shortLightbox.visible,
 prompt:Main.screenShield._dialog?._promptBox.visible}};}})()'''
         results = []
         try:
@@ -95,27 +96,37 @@ prompt:Main.screenShield._dialog?._promptBox.visible}};}})()'''
             wait_for(lambda: evaluate('!Main.layoutManager._startingUp'))
             # Never update LockedHint on the real logind session from a nested Shell.
             evaluate('Main.screenShield._loginSession = null; Main.overview.hide(); Main.screenShield.lock(false); true')
-            state = wait_for(lambda: (s if (s := evaluate(state_script))['woken'] and s['actors'] == 2 else None))
+            state = wait_for(lambda: (s if (s := evaluate(state_script))['woken'] and s['actors'] == 2 and all(s['visible']) else None))
             assert state['locked'] and state['active'] and all(state['visible']) and not state['lightbox'], state
             first = state['frame']
             wait_for(lambda: evaluate(state_script)['frame'] != first)
-            results.append({'twoMonitorLockPlayback': True})
+            assert state['controls'] == 0 and state['panel'] == 0, state
+            assert state['dimensions'] == [[1280,720],[1024,768]], state
+            results.append({'twoMonitorNativeResolutionLockPlayback': True, 'controlsHidden': True})
             bus.call_sync('org.gnome.Shell.Screenshot', '/org/gnome/Shell/Screenshot',
                 'org.gnome.Shell.Screenshot', 'Screenshot',
                 GLib.Variant('(bbs)', (False, False, str(output / 'locked.png'))), None,
                 Gio.DBusCallFlags.NONE, 5000, None)
-            evaluate('Main.screenShield._dialog._showPrompt(); true')
-            wait_for(lambda: evaluate(state_script)['prompt'])
+            evaluate('global._testKeyboard = global.stage.context.get_backend().get_default_seat().create_virtual_device(imports.gi.Clutter.InputDeviceType.KEYBOARD_DEVICE); global._testKeyboard.notify_keyval(imports.gi.GLib.get_monotonic_time(), imports.gi.Clutter.KEY_x, imports.gi.Clutter.KeyState.PRESSED); global._testKeyboard.notify_keyval(imports.gi.GLib.get_monotonic_time(), imports.gi.Clutter.KEY_x, imports.gi.Clutter.KeyState.RELEASED); true')
+            try:
+                wait_for(lambda: (s := evaluate(state_script))['prompt'] and s['actors'] == 0)
+            except AssertionError:
+                print(evaluate(state_script), flush=True)
+                print(evaluate('String(global.stage.key_focus)'), flush=True)
+                raise
+            assert evaluate('Main.screenShield._dialog._stack.get_parent().opacity') == 255
+            assert evaluate(state_script)['panel'] == 255
             assert evaluate(state_script)['locked']
-            results.append({'nativeUnlockPromptAvailableWhileLocked': True})
+            wait_for(lambda: evaluate("Main.screenShield._dialog._authPrompt._entry.text === 'x'"))
+            results.append({'nativeUnlockPromptAvailableWhileLocked': True, 'firstKeyReachesPasswordEntry': True})
             config.write_text(json.dumps(dict(DEFAULTS, showOnLock=False)))
-            wait_for(lambda: evaluate(state_script)['actors'] == 0)
+            wait_for(lambda: evaluate(f'!Main.extensionManager.lookup({json.dumps(UUID)}).stateObj._attempted'))
             assert evaluate(state_script)['locked']
             results.append({'offRestoresNativeBackground': True})
             config.write_text(json.dumps(dict(DEFAULTS, allMonitors=False)))
             wait_for(lambda: evaluate(state_script)['actors'] == 1 and evaluate(state_script)['woken'])
             results.append({'primaryMonitorOnly': True})
-            evaluate(f'Main.extensionManager.lookup({json.dumps(UUID)}).stateObj._process.send_signal(15); true')
+            evaluate(f'Main.extensionManager.lookup({json.dumps(UUID)}).stateObj._streams[0]._process.send_signal(15); true')
             wait_for(lambda: evaluate(state_script)['actors'] == 0, timeout=25)
             assert evaluate(state_script)['locked']
             results.append({'rendererFailureRestoresNativeLockedBackground': True})

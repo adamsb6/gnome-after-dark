@@ -3,6 +3,7 @@ import copy
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'gnome'))
 from core import DEFAULTS
@@ -49,7 +50,8 @@ class Harness:
 
 
 class LifecycleTests(unittest.TestCase):
-    def test_inhibitors_and_idle_threshold(self):
+    @patch("app.lock_timeout", return_value=120)
+    def test_inhibitors_and_idle_threshold(self, _timeout):
         h = Harness()
         Application.idle_result(h, (119000,), None)
         self.assertFalse(h.calls)
@@ -58,11 +60,29 @@ class LifecycleTests(unittest.TestCase):
         Application.inhibited_result(h, (True,), None)
         self.assertFalse(h.launches)
         Application.inhibited_result(h, (False,), None)
-        self.assertEqual(len(h.launches), 1)
+        self.assertFalse(h.launches)
+        self.assertEqual(h.calls[-1][:2], (LOCK, 'Lock'))
         self.assertTrue(h.idle_latched)
         h.calls.clear()
         Application.idle_result(h, (150000,), None)
         self.assertFalse(h.calls)
+
+    @patch("app.lock_timeout", return_value=0)
+    def test_disabled_native_lock_never_shows_unlocked_saver(self, _timeout):
+        h = Harness()
+        Application.idle_result(h, (999999999,), None)
+        self.assertFalse(h.calls)
+        self.assertFalse(h.launches)
+
+    @patch("app.Gio.Settings.new")
+    def test_native_settings_are_the_only_timer(self, settings):
+        from app import lock_timeout
+        session = SimpleNamespace(get_uint=lambda key: 300)
+        saver = SimpleNamespace(get_uint=lambda key: 60, get_boolean=lambda key: True)
+        settings.side_effect = lambda schema: session if schema.endswith('.session') else saver
+        self.assertEqual(lock_timeout(), 360)
+        saver.get_boolean = lambda key: False
+        self.assertEqual(lock_timeout(), 0)
 
     def test_missing_idle_service_fails_closed(self):
         h = Harness()
